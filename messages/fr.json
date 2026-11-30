@@ -222,6 +222,7 @@
     "emptyBody": "Essayez une autre marque, un autre modèle ou un autre type de véhicule.",
     "perDay": "par jour",
     "perMonth": "par mois",
+    "viewOfferLabel": "Voir l'offre",
     "noDeposit": "Sans caution",
     "airport": "Livraison à l'aéroport",
     "seats": "{count, plural, one {# place} other {# places}}",

@@ -227,6 +227,7 @@
     "seats": "{count, plural, one {# lugar} other {# lugares}}",
     "automatic": "Automático",
     "manual": "Manual",
+    "viewOfferLabel": "Ver oferta",
     "supplier": "Fornecedor",
     "showMoreImages": "Ver mais",
     "defaultOpeningHours": "9:00 - 19:00",

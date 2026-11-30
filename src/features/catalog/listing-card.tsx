@@ -61,6 +61,7 @@ export type ListingCardModel = {
   prevImageLabel?: string;
   nextImageLabel?: string;
   bookNowLabel?: string;
+  viewOfferLabel?: string;
 };
 
 function formatUnit(label: string, fallback: "day" | "mon"): string {
@@ -113,7 +114,7 @@ export function ListingCard({
 
   const dailyUnit = formatUnit(listing.perDayLabel, "day");
   const monthlyUnit = formatUnit(listing.perMonthLabel, "mon");
-  const bookNowLabel = listing.bookNowLabel ?? "Book Now";
+  const viewOfferLabel = listing.viewOfferLabel || "View Offer";
   const visibleHorizontalDots = Math.min(images.length, 4);
 
   const featuresList = React.useMemo(
@@ -134,7 +135,7 @@ export function ListingCard({
     >
       {/* 1. IMAGE CONTAINER */}
       <div className="group/image relative h-[200px] w-full shrink-0 overflow-hidden bg-background-secondary">
-        <Link href={listing.href} className="block size-full">
+        <Link href={listing.href} className="relative block size-full">
           <Image
             src={images[currentImageIndex]}
             alt={listing.title}
@@ -143,17 +144,14 @@ export function ListingCard({
             priority={false}
             className="object-cover transition-transform duration-300 group-hover/image:scale-105"
           />
-        </Link>
 
-        {/* Centered Book Now button on image hover */}
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-200 group-hover/image:opacity-100">
-          <Link
-            href={listing.href}
-            className="pointer-events-none inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-text-inverse shadow-medium transition-all duration-200 hover:scale-105 hover:bg-primary/90 group-hover/image:pointer-events-auto"
-          >
-            {bookNowLabel}
-          </Link>
-        </div>
+          {/* Centered View Offer pill on image hover */}
+          <span className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-200 group-hover/image:opacity-100">
+            <span className="inline-flex max-w-[calc(100%-96px)] items-center justify-center truncate rounded-full bg-primary px-4 py-2 text-xs font-semibold text-text-inverse shadow-medium transition-transform duration-200 group-hover/image:scale-105">
+              {viewOfferLabel}
+            </span>
+          </span>
+        </Link>
 
         {/* Badge: Premium OR Featured OR None */}
         {badgeType === "premium" && listing.premiumLabel ? (
@@ -445,7 +443,7 @@ export function ListingCard({
       <article className="group hidden min-h-[242px] flex-row items-stretch gap-4 rounded-[var(--radius-24)] border border-border-default bg-background-primary p-[var(--spacing-space-16)] shadow-[var(--shadow-small)] transition-shadow duration-200 hover:shadow-[var(--shadow-medium)] lg:flex xl:gap-[var(--spacing-space-20)]">
         {/* Left Image Carousel */}
         <div className="group/image relative min-h-[208px] w-[228px] shrink-0 overflow-hidden rounded-[var(--radius-16)] bg-background-secondary xl:w-[268px] 2xl:w-[324px]">
-          <Link href={listing.href} className="block size-full">
+          <Link href={listing.href} className="relative block size-full">
             <Image
               src={images[currentImageIndex]}
               alt={listing.title}
@@ -453,17 +451,14 @@ export function ListingCard({
               sizes="(max-width: 1279px) 228px, (max-width: 1535px) 268px, 324px"
               className="object-cover transition-transform duration-300 group-hover/image:scale-105"
             />
-          </Link>
 
-          {/* Centered Book Now button on image hover */}
-          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-200 group-hover/image:opacity-100">
-            <Link
-              href={listing.href}
-              className="pointer-events-none inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-text-inverse shadow-medium transition-all duration-200 hover:scale-105 hover:bg-primary/90 group-hover/image:pointer-events-auto"
-            >
-              {bookNowLabel}
-            </Link>
-          </div>
+            {/* Centered View Offer pill on image hover */}
+            <span className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-200 group-hover/image:opacity-100">
+              <span className="inline-flex max-w-[calc(100%-96px)] items-center justify-center truncate rounded-full bg-primary px-4 py-2 text-xs font-semibold text-text-inverse shadow-medium transition-transform duration-200 group-hover/image:scale-105">
+                {viewOfferLabel}
+              </span>
+            </span>
+          </Link>
 
           {/* Wishlist Heart */}
           <button

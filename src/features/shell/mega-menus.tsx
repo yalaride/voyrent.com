@@ -93,6 +93,7 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
   const [open, setOpen] = useState<"rent" | "brands" | null>(null);
   const [query, setQuery] = useState("");
   const [path, setPath] = useState(pathname);
+  const [menuWidth, setMenuWidth] = useState<number | null>(null);
 
   if (path !== pathname) {
     setPath(pathname);
@@ -109,6 +110,9 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
 
   function show(next: "rent" | "brands" | null) {
     cancelClose();
+    if (next) {
+      setMenuWidth(document.documentElement.clientWidth);
+    }
     setOpen(next);
     if (next !== "brands") {
       setQuery("");
@@ -133,13 +137,18 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
 
   useEffect(() => {
     const root = document.documentElement;
+    const prevOverflowX = root.style.overflowX;
+
     if (open) {
       root.setAttribute("data-mega-menu-open", "true");
+      root.style.overflowX = "clip";
     } else {
       root.removeAttribute("data-mega-menu-open");
     }
+
     return () => {
       root.removeAttribute("data-mega-menu-open");
+      root.style.overflowX = prevOverflowX;
     };
   }, [open]);
 
@@ -156,11 +165,16 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
     const onPointer = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) close();
     };
+    const onResize = () => {
+      setMenuWidth(document.documentElement.clientWidth);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onPointer);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("resize", onResize);
     };
   }, [open]);
 
@@ -319,9 +333,10 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
       {open === "rent" ? (
         <div
           onMouseEnter={cancelClose}
-          className="absolute top-full left-1/2 z-50 w-screen -translate-x-1/2 border-b border-border-subtle bg-background-primary text-text-primary shadow-[0px_24px_32px_-12px_#121A2924]"
+          style={menuWidth ? { width: `${menuWidth}px` } : undefined}
+          className="absolute top-full left-1/2 z-50 w-full -translate-x-1/2 overflow-x-hidden border-b border-border-subtle bg-background-primary text-text-primary shadow-[0px_24px_32px_-12px_#121A2924]"
         >
-          <LayoutWrapper className="flex max-h-[calc(100dvh-6rem)] flex-col overflow-y-auto py-6">
+          <LayoutWrapper className="flex max-h-[calc(100dvh-6rem)] flex-col overflow-x-hidden overflow-y-auto py-6">
             <div
               className={cn(
                 "grid gap-y-5",
@@ -334,7 +349,7 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
                 <Fragment key={column.title}>
                   <div
                     className={cn(
-                      "px-2 sm:px-5",
+                      "min-w-0 px-2 sm:px-5",
                       index === 0 && "sm:ps-0",
                       rentColumns.length >= 4
                         ? cn(
@@ -352,7 +367,10 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
                     </p>
                     <ul className="mt-2 flex flex-col gap-0.5">
                       {column.links.map((link) => (
-                        <li key={`${link.href}-${link.label}`}>
+                        <li
+                          key={`${link.href}-${link.label}`}
+                          className="min-w-0"
+                        >
                           <MenuLink item={link} onSelect={() => show(null)} />
                         </li>
                       ))}
@@ -367,7 +385,10 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
                         </p>
                         <ul className="mt-1.5 flex flex-col gap-0.5">
                           {nav.dealers.links.map((link) => (
-                            <li key={`${link.href}-${link.label}`}>
+                            <li
+                              key={`${link.href}-${link.label}`}
+                              className="min-w-0"
+                            >
                               <MenuLink
                                 item={link}
                                 onSelect={() => show(null)}
@@ -385,7 +406,10 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
                         </p>
                         <ul className="mt-1.5 flex flex-col gap-0.5">
                           {column.extra.links.map((link) => (
-                            <li key={`${link.href}-${link.label}`}>
+                            <li
+                              key={`${link.href}-${link.label}`}
+                              className="min-w-0"
+                            >
                               <MenuLink
                                 item={link}
                                 onSelect={() => show(null)}
@@ -414,9 +438,10 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
       {open === "brands" ? (
         <div
           onMouseEnter={cancelClose}
-          className="absolute top-full left-1/2 z-50 w-screen -translate-x-1/2 border-b border-border-subtle bg-background-primary text-text-primary shadow-[0px_24px_32px_-12px_#121A2924]"
+          style={menuWidth ? { width: `${menuWidth}px` } : undefined}
+          className="absolute top-full left-1/2 z-50 w-full -translate-x-1/2 overflow-x-hidden border-b border-border-subtle bg-background-primary text-text-primary shadow-[0px_24px_32px_-12px_#121A2924]"
         >
-          <LayoutWrapper className="flex max-h-[calc(100dvh-6rem)] flex-col py-6">
+          <LayoutWrapper className="flex max-h-[calc(100dvh-6rem)] flex-col overflow-x-hidden py-6">
             <div className="flex shrink-0 flex-col items-stretch justify-between gap-3 pb-5 sm:flex-row sm:items-center sm:gap-4">
               <label className="relative flex h-11 w-full items-center gap-2 rounded-full border border-border-default bg-background-primary px-4 py-2 transition-colors focus-within:border-primary sm:max-w-[380px]">
                 <SearchIcon
@@ -441,9 +466,9 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
                 {nav.emptyBrands}
               </p>
             ) : (
-              <ul className="filter-scrollbar grid min-h-[180px] max-h-[260px] flex-1 content-start grid-cols-1 gap-x-4 gap-y-1.5 overflow-y-auto pe-2 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              <ul className="filter-scrollbar grid min-h-[180px] max-h-[260px] flex-1 content-start grid-cols-1 gap-x-4 gap-y-1.5 overflow-x-hidden overflow-y-auto pe-2 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                 {brands.map((brand) => (
-                  <li key={`${brand.slug}-${brand.href}`}>
+                  <li key={`${brand.slug}-${brand.href}`} className="min-w-0">
                     <Link
                       href={brand.href}
                       prefetch={false}
@@ -519,7 +544,7 @@ function MenuLink({
       href={item.href}
       prefetch={false}
       onClick={onSelect}
-      className="flex min-h-[36px] w-full items-center justify-between gap-3 rounded-[8px] px-3 py-1.5 text-body-small font-normal leading-[1.4] text-text-primary transition-colors hover:bg-primary/10 hover:text-primary sm:text-[15px]"
+      className="flex min-h-[36px] w-full min-w-0 items-center justify-between gap-3 rounded-[8px] px-3 py-1.5 text-body-small font-normal leading-[1.4] text-text-primary transition-colors hover:bg-primary/10 hover:text-primary sm:text-[15px]"
     >
       <span className="truncate">{item.label}</span>
       {item.badge ? (

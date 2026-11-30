@@ -227,6 +227,7 @@
     "automatic": "أوتوماتيك",
     "manual": "يدوي",
     "supplier": "المورّد",
+    "viewOfferLabel": "عرض العرض",
     "supplierPrice": "سعر المورّد {price}",
     "view": "عرض السيارة",
     "like": "إضافة السيارة إلى المفضلة",
