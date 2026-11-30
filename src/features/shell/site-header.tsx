@@ -67,10 +67,7 @@ async function Preferences({
           className="size-6 border-none bg-transparent p-0 text-body font-medium leading-[1.5] text-text-inverse transition-colors hover:bg-white/10 hover:text-text-inverse group-data-[transparent=false]:text-text-primary group-data-[transparent=false]:hover:bg-primary/10 group-data-[transparent=false]:hover:text-primary in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:hover:bg-primary/10 in-data-[mega-menu-open=true]:hover:text-primary lg:h-9 lg:w-auto lg:gap-2 lg:px-2"
           aria-label={`${currency} - ${active?.placeName ?? t("menu")}`}
         >
-          <Link
-            href="/auth/signin"
-            className="flex items-center justify-center"
-          >
+          <Link href="/" className="flex items-center justify-center">
             <UserRoundIcon className="size-6 shrink-0" aria-hidden="true" />
             <span className="hidden whitespace-nowrap text-body font-medium leading-[1.5] lg:inline">
               {t("signIn")}
