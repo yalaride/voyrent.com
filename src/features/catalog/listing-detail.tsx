@@ -20,7 +20,6 @@ import {
   type RentalTermItem,
 } from "@/components/car-detail/ListingRentalTerms";
 import {
-  CheckIcon,
   ChevronRightIcon,
   HeartIcon,
   ShareIcon,
@@ -170,22 +169,82 @@ export async function ListingDetail({
       locale,
     );
 
-  const daily = formatConverted(listing.dailyPriceMinor);
-  const weeklyMinor = details.weeklyPriceMinor ?? listing.dailyPriceMinor * 7;
-  const weekly = formatConverted(weeklyMinor);
-  const monthlyMinor =
+  // Current & original prices (matches ListingSection 1.35x markup when API has no originalPrice)
+  const dailyConvertedMinor = convertMinor(
+    listing.dailyPriceMinor,
+    listing.currency,
+    currency,
+  );
+  const weeklySourceMinor =
+    details.weeklyPriceMinor ?? listing.dailyPriceMinor * 7;
+  const weeklyConvertedMinor = convertMinor(
+    weeklySourceMinor,
+    listing.currency,
+    currency,
+  );
+  const monthlySourceMinor =
     listing.monthlyPriceMinor ?? listing.dailyPriceMinor * 22;
-  const monthly = formatConverted(monthlyMinor);
+  const monthlyConvertedMinor = convertMinor(
+    monthlySourceMinor,
+    listing.currency,
+    currency,
+  );
 
-  const originalDaily = details.originalDailyPriceMinor
-    ? formatConverted(details.originalDailyPriceMinor)
-    : null;
-  const originalWeekly = details.originalWeeklyPriceMinor
-    ? formatConverted(details.originalWeeklyPriceMinor)
-    : null;
-  const originalMonthly = details.originalMonthlyPriceMinor
-    ? formatConverted(details.originalMonthlyPriceMinor)
-    : null;
+  const daily = formatMoney(dailyConvertedMinor, currency, locale);
+  const weekly = formatMoney(weeklyConvertedMinor, currency, locale);
+  const monthly = formatMoney(monthlyConvertedMinor, currency, locale);
+
+  const hasExplicitOriginalDaily =
+    typeof details.originalDailyPriceMinor === "number" &&
+    details.originalDailyPriceMinor > listing.dailyPriceMinor;
+
+  const originalDailyConvertedMinor = hasExplicitOriginalDaily
+    ? convertMinor(
+        details.originalDailyPriceMinor as number,
+        listing.currency,
+        currency,
+      )
+    : Math.round(dailyConvertedMinor * 1.35);
+
+  const originalWeeklyConvertedMinor =
+    typeof details.originalWeeklyPriceMinor === "number" &&
+    details.originalWeeklyPriceMinor > weeklySourceMinor
+      ? convertMinor(
+          details.originalWeeklyPriceMinor,
+          listing.currency,
+          currency,
+        )
+      : hasExplicitOriginalDaily
+        ? originalDailyConvertedMinor * 7
+        : Math.round(weeklyConvertedMinor * 1.35);
+
+  const originalMonthlyConvertedMinor =
+    typeof details.originalMonthlyPriceMinor === "number" &&
+    details.originalMonthlyPriceMinor > monthlySourceMinor
+      ? convertMinor(
+          details.originalMonthlyPriceMinor,
+          listing.currency,
+          currency,
+        )
+      : hasExplicitOriginalDaily
+        ? originalDailyConvertedMinor * 22
+        : Math.round(monthlyConvertedMinor * 1.35);
+
+  const originalDaily = formatMoney(
+    originalDailyConvertedMinor,
+    currency,
+    locale,
+  );
+  const originalWeekly = formatMoney(
+    originalWeeklyConvertedMinor,
+    currency,
+    locale,
+  );
+  const originalMonthly = formatMoney(
+    originalMonthlyConvertedMinor,
+    currency,
+    locale,
+  );
 
   // Per-period mileage limits (API values or calculated fallbacks)
   const dailyMileageKm =
@@ -256,13 +315,6 @@ export async function ListingDetail({
       chauffeurText: formatChauffeur(chauffeurMonthlyMinor, monthUnit),
     },
   ];
-
-  const minRentalText =
-    details.minDays && details.minDays > 1 && t.has("minDays")
-      ? t("minDays", { count: details.minDays })
-      : tf("oneDayRentalAvailable", "1 day rental available");
-  const showInsuranceIncluded = details.insuranceIncluded !== false;
-  const insuranceIncludedText = tf("insuranceIncluded", "Insurance included");
 
   const rawImages =
     "images" in listing && Array.isArray(listing.images)
@@ -645,7 +697,7 @@ export async function ListingDetail({
         </LayoutWrapper>
       </div>
 
-      <LayoutWrapper className="pb-24 sm:pb-12">
+      <LayoutWrapper className="pb-24 sm:pb-[var(--spacing-space-20)]">
         {/* Mobile & Tablet Gallery (< lg) */}
         <ListingMobileGallery
           images={galleryImages}
@@ -668,9 +720,10 @@ export async function ListingDetail({
         />
 
         {/* Main Responsive Layout */}
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8 xl:grid-cols-[minmax(0,845px)_minmax(0,1fr)]">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_411px]">
+          {" "}
           {/* Left Column Group */}
-          <div className="contents lg:flex lg:flex-col lg:gap-6">
+          <div className="contents lg:flex lg:flex-col lg:gap-[var(--spacing-space-20)]">
             {/* 1. Title + Location + Last Updated + Action Buttons */}
             <header className="order-1 flex flex-col gap-[var(--spacing-space-12)] sm:gap-[var(--spacing-space-16)]">
               <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
@@ -708,8 +761,8 @@ export async function ListingDetail({
               </div>
             </header>
 
-            {/* 2. Pricing Card + Rental Availability / Insurance Highlights */}
-            <div className="order-2 flex flex-col gap-4 sm:gap-6">
+            {/* 2. Pricing Card */}
+            <div className="order-2">
               <ListingPricingCard
                 title={pricingTitle}
                 periods={pricingPeriods}
@@ -733,24 +786,6 @@ export async function ListingDetail({
                   )
                 }
               />
-
-              <div className="flex flex-wrap items-center gap-x-10 gap-y-3 rounded-[var(--radius-24)] border border-border-default bg-background-primary px-4 py-4 sm:px-8 sm:py-5">
-                <span className="inline-flex items-center gap-2.5 text-[14px] font-normal text-text-secondary sm:text-[15px]">
-                  <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-text-inverse">
-                    <CheckIcon className="size-3" />
-                  </span>
-                  <span>{minRentalText}</span>
-                </span>
-
-                {showInsuranceIncluded ? (
-                  <span className="inline-flex items-center gap-2.5 text-[14px] font-normal text-text-secondary sm:text-[15px]">
-                    <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-text-inverse">
-                      <CheckIcon className="size-3" />
-                    </span>
-                    <span>{insuranceIncludedText}</span>
-                  </span>
-                ) : null}
-              </div>
             </div>
 
             {/* 3. Overview Card */}
@@ -763,7 +798,7 @@ export async function ListingDetail({
                 {overviewRows.map((row) => (
                   <div
                     key={row.label}
-                    className="flex min-h-[52px] items-center justify-between gap-[var(--spacing-space-6)] border-b border-border-subtle py-[var(--spacing-space-12)] sm:min-h-[56px] sm:py-[var(--spacing-space-16)]"
+                    className="flex min-h-[52px] items-center justify-between gap-[var(--spacing-space-6)] border-b border-border-subtle py-[var(--spacing-space-12)] last:border-b-0 sm:min-h-[56px] sm:py-[var(--spacing-space-16)]"
                   >
                     <dt className="text-[14px] font-normal leading-[1.5] text-text-secondary sm:text-[15px]">
                       {row.label}
@@ -777,20 +812,21 @@ export async function ListingDetail({
             </section>
 
             {/* 4. Features + Installed Options & Packages Card */}
-            <ListingFeaturesCard
-              featuresTitle={featuresTitle}
-              categories={featureCategories}
-              viewAllFeaturesLabel={viewAllFeaturesLabel}
-              showLessLabel={showLessFeaturesLabel}
-              installedOptionsTitle={installedOptionsTitle}
-              installedOptions={installedOptions}
-              installedOptionsNote={installedOptionsNote}
-            />
+            <div className="order-5 ">
+              <ListingFeaturesCard
+                featuresTitle={featuresTitle}
+                categories={featureCategories}
+                viewAllFeaturesLabel={viewAllFeaturesLabel}
+                showLessLabel={showLessFeaturesLabel}
+                installedOptionsTitle={installedOptionsTitle}
+                installedOptions={installedOptions}
+                installedOptionsNote={installedOptionsNote}
+              />
+            </div>
           </div>
-
           {/* Dealer Info & Contact Card */}
           <aside className="order-3 flex h-fit w-full flex-col gap-[var(--spacing-space-16)] rounded-[var(--radius-24)] border border-border-default bg-background-primary p-4 sm:gap-[var(--spacing-space-20)] sm:p-[var(--spacing-space-24)] lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:order-none">
-            {/* Dealer Header (Review & rating section removed) */}
+            {/* Dealer Header */}
             <div className="flex items-center gap-[var(--spacing-space-12)]">
               <div className="relative flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-default bg-background-secondary text-sm font-semibold text-text-primary">
                 {details.supplierLogo ? (

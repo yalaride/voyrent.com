@@ -38,7 +38,7 @@ export function ListingPricingCard({
 
   return (
     <section className="flex flex-col gap-[var(--spacing-space-16)] rounded-[var(--radius-24)] border border-border-default bg-background-primary p-4 sm:gap-[var(--spacing-space-20)] sm:p-8">
-      <h2 className="text-[20px] font-semibold leading-[1.26] tracking-[-0.02em] text-text-primary sm:text-[24px]">
+      <h2 className="text-[24px] font-semibold leading-[1.26] tracking-[-0.02em] text-text-primary sm:text-[24px]">
         {title}
       </h2>
 
@@ -62,16 +62,18 @@ export function ListingPricingCard({
                   : "bg-transparent hover:bg-background-primary/50"
               }`}
             >
+              {/* UPDATED: Exact Figma typography (16px on sm+, 400 weight, 150% line-height, 0% tracking, line-through, middle align) */}
               {period.originalPrice ? (
-                <span className="text-xs font-normal text-text-secondary line-through sm:text-sm">
+                <span className="inline-block whitespace-nowrap font-sans text-[13px] font-normal leading-[1.5] tracking-normal text-text-secondary line-through align-middle sm:text-[16px]">
                   {period.originalPrice}
                 </span>
               ) : null}
+
               <div className="flex flex-col items-center justify-center sm:flex-row sm:items-baseline sm:gap-1">
-                <span className="text-[18px] font-bold leading-tight text-primary sm:text-[22px]">
+                <span className="whitespace-nowrap text-[18px] font-bold leading-tight text-primary sm:text-[22px]">
                   {period.price}
                 </span>
-                <span className="text-xs font-normal text-text-secondary sm:text-sm">
+                <span className="whitespace-nowrap text-xs font-normal text-text-secondary sm:text-sm">
                   <span className="hidden sm:inline">/ </span>
                   {period.unit}
                 </span>
