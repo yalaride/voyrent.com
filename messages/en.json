@@ -10,20 +10,55 @@
     "modelTitle": "Rent {make} {model} in {city}",
     "modelDescription": "Rental offers for the {make} {model} in {city}.",
     "filteredTitle": "{filter} in {city}",
-    "filteredDescription": "Compare {filter} rental cars in {city}."
+    "filteredDescription": "Compare {filter} rental cars in {city}.",
+    "marketplaceTitle": "Car Marketplace",
+    "companyTitle": "{company} – Car rental in {city}"
   },
   "Header": {
     "skip": "Skip to content",
     "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "back": "Back",
     "menu": "Menu",
-    "dealers": "List your cars",
     "chooseCity": "Choose a city or country",
     "language": "Language",
-    "currency": "Currency"
+    "currency": "Currency",
+    "rentCar": "Rent a Car",
+    "carBrands": "Car Brands",
+    "dealers": "For Dealers",
+    "signIn": "Sign In",
+    "displaySettings": "Display Settings",
+    "region": "Region",
+    "save": "Save",
+    "nav": {
+      "categories": "Categories",
+      "bodyTypes": "Body Types",
+      "period": "Rental by Period",
+      "trending": "Trending",
+      "forDealers": "For dealers",
+      "viewAll": "View all cars",
+      "luxury": "Luxury car rental {city}",
+      "sports": "Sports car rental {city}",
+      "noDeposit": "No deposit cars",
+      "economy": "Economy cars",
+      "suv": "SUV",
+      "sedan": "Sedan",
+      "convertible": "Convertible",
+      "van": "Van",
+      "monthly": "Monthly car rental",
+      "sevenSeater": "7 seater car rental",
+      "listCars": "List your cars",
+      "rentalBrands": "Rental Car Brands",
+      "searchBrand": "Search a brand...",
+      "oneCar": "1 car",
+      "manyCars": "{count} cars",
+      "noBrands": "No matching brands"
+    }
   },
   "Hero": {
     "eyebrow": "Local suppliers. No platform fee.",
-    "title": "Rent a car in {city}",
+    "title": "<line>Rent a Car in</line><line>{city}</line>",
+    "titlePrefix": "Rent a car in",
     "subtitle": "Compare makes, models, and car types across {country}. Daily and monthly rates, shown in the currency you choose."
   },
   "Search": {
@@ -50,17 +85,137 @@
     }
   },
   "BodyTypes": {
-    "title": "Browse by type",
-    "economy": "Economy",
-    "sedan": "Sedan",
-    "suv": "SUV",
-    "luxury": "Luxury",
-    "sports": "Sports",
-    "van": "Van",
-    "convertible": "Convertible"
+    "title": "Browse cars your way",
+    "suv": "Rent SUV",
+    "sports": "Rent Sports",
+    "crossover": "Rent Crossover",
+    "sedan": "Rent Sedan",
+    "luxury": "Rent Luxury",
+    "pickup": "Rent Pickup",
+    "monthly": "Rent Monthly",
+    "minivan": "Rent Minivan",
+    "electric": "Rent Electric",
+    "fourByFour": "Rent 4x4",
+    "carsCount": "{count} Cars",
+    "seeMore": "See more",
+    "seeLess": "See less",
+    "economy": "Rent Economy",
+    "van": "Rent Van",
+    "convertible": "Rent Convertible"
+  },
+  "Brands": {
+    "rollsRoyce": "Rolls-Royce",
+    "alfa-romeo": "Alfa Romeo",
+    "audi": "Audi",
+    "bentley": "Bentley",
+    "bestune": "Bestune",
+    "bmw": "BMW",
+    "byd": "BYD",
+    "cadillac": "Cadillac",
+    "changan": "Changan",
+    "chevrolet": "Chevrolet",
+    "citroen": "Citroën",
+    "dodge": "Dodge",
+    "dongfeng": "Dongfeng",
+    "exeed": "Exeed",
+    "ferrari": "Ferrari",
+    "fiat": "Fiat",
+    "ford": "Ford",
+    "gac": "GAC",
+    "geely": "Geely",
+    "genesis": "Genesis",
+    "gmc": "GMC",
+    "haval": "Haval",
+    "honda": "Honda",
+    "hyundai": "Hyundai",
+    "infiniti": "Infiniti",
+    "jac": "JAC",
+    "jaecoo": "Jaecoo",
+    "jaguar": "Jaguar",
+    "jeep": "Jeep",
+    "jetour": "Jetour",
+    "kia": "Kia",
+    "king-long": "King Long",
+    "lamborghini": "Lamborghini",
+    "land-rover": "Land Rover",
+    "lexus": "Lexus",
+    "lincoln": "Lincoln",
+    "mazda": "Mazda",
+    "mclaren": "McLaren",
+    "mercedes-benz": "Mercedes-Benz",
+    "mercedes-maybach": "Mercedes-Maybach",
+    "mg": "MG",
+    "mini": "MINI",
+    "mitsubishi": "Mitsubishi",
+    "nissan": "Nissan",
+    "omoda": "Omoda",
+    "opel": "Opel",
+    "peugeot": "Peugeot",
+    "porsche": "Porsche",
+    "renault": "Renault",
+    "rolls-royce": "Rolls-Royce",
+    "rox": "ROX",
+    "suzuki": "Suzuki",
+    "tesla": "Tesla",
+    "toyota": "Toyota",
+    "volkswagen": "Volkswagen",
+    "zeekr": "Zeekr"
+  },
+  "HeaderNav": {
+    "rentLabel": "Rent a car",
+    "brandsLabel": "Brands",
+    "dealersLabel": "Dealer Plans",
+    "searchPlaceholder": "Search a Brand...",
+    "emptyBrands": "No brands found matching your search.",
+    "brandsCountUnit": "brands",
+    "columns": {
+      "rentalCategories": {
+        "title": "Rental Categories",
+        "luxury": "Luxury",
+        "sports": "Sports",
+        "economy": "Economy",
+        "electric": "Electric",
+        "hybrid": "Hybrid",
+        "premium": "Premium"
+      },
+      "bodyTypes": {
+        "title": "Body Types",
+        "suv": "SUV",
+        "sedan": "Sedan",
+        "coupe": "Coupe",
+        "convertible": "Convertible",
+        "hatchback": "Hatchback",
+        "vanMinivan": "Van & Minivan",
+        "pickup": "Pickup"
+      },
+      "rentalPeriods": {
+        "title": "Rental Periods",
+        "hourly": "Hourly",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly",
+        "longTerm": "Long-term",
+        "longTermBadge": "Save 30%"
+      },
+      "trendingNow": {
+        "title": "Trending Now",
+        "weekendDeals": "Weekend Deals",
+        "weekendDealsBadge": "Hot",
+        "cheapRentals": "Cheap Rentals",
+        "cheapRentalsBadge": "-20%",
+        "airportPickup": "Airport Pickup",
+        "airportPickupBadge": "New"
+      },
+      "popularCategories": {
+        "title": "Popular Categories",
+        "monthlyOffers": "Monthly Offers",
+        "selfDrive": "Self-Drive",
+        "chauffeurDriven": "Chauffeur-Driven"
+      }
+    }
   },
   "Listings": {
-    "featured": "Available in {city}",
+    "featured": "Featured",
     "results": "{count, plural, one {# car} other {# cars}}",
     "emptyTitle": "No cars match this search",
     "emptyBody": "Try another make, model, or car type.",
@@ -79,22 +234,246 @@
     "request": "Request this car",
     "requestNote": "Booking requests will go to the supplier through the NestJS API. That connection is not live yet.",
     "back": "Back to search",
+    "branchPickup": "Branch Pick-up",
+    "deliveryToYou": "Delivery to You",
     "previous": "Previous",
     "next": "Next",
-    "pageStatus": "Page {page} of {pages}"
+    "pageStatus": "Page {page} of {pages}",
+    "bestDealsTitle": "Best car deals this week",
+    "bestDealsSubtitle": "Vehicles priced below market — verified by our deal intelligence",
+    "shopAllDeals": "Shop",
+    "premium": "Premium",
+    "freeDelivery": "Free Delivery",
+    "minDays": "{count, plural, one {1 - day minimum} other {# - days minimum}}",
+    "insuranceIncluded": "Insurance included",
+    "kmLimit": "{count} km",
+    "perDayShort": "/ day",
+    "perWeekShort": "/ week",
+    "perMonthShort": "/ month",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "share": "Share",
+    "save": "Save",
+    "prevImage": "Previous image",
+    "nextImage": "Next image",
+    "showMoreImages": "Show more",
+    "lastUpdatedDefault": "Recently updated",
+    "pricingTitle": "Pricing",
+    "dayUnit": "day",
+    "weekUnit": "week",
+    "monthUnit": "mon",
+    "includedMileage": "Included mileage limit",
+    "kmUnit": "km",
+    "kmValue": "{count} km",
+    "additionalMileageCharges": "Additional mileage charges",
+    "chauffeurCharges": "Additional Chauffeur / Driver charges",
+    "overviewTitle": "Overview",
+    "bodyType": "Body Type",
+    "make": "Make",
+    "model": "Model",
+    "mileage": "Mileage",
+    "seatingCapacity": "Seating Capacity",
+    "passengers": "{count, plural, one {# passenger} other {# passengers}}",
+    "mpg": "Mpg",
+    "transmissionLabel": "Transmission",
+    "fuelType": "Fuel Type",
+    "gasoline": "Gasoline",
+    "engine": "Engine",
+    "featuresTitle": "Features",
+    "extColor": "Ext. Color",
+    "intColor": "Int. Color",
+    "featureComfort": "Comfort & Convenience",
+    "featureTechnology": "Technology & Connectivity",
+    "featureSafety": "Safety & driver assistance",
+    "featureAppearance": "Appearance & Style",
+    "featureBackupCamera": "Backup Camera",
+    "featureCleanTitle": "Clean Title",
+    "featureNoAccidents": "No Accidents",
+    "viewAllFeatures": "View all features",
+    "installedOptionsTitle": "Installed options & packages",
+    "installedOptionsNote": "*May replace standard equipment.",
+    "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
+    "openStatus": "Open",
+    "closesAt": "Closes at {time}",
+    "defaultOpeningHours": "9:00 AM - 7:00 PM",
+    "defaultClosesAtTime": "7:00 PM",
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "rentalTerms": "Rental Terms",
+    "mileagePolicy": "Mileage Policy",
+    "fuelPolicy": "Fuel Policy",
+    "depositPolicy": "Deposit Policy",
+    "rentalPolicy": "Rental Policy",
+    "close": "Close",
+    "viewOfferLabel": "View Offer",
+
+    "dealerInfoLocation": "Dealer's Info & Location",
+    "dealerInfoTitle": "Dealer Information",
+    "viewMoreDetail": "View more detail",
+    "viewAllCarsByDealer": "View All Cars by this Dealer",
+    "carFleet": "Car Fleet",
+    "listedIn": "Listed In",
+    "paymentModes": "Payment Modes",
+
+    "dealerPageTitle": "{name}: Live Offers in {city}",
+    "dealerPageSubtitle": "Choose among {count, plural, one {# rental car} other {# rental cars}} and book directly via VoyRent. Zero commission, zero booking fees!",
+    "instantCallOrWhatsapp": "Instant call or WhatsApp",
+    "bookDirectWithDealer": "Book direct with dealer",
+    "ratesUpdatedDaily": "Rates updated daily",
+
+    "branchInCity": "Branch in {city}",
+    "branchLocations": "Branch Locations",
+    "shopTimings": "Shop Timings",
+    "deliveryPickupServices": "Delivery & Pick-up Services",
+    "fastDeliveryLocations": "Fast Delivery Locations",
+    "goodToKnow": "Good to know",
+    "languagesSpoken": "Languages Spoken",
+    "aboutDealer": "About {name}",
+    "companyEmptyFilteredTitle": "No cars from {company} match your selected filters.",
+    "companyEmptyFilteredBody": "Try clearing or adjusting your filters to see more vehicles from {company}.",
+    "companyEmptyDefaultTitle": "No cars available from {company} in {city} right now.",
+    "companyEmptyDefaultBody": "Please check back later or browse all rental cars in {city}.",
+    "browseAllCityCars": "Browse all cars in {city}",
+
+    "fallbackMileage": "12,500 km",
+    "fallbackMpg": "22 City / 30 Hwy",
+    "fallbackEngine": "3.0L V6 Twin-Turbo",
+    "fallbackExtColor": "Obsidian Black",
+    "fallbackIntColor": "Beige Leather",
+    "fallbackDealerCityCountry": "{city}, Pakistan",
+    "fallbackListedIn1": "Sports Car Rentals in Model Town",
+    "fallbackPaymentModes": "Cash, Credit Card, Debit Card, Crypto",
+    "fallbackDealerAddress": "3914 Hempstead Tpke, Levittown, NY 11756",
+    "fallbackBranchLocation1": "Gulberg, Lahore",
+    "fallbackBranchLocation2": "Model Town, Lahore",
+    "fallbackDeliveryLocation1": "Airport Terminal 1",
+    "fallbackDeliveryLocation2": "Dubai Harbour",
+    "fallbackDeliveryLocation3": "Dubai South",
+    "fallbackDeliveryLocation4": "Ruwi",
+    "fallbackDeliveryLocation5": "Sheikh Zayed Road",
+    "fallbackDeliveryLocation6": "JBR",
+    "fallbackDeliveryLocation7": "Business Bay",
+    "fallbackDeliveryLocation8": "Palm Jumeirah",
+    "fallbackDeliveryLocation9": "Dubai Mall",
+    "fallbackFleetCommercial": "Commercial",
+    "fallbackFleetSuv": "SUV",
+    "fallbackFleetLuxury": "Luxury",
+    "fallbackFleetHybrid": "Hybrid",
+    "fallbackFleetConvertible": "Convertible",
+    "fallbackFleetSupercar": "Supercar",
+    "fallbackLanguageEnglish": "English",
+    "fallbackLanguageArabic": "Arabic",
+    "fallbackLanguageUrdu": "Urdu",
+    "fallbackLanguageFrench": "French",
+    "fallbackAboutDealer": "Discover luxury and comfort with {name}, your premier choice for car rentals in {city}. Whether you're a resident or a visitor, our aim is to make renting a premium automobile effortless and enjoyable. Our experienced and knowledgeable staff is dedicated to listening to your requirements and recommending the ideal vehicle for your journey, ensuring a seamless blend of style, luxury, and convenience.",
+
+    "oneDayRentalAvailable": "1 day rental available",
+    "showLess": "Show less",
+    "chauffeurTooltip": "Optional professional chauffeur service billed per selected rental period.",
+    "mileagePolicyTooltip": "Included mileage applies per selected period. Extra distance beyond the limit is billed per km.",
+    "fuelPolicyTooltip": "Full-to-full fuel policy: return the vehicle with the same fuel level as provided at pickup.",
+    "depositPolicyTooltip": "A refundable security deposit may be required at pickup and is released after vehicle inspection.",
+    "rentalPolicyTooltip": "Valid driver's license, ID or passport, and minimum age requirements apply at rental pickup.",
+    "fallbackComfort1": "Dual-Zone Climate Control",
+    "fallbackComfort2": "Keyless Entry & Push Start",
+    "fallbackComfort3": "Leather Upholstery",
+    "fallbackTech1": "Apple CarPlay & Android Auto",
+    "fallbackTech2": "Bluetooth Audio & Hands-Free",
+    "fallbackTech3": "Digital Instrument Cluster",
+    "fallbackSafety1": "Adaptive Cruise Control",
+    "fallbackSafety2": "Blind Spot Monitoring",
+    "fallbackSafety3": "360° Parking Sensors",
+    "fallbackAppearance1": "LED Headlights",
+    "fallbackAppearance2": "Alloy Wheels",
+    "fallbackAppearance3": "Panoramic Sunroof"
   },
   "Cities": {
-    "title": "Cities in {country}"
+    "title": "Cities in {country}",
+    "sliderTitle": "Find car rental services near you",
+    "carsAvailable": "{count}+ cars available",
+    "previousSlide": "Previous cities",
+    "nextSlide": "Next cities"
+  },
+  "Blog": {
+    "title": "Learn Before You Buy",
+    "subtitle": "Make informed decisions with practical guides, comparisons, and expert resources designed for every car buyer.",
+    "viewAll": "View All",
+    "readTime": "{minutes} min read",
+    "fallbackPosts": {
+      "post1Title": "How to Buy a Used Car Without Overpaying",
+      "post1Date": "Jul 2026",
+      "post2Title": "Understanding Auto Loans",
+      "post2Date": "Jul 2026",
+      "post3Title": "Used Car Buying Checklist",
+      "post3Date": "Jul 2026"
+    }
   },
   "Trust": {
     "title": "A marketplace, not a middleman",
     "rangeTitle": "Make, model, and type",
     "rangeBody": "Search the way drivers actually look: brand, model, body type, or a popular request.",
     "priceTitle": "Supplier prices",
-    "priceBody": "The rate comes from the rental company. GleeCars does not add a commission on top.",
+    "priceBody": "The rate comes from the rental company. VoyRent does not add a commission on top.",
     "marketTitle": "Many markets, one search",
     "marketBody": "Switch country, city, language, and currency without starting over."
   },
+  "DealerBanner": {
+    "title": "Move inventory faster with qualified buyers.",
+    "subtitle": "Get an instant cash offer, list to millions of buyers, or sell to a verified dealer near you. You choose what works.",
+    "joinCta": "Join as a Dealer",
+    "pricingCta": "See Pricing",
+    "badgeDashboard": "Dealer Dashboard",
+    "badgeInventory": "Manage Inventory",
+    "badgeCalls": "Direct Customer Calls",
+    "imageAlt": "Car dealership advisor presenting vehicles to buyers"
+  },
+  "Faq": {
+    "title": "Everything You Need to Know",
+    "subtitle": "Manage inventory, track buyer inquiries, and stay in control with a single, easy-to-use dashboard.",
+    "items": {
+      "q1": {
+        "question": "How does VoyRent verify listings?",
+        "answer": "We review listings to help reduce duplicate, incomplete, or misleading posts. While we aim to maintain listing quality, we recommend that buyers inspect the vehicle and verify all details before making a purchase."
+      },
+      "q2": {
+        "question": "Is VoyRent a dealership?",
+        "answer": "No. VoyRent is a marketplace that connects buyers and renters directly with verified dealers and rental partners. We do not own the vehicles listed on the platform."
+      },
+      "q3": {
+        "question": "Can I contact a seller directly?",
+        "answer": "Yes. Every listing lets you reach out directly to the dealer or seller by phone, WhatsApp, or inquiry form with no middleman markup."
+      },
+      "q4": {
+        "question": "Why do some cars have more photos than others?",
+        "answer": "Dealers and partners upload photos directly for each vehicle. We encourage complete multi-angle galleries, though photo counts vary depending on the seller."
+      },
+      "q5": {
+        "question": "How do I know if a car is priced fairly?",
+        "answer": "You can compare similar makes, models, years, and mileage across multiple dealers in your city on VoyRent to see transparent supplier pricing."
+      },
+      "q6": {
+        "question": "What should I check before contacting a seller?",
+        "answer": "Review the vehicle specifications, model year, mileage, included rental or purchase terms, and pickup location before reaching out to confirm availability."
+      }
+    }
+  },
+  "AppCta": {
+    "title": "Go further with <brand>VoyRent</brand>",
+    "subtitle": "Download the VoyRent app to book cars faster, manage reservations anytime, and unlock exclusive deals. Get it on the App Store, Google Play, or scan the QR code.",
+    "googlePlayTop": "Get it on",
+    "googlePlayName": "Google Play",
+    "appStoreTop": "Download on the",
+    "appStoreName": "App Store",
+    "imageAlt": "VoyRent mobile app preview on smartphones"
+  },
+
   "Footer": {
     "resourcesTitle": "Resources",
     "usedCarsDubai": "Used Cars Dubai",
@@ -112,17 +491,21 @@
     "termsConditions": "Terms & Conditions",
     "cookiePolicy": "Cookie Policy",
     "supportTitle": "Support",
-    "email": "contact@gleeonedrive.com",
-    "phone": "+92 339 0500 659",
-    "socialLabel": "Social media",
+    "contactEmail": "contact@VoyRent.com",
+    "contactPhone": "+92 339 0500 659",
+    "socialLabel": "Social media links",
     "socialFacebook": "Facebook",
     "socialLinkedin": "LinkedIn",
     "socialInstagram": "Instagram",
     "copyright": "© 2026 Copyright by Rizitech",
-    "paymentsLabel": "Accepted payment methods"
+    "paymentsLabel": "Accepted payment methods",
+    "paymentVisa": "Visa",
+    "paymentMastercard": "Mastercard",
+    "paymentUnionPay": "UnionPay"
   },
+
   "Dealers": {
-    "title": "Supply cars on GleeCars",
+    "title": "Supply cars on VoyRent",
     "body": "Rental companies keep their own prices and talk to drivers directly. Dealer onboarding will connect to the NestJS platform. The dealer tools live in a separate application."
   },
   "Errors": {
@@ -133,6 +516,424 @@
     "unexpectedBody": "Reload this page. If it continues, the catalog service may be unavailable.",
     "retry": "Try again"
   },
+
+  "SearchToolbar": {
+    "zeroDeposit": "Zero Deposit",
+    "monthly": "Monthly",
+    "airportDelivery": "Airport Delivery",
+    "seatsCount": "{count} Seats",
+    "clearFilter": "Clear Filter:",
+    "removeFilter": "Remove {label} filter",
+    "sortBy": "Sort By:",
+    "sortRecommended": "Best Deals",
+    "sortPriceAsc": "Price: Low to High",
+    "sortPriceDesc": "Price: High to Low"
+  },
+
+  "FilterSidebar": {
+    "filter": "Filter",
+    "filterWithCount": "Filter ({count})",
+    "filtersHeading": "Filters",
+    "closeFilters": "Close filters",
+    "clearAllFilters": "Clear all filters",
+    "carType": "Car Type",
+    "brandAndModel": "Brand & Model",
+    "brand": "Brand",
+    "allBrands": "All Brands",
+    "model": "Model",
+    "allModels": "All Models",
+    "rentalTerm": "Rental Term",
+    "daily": "Daily",
+    "monthly": "Monthly",
+    "carRentalOptions": "Car Rental Options",
+    "allOptions": "All Options",
+    "withoutDeposit": "Without Deposit",
+    "numberOfSeats": "Number of Seats",
+    "seatsCount": "{count} Seats",
+    "deliveryOptions": "Delivery Options",
+    "airportDelivery": "Airport Delivery",
+    "modelYear": "Model Year",
+    "transmission": "Transmission",
+    "fuelType": "Fuel Type",
+    "locationAndArea": "Location & Area",
+    "carFeatures": "Car Features",
+    "exteriorCarColor": "Exterior Car Color"
+  },
+
+  "PrivacyPolicy": {
+    "breadcrumb": {
+      "ariaLabel": "Breadcrumb",
+      "home": "Home",
+      "current": "Privacy Policy"
+    },
+    "hero": {
+      "title": "Privacy Policy",
+      "subtitle": "This policy describes how VoyRent collects, uses, and protects your personal information when you use our platform and services.",
+      "lastUpdated": "Last updated: October 10, 2026"
+    },
+    "introduction": {
+      "title": "Introduction",
+      "p1": "VoyRent respects your privacy and is committed to protecting personal information collected from you through our website and mobile application (herein collectively referred to as the “Platform”). This privacy policy governs the way we collect and use information, and by using the services on our Platform (“Services”) you agree to be bound by this policy. All references within this policy to 'we/us/our' refer to <siteLink>VoyRent.com</siteLink>. This Privacy Policy is in addition to any other terms and conditions applicable to the Platform. Specific privacy terms contained in any documents made available by us should be read together with this Privacy Policy.",
+      "p2": "The Website Policies and Terms & Conditions may be changed or updated occasionally to meet the requirements and standards. Therefore, the Customers’ are encouraged to frequently visit these sections to be updated about the changes on the website. Modifications will be effective on the day they are posted.",
+      "p3": "We reserve the right, at our discretion, to modify or remove portions of this Privacy Policy at any time. You should review this Privacy Policy periodically so that you are updated on any changes. We do not make any representations about third party web sites that may be linked to the Platform. Information we collect when you use the Services you will have the option to provide us with personal information, such as your email address, so that we may keep you informed. We use this to provide the Services."
+    },
+    "rentalGuide": {
+      "title": "What to look for in your rental",
+      "description": "Finding the perfect rental car at the right price doesn't have to be difficult. With VoyRent's \"Bid My Price\" feature, you can negotiate the rental price instead of simply accepting the listed rate. This gives travelers more flexibility and the opportunity to save money while booking from verified rental operators."
+    },
+    "roadRules": {
+      "title": "Road rules worth memorizing",
+      "description": "Speed limits are strictly enforced by camera. Stick within the posted limit plus the small grace buffer, signal every lane change, and never undertake on the right. Roundabouts give way to the left. VoyRent's <strong>Bid My Price</strong> feature gives customers more control over the car rental process. Instead of accepting fixed prices, you have the opportunity to negotiate a better deal while booking through a trusted marketplace. Search for a vehicle, compare options, make an offer, and complete your booking to get a smoother rental and a better price on your next trip.",
+      "bullets": {
+        "contactDetails": "Information such as your name, email address, and other contact details, including information you provide by filling in forms on the Platform.",
+        "noCardStorage": "Credit or debit card information, and data that personally identifies you, will <strong>NOT</strong> be stored, sold, shared, rented, or transferred to third parties.",
+        "noCardThirdParty": "We will not pass any credit or debit card information to <strong>third parties</strong>.",
+        "securityMeasures": "We take appropriate hardware and software measures to keep data confidential and secure. VoyRent cannot guarantee the security of information disclosed online.",
+        "correspondence": "If you contact us, we may keep a record of that correspondence.",
+        "surveys": "We may ask you to complete surveys used for research. You do not have to take part.",
+        "ipAddress": "We may use your Internet Protocol (IP) address, a unique number assigned to your computer or your Internet service provider. We use it to diagnose problems with our server and to administer our website. An IP address can help identify a connection, but it does not contain personal details about you."
+      },
+      "confirmation": {
+        "title": "The confirmation contains:",
+        "items": {
+          "operatorContacts": "The rental operator's contact details",
+          "pickupInstructions": "Vehicle pickup instructions"
+        }
+      }
+    },
+
+    "cookies": {
+      "title": "Cookies and Tracking Technologies",
+      "description": "We use cookies and similar tracking technologies to track activity on our platform and hold certain analytical information to enhance your experience.",
+      "table": {
+        "headers": {
+          "type": "Cookie Type",
+          "purpose": "Purpose"
+        },
+        "rows": {
+          "essential": {
+            "type": "Essential",
+            "purpose": "Required for core website functionality such as login and booking"
+          },
+          "analytics": {
+            "type": "Analytics",
+            "purpose": "Helps us understand how visitors interact with our website"
+          },
+          "preferences": {
+            "type": "Preferences",
+            "purpose": "Remembers your settings, language, and display preferences"
+          },
+          "marketing": {
+            "type": "Marketing",
+            "purpose": "Used to deliver relevant communications and measure campaign effectiveness"
+          }
+        }
+      }
+    },
+
+    "payments": {
+      "title": "Payments",
+      "description": "Speed limits are strictly enforced by camera. Stick within the posted limit plus the small grace buffer, signal every lane change, and never undertake on the right. Roundabouts give way to the left. VoyRent's Bid My Price feature gives customers more control over the car rental process. Instead of accepting fixed prices, you have the opportunity to negotiate a better deal while booking through a trusted marketplace.",
+      "securityNote": "We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction."
+    }
+  },
+  "MarketplaceBenefits": {
+    "title": "Dubai’s First All-in-One Car App",
+    "items": {
+      "hugeSelection": {
+        "title": "Huge Selection",
+        "description": "Browse and compare live offers from a wide range of car rentals and used cars for sale near you. Our rental and used cars app."
+      },
+      "freeOfCharge": {
+        "title": "Free of Charge",
+        "description": "No commissions. No booking or platform fees. Unlike other car rental apps in Dubai, we keep it free whether you're renting a car."
+      },
+      "bestRates": {
+        "title": "Best Rates",
+        "description": "Find affordable, best-in-market car rental prices without any markups or middlemen. Compare real-time used car prices."
+      },
+      "localSuppliers": {
+        "title": "Local Suppliers & Sellers",
+        "description": "All cars on our car rental app are listed by licensed UAE suppliers. Used car listings come directly from individuals and car dealerships."
+      },
+      "bookOrBuyDirectly": {
+        "title": "Book or Buy Directly",
+        "description": "Skip third parties and extra fees. Rent cars or buy used ones straight from suppliers and sellers through our rent a car app or website."
+      },
+      "shortlistShare": {
+        "title": "Shortlist & Share",
+        "description": "Save your favourite rental and for-sale cars in one place to compare later. Share listings easily with friends or family."
+      }
+    }
+  },
+  "RentingSteps": {
+    "title": "Renting a car, made simple",
+    "previousSlide": "Previous step",
+    "nextSlide": "Next step",
+    "steps": {
+      "searchCompare": {
+        "title": "Search & Compare Cars",
+        "description": "Browse cars from multiple rental companies. Filter by car type, brand, price, and rental dates to find the right option.",
+        "imageAlt": "Search and compare cars screen inside the app"
+      },
+      "chooseCar": {
+        "title": "Choose Your Car",
+        "description": "Explore car details, compare prices, check availability, and select the rental option that best fits your needs.",
+        "imageAlt": "Car details and price comparison screen"
+      },
+      "contactBook": {
+        "title": "Contact & Book Directly",
+        "description": "Call or WhatsApp the rental company directly from the car listing to confirm availability, discuss details, and complete your booking.",
+        "imageAlt": "Direct call and WhatsApp booking screen"
+      }
+    }
+  },
+  "DealerPlansCta": {
+    "title": "Own a car rental company?",
+    "description": "List your cars on VoyRent and reach renters directly.",
+    "buttonLabel": "View Dealer Plans"
+  },
+  "DealerPlans": {
+    "metaTitle": "List Your Fleet",
+    "hero": {
+      "title": "Make Your Car Earn",
+      "subtitle": "List your cars where renters are already searching, then use featured placement and refreshes to keep them seen."
+    },
+    "form": {
+      "heading": "List Your Fleet Today",
+      "submit": "Submit",
+      "successMessage": "Thank you! Our team will contact you shortly.",
+      "validationError": "Please fill in all required fields.",
+      "fields": {
+        "yourName": {
+          "label": "Your Name",
+          "placeholder": "Anas Ansari"
+        },
+        "companyName": {
+          "label": "Company Name",
+          "placeholder": "Priceless"
+        },
+        "jobTitle": {
+          "label": "Job Title",
+          "placeholder": "Select job title"
+        },
+        "fleetSize": {
+          "label": "Fleet Size",
+          "placeholder": "Select fleet size"
+        },
+        "contactNo": {
+          "label": "Contact No",
+          "placeholder": "300 1234567"
+        },
+        "email": {
+          "label": "Email Address",
+          "placeholder": "Enter email address"
+        },
+        "country": {
+          "label": "Country",
+          "placeholder": "Select country"
+        },
+        "city": {
+          "label": "City",
+          "placeholder": "Select city"
+        }
+      },
+      "options": {
+        "jobTitles": {
+          "ownerFounder": "Owner / Founder",
+          "fleetManager": "Fleet Manager",
+          "operationsManager": "Operations Manager",
+          "salesManager": "Sales Manager",
+          "marketingManager": "Marketing Manager"
+        },
+        "fleetSizes": {
+          "1to5": "1 - 5 Cars",
+          "6to20": "6 - 20 Cars",
+          "21to50": "21 - 50 Cars",
+          "51to100": "51 - 100 Cars",
+          "100plus": "100+ Cars"
+        },
+        "countries": {
+          "uae": "UAE",
+          "saudiArabia": "Saudi Arabia",
+          "pakistan": "Pakistan",
+          "uk": "United Kingdom",
+          "us": "United States"
+        },
+        "cities": {
+          "dubai": "Dubai",
+          "abuDhabi": "Abu Dhabi",
+          "sharjah": "Sharjah",
+          "ajman": "Ajman",
+          "riyadh": "Riyadh",
+          "jeddah": "Jeddah",
+          "dammam": "Dammam",
+          "karachi": "Karachi",
+          "lahore": "Lahore",
+          "islamabad": "Islamabad",
+          "london": "London",
+          "manchester": "Manchester",
+          "birmingham": "Birmingham",
+          "newYork": "New York",
+          "losAngeles": "Los Angeles",
+          "chicago": "Chicago"
+        }
+      }
+    },
+    "plans": {
+      "title": "Select a plan that suits your business needs",
+      "subtitle": "Manage inventory, track buyer inquiries, and stay in control with a single, easy-to-use dashboard.",
+      "cta": "Request Quote",
+      "previousPlan": "Previous plan",
+      "nextPlan": "Next plan",
+      "billing": {
+        "monthly": "Monthly",
+        "annually": "Annually"
+      },
+      "countries": {
+        "uae": "UAE",
+        "saudiArabia": "Saudi Arabia",
+        "pakistan": "Pakistan",
+        "uk": "United Kingdom",
+        "us": "United States"
+      },
+      "packs": {
+        "starter": {
+          "title": "Starter Pack",
+          "subtitle": "Essential for new businesses",
+          "monthly": {
+            "listings": "{count} Car Listings",
+            "refreshes": "{count} Refreshes",
+            "visibility": "Visible on Web + App"
+          },
+          "annually": {
+            "listings": "{count} Car Listings / year",
+            "refreshes": "{count} Refreshes / year",
+            "visibility": "Visible on Web + App (Priority Sync)"
+          }
+        },
+        "pro": {
+          "title": "Pro Pack",
+          "subtitle": "Best for customer growth",
+          "badge": "Special Offer",
+          "annualBadge": "Save 20%",
+          "monthly": {
+            "listings": "{count} Car Listings",
+            "refreshes": "{count} Refreshes",
+            "visibility": "Visible on Web + App",
+            "featured": "Featured Listing"
+          },
+          "annually": {
+            "listings": "{count} Car Listings / year",
+            "refreshes": "{count} Refreshes / year",
+            "visibility": "Visible on Web + App",
+            "featured": "Featured Listing + 2 Months Free"
+          }
+        },
+        "luxury": {
+          "title": "Luxury Pack",
+          "subtitle": "Features for larger fleets",
+          "monthly": {
+            "listings": "{count} Car Listings",
+            "refreshes": "{count} Refreshes",
+            "visibility": "Visible on Web + App",
+            "featured": "Featured Listing",
+            "multiCity": "Multiple City Coverage"
+          },
+          "annually": {
+            "listings": "{count} Car Listings / year",
+            "refreshes": "{count} Refreshes / year",
+            "visibility": "Visible on Web + App",
+            "featured": "Priority Featured Listing",
+            "multiCity": "All Cities Coverage ({country})"
+          }
+        }
+      }
+    },
+    "benefits": {
+      "title": "Keep your fleet on the road",
+      "subtitle": "List your cars where renters are already searching, then use featured placement and refreshes to keep them seen.",
+      "items": {
+        "reachRenters": {
+          "title": "Reach renters ready to book",
+          "description": "Be seen by people already searching to rent, on web and app."
+        },
+        "featuredListings": {
+          "title": "Stand out with featured listings",
+          "description": "On Pro and Luxury plans, your featured cars get priority placement in search results."
+        },
+        "listingsOnTop": {
+          "title": "Keep your listings on top",
+          "description": "Use your refreshes whenever you want to move a listing back up, so your cars stay easy to find."
+        },
+        "ownRates": {
+          "title": "Set your own rates",
+          "description": "Choose your daily, weekly and monthly prices and update your availability any time."
+        },
+        "manageOnePlace": {
+          "title": "Manage everything in one place",
+          "description": "Handle your listings, refreshes and renter inquiries from a single dashboard."
+        },
+        "growCities": {
+          "title": "Grow across cities",
+          "description": "The Luxury plan covers multiple cities, so your fleet can reach renters wherever you operate."
+        }
+      }
+    }
+  },
+  "paymentModesLabel": "Payment Modes",
+  "paymentModes": {
+    "title": "Payment Modes",
+    "crypto": {
+      "title": "Crypto",
+      "description": "Pay using supported crypto currencies."
+    },
+    "cash": {
+      "title": "Cash",
+      "description": "Pay in cash directly at the time of pickup or delivery."
+    },
+    "credit": {
+      "title": "Credit Card",
+      "description": "Pay securely with a credit card. Apple Pay and Samsung Pay may also be available."
+    },
+    "debit": {
+      "title": "Debit Card",
+      "description": "Pay securely using a debit card. Apple Pay and Samsung Pay may also be available."
+    },
+    "tipPrefix": "Tip:",
+    "tipBody": "Using a debit card, cash, or bank transfer? Refunds take longer, require manual processing, and may incur transfer and currency conversion fees.",
+    "tipSuffix": "Check with your provider in advance.",
+    "depositNote": "Credit card pre-authorization is the preferred method for deposits, offering automatic release and potential bank protection in case of disputes."
+  },
+  "RoadRules": {
+    "breadcrumb": {
+      "ariaLabel": "Breadcrumb",
+      "home": "Home",
+      "current": "Road Rules & Regulations"
+    },
+    "hero": {
+      "title": "Road Rules & Regulations"
+    },
+    "filters": {
+      "selectContinent": "Select Continent",
+      "selectCountry": "Select Country",
+      "countryPlaceholder": "Select Country"
+    },
+    "downloadPdf": "Download PDF",
+    "emptyState": "No road rules available for the selected country.",
+    "continents": {
+      "asia": "Asia",
+      "middleEast": "Middle East",
+      "europe": "Europe",
+      "northAmerica": "North America"
+    },
+    "countries": {
+      "usa": "United States",
+      "uae": "United Arab Emirates",
+      "uk": "United Kingdom",
+      "pakistan": "Pakistan"
+    }
+  },
   "Currencies": {
     "AED": "UAE dirham",
     "USD": "US dollar",
@@ -140,5 +941,63 @@
     "GBP": "British pound",
     "SAR": "Saudi riyal",
     "MAD": "Moroccan dirham"
+  },
+  "Auth": {
+    "signInTitle": "Sign in",
+    "signInBody": "Use the email and password for your VoyRent account.",
+    "registerTitle": "Create an account",
+    "registerBody": "Save cars and manage your rental enquiries.",
+    "forgotTitle": "Reset your password",
+    "forgotBody": "We will email you a link to choose a new password.",
+    "verifyTitle": "Enter the code",
+    "verifyBody": "Type the 6-digit code from your email.",
+    "verifiedTitle": "You're verified",
+    "verifiedBody": "You can go back to browsing cars.",
+    "resetSentTitle": "Check your email",
+    "resetSentBody": "If an account exists for that address, a reset link is on the way.",
+    "newPasswordTitle": "Choose a new password",
+    "newPasswordBody": "Use at least 8 characters.",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "name": "Full name",
+    "phone": "Phone",
+    "code": "Verification code",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "sendLink": "Send reset link",
+    "verify": "Verify",
+    "savePassword": "Save password",
+    "choosePassword": "Choose a new password",
+    "noAccount": "New to VoyRent?",
+    "hasAccount": "Already have an account?",
+    "backToSignIn": "Back to sign in",
+    "continue": "Continue browsing",
+    "passwordUpdated": "Password updated. Sign in with the new password.",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordShort": "Use at least 8 characters.",
+    "passwordMismatch": "Passwords do not match.",
+    "nameShort": "Enter your full name.",
+    "phoneShort": "Enter a phone number.",
+    "codeInvalid": "Enter the 6-digit code.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "Contact": {
+    "title": "Contact us",
+    "body": "Questions about a rental, a listing, or your account? Send a message and we will reply to the email you enter.",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "submit": "Send message",
+    "success": "Message received. We will reply to the email you entered.",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "nameShort": "Enter your full name.",
+    "emailInvalid": "Enter a valid email address.",
+    "messageShort": "Write a short message."
   }
 }

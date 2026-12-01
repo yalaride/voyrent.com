@@ -11,11 +11,13 @@ export async function AppShell({
   locale,
   market,
   scope = "city",
+  stickyHeader = false,
   children,
 }: {
   locale: AppLocale;
   market?: Market;
   scope?: "city" | "country";
+  stickyHeader?: boolean;
   children: React.ReactNode;
 }) {
   const t = await getTranslations("Header");
@@ -28,11 +30,11 @@ export async function AppShell({
       >
         {t("skip")}
       </a>
-      <SiteHeader locale={locale} market={market} scope={scope} />
+      <SiteHeader locale={locale} market={market} scope={scope} sticky={stickyHeader} />
       <main id="content" className="flex-1">
         <Suspense
           fallback={
-            <div className="mx-auto grid max-w-6xl gap-4 px-4 py-10">
+            <div className="grid gap-4 py-10">
               <Skeleton className="h-10 w-72" />
               <Skeleton className="h-40 w-full rounded-2xl" />
             </div>

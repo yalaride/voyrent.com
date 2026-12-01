@@ -33,6 +33,20 @@ function marketByCity(city: string): Market | undefined {
   return CITIES.find((market) => market.city === city);
 }
 
+const LANDING_BODY_TYPES = [
+  "economy",
+  "sedan",
+  "suv",
+  "luxury",
+  "sports",
+  "van",
+  "convertible",
+] as const satisfies readonly LandingId[];
+
+function isLandingBody(value: string): value is (typeof LANDING_BODY_TYPES)[number] {
+  return (LANDING_BODY_TYPES as readonly string[]).includes(value);
+}
+
 export function landingSegment(landing: LandingId, city: string): string {
   switch (landing) {
     case "economy":
@@ -82,6 +96,8 @@ export function listingPath(input: {
   return `/details/index/search-car-rentals-${input.city}/${pathToken(input.make)}/${pathToken(input.model)}?${params}`;
 }
 
+
+
 function landingQuery(landing: LandingId): Partial<VehicleSearchQuery> {
   switch (landing) {
     case "economy":
@@ -91,7 +107,7 @@ function landingQuery(landing: LandingId): Partial<VehicleSearchQuery> {
     case "sports":
     case "van":
     case "convertible":
-      return { bodyType: landing };
+      return { bodyType: landing as BodyType };
     case "no-deposit":
       return { deposit: "none" };
     case "monthly":
@@ -201,7 +217,7 @@ export function catalogPath(city: string, query: Partial<VehicleSearchQuery> = {
   } else if (query.make) {
     path = makeRentPath(query.make, city);
     encoded.add("make");
-  } else if (query.bodyType) {
+  } else if (query.bodyType && isLandingBody(query.bodyType)) {
     path = `/${landingSegment(query.bodyType, city)}`;
     encoded.add("body");
   } else if (query.deposit === "none") {

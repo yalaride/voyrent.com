@@ -1,15 +1,20 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { Search } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { FAMOUS_SEARCHES, getFamousSearch } from "@/domain/catalog/famous-searches";
+import {
+  FAMOUS_SEARCHES,
+  getFamousSearch,
+} from "@/domain/catalog/famous-searches";
 import { catalogPath } from "@/domain/routing/rent-paths";
-import type { SearchSuggestion, VehicleSearchQuery } from "@/domain/catalog/types";
+import type {
+  SearchSuggestion,
+  VehicleSearchQuery,
+} from "@/domain/catalog/types";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 
 const popularSuggestions: SearchSuggestion[] = FAMOUS_SEARCHES.map((item) => ({
   kind: "famous",
@@ -17,28 +22,61 @@ const popularSuggestions: SearchSuggestion[] = FAMOUS_SEARCHES.map((item) => ({
   messageKey: item.messageKey,
 }));
 
+function buildBasePathUrl(
+  basePath: string,
+  nextQuery: Partial<VehicleSearchQuery>,
+): string {
+  const params = new URLSearchParams();
+  if (nextQuery.q) params.set("q", nextQuery.q);
+  if (nextQuery.make) params.set("make", nextQuery.make);
+  if (nextQuery.model) params.set("model", nextQuery.model);
+  if (nextQuery.bodyType) params.set("bodyType", nextQuery.bodyType);
+  if (nextQuery.deposit) params.set("deposit", nextQuery.deposit);
+  if (nextQuery.term) params.set("term", nextQuery.term);
+  if (nextQuery.pickup) params.set("pickup", nextQuery.pickup);
+  if (nextQuery.seats) params.set("seats", String(nextQuery.seats));
+  if (nextQuery.sort && nextQuery.sort !== "recommended") {
+    params.set("sort", nextQuery.sort);
+  }
+  if (nextQuery.page && nextQuery.page > 1) {
+    params.set("page", String(nextQuery.page));
+  }
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
+}
+
 export function SearchPanel({
   country,
   city,
   initialQuery = "",
+  variant = "hero",
+  currentQuery,
+  basePath,
 }: {
   country: string;
   city: string;
   initialQuery?: string;
+  variant?: "hero" | "toolbar";
+  currentQuery?: Partial<VehicleSearchQuery>;
+  basePath?: string;
 }) {
   const t = useTranslations("Search");
   const bodyLabels = useTranslations("BodyTypes");
   const router = useRouter();
   const queryId = useId();
   const [query, setQuery] = useState(initialQuery);
-  const [suggestions, setSuggestions] = useState<SearchSuggestion[]>(popularSuggestions);
+  const [selectedQuery, setSelectedQuery] =
+    useState<Partial<VehicleSearchQuery> | null>(null);
+  const [suggestions, setSuggestions] =
+    useState<SearchSuggestion[]>(popularSuggestions);
   const [open, setOpen] = useState(false);
 
   const trimmed = query.trim();
   const showingPopular = trimmed.length < 2;
+  const isToolbar = variant === "toolbar";
 
   useEffect(() => {
-    if (trimmed.length < 2) {
+    if (trimmed.length < 2 || selectedQuery !== null) {
       return;
     }
 
@@ -50,13 +88,17 @@ export function SearchPanel({
           signal: controller.signal,
         });
         if (!response.ok) return;
-        const body = (await response.json()) as { success: boolean; data?: SearchSuggestion[] };
+        const body = (await response.json()) as {
+          success: boolean;
+          data?: SearchSuggestion[];
+        };
         if (body.success && body.data) {
           setSuggestions(body.data);
           setOpen(true);
         }
       } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return;
+        if (error instanceof DOMException && error.name === "AbortError")
+          return;
       }
     }, 160);
 
@@ -64,39 +106,59 @@ export function SearchPanel({
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [city, country, trimmed]);
+  }, [city, country, selectedQuery, trimmed]);
 
   function navigate(next: Partial<VehicleSearchQuery>) {
     setOpen(false);
-    router.push(catalogPath(city, next));
+    const merged =
+      isToolbar && currentQuery ? { ...currentQuery, ...next, page: 1 } : next;
+
+    router.push(
+      basePath ? buildBasePathUrl(basePath, merged) : catalogPath(city, merged),
+    );
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (selectedQuery) {
+      navigate(selectedQuery);
+      return;
+    }
     navigate({ q: trimmed || undefined });
   }
 
-  function applySuggestion(suggestion: SearchSuggestion) {
+  function suggestionQuery(
+    suggestion: SearchSuggestion,
+  ): Partial<VehicleSearchQuery> {
     if (suggestion.kind === "famous") {
-      navigate(getFamousSearch(suggestion.slug)?.query ?? {});
-      return;
+      return getFamousSearch(suggestion.slug)?.query ?? {};
     }
 
     if (suggestion.kind === "bodyType") {
-      navigate({ bodyType: suggestion.slug });
-      return;
+      return { bodyType: suggestion.slug };
     }
 
     if (suggestion.kind === "make") {
-      navigate({ make: suggestion.slug });
-      return;
+      return { make: suggestion.slug, model: undefined };
     }
 
-    navigate({ make: suggestion.makeSlug, model: suggestion.slug });
+    return { make: suggestion.makeSlug, model: suggestion.slug };
+  }
+
+  function applySuggestion(suggestion: SearchSuggestion) {
+    setQuery(suggestionLabel(suggestion));
+    const next = suggestionQuery(suggestion);
+    setSelectedQuery(next);
+    setOpen(false);
+
+    if (isToolbar) {
+      navigate(next);
+    }
   }
 
   function suggestionLabel(suggestion: SearchSuggestion) {
-    if (suggestion.kind === "famous") return t(`famous.${suggestion.messageKey}`);
+    if (suggestion.kind === "famous")
+      return t(`famous.${suggestion.messageKey}`);
     if (suggestion.kind === "bodyType") return bodyLabels(suggestion.slug);
     return suggestion.label;
   }
@@ -104,37 +166,99 @@ export function SearchPanel({
   const visible = showingPopular ? popularSuggestions : suggestions;
 
   return (
-    <form role="search" onSubmit={onSubmit} className="flex items-center gap-2">
+    <form
+      role="search"
+      onSubmit={onSubmit}
+      className={
+        isToolbar
+          ? "w-full shrink-0 lg:max-w-[330px]"
+          : "mx-auto w-full max-w-[361px] md:max-w-[561px] lg:max-w-[637px]"
+      }
+    >
       <div
-        className="relative min-w-0 flex-1"
+        className={
+          isToolbar
+            ? "relative flex h-11 w-full items-center rounded-[var(--radius-999)] border border-white/25 bg-white/5 px-1.5 transition-colors focus-within:border-white/60 focus-within:bg-white/10"
+            : "relative flex h-[54px] w-full items-center justify-between gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border border-white/50 bg-[#CFCFCF] py-[var(--spacing-space-0)] ps-[var(--spacing-space-16)] pe-[5px] transition-all focus-within:border-white focus-within:bg-white focus-within:shadow-spread dark:border-white/15"
+        }
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          if (
+            !event.currentTarget.contains(event.relatedTarget as Node | null)
+          ) {
             setOpen(false);
           }
         }}
       >
-        <Search className="pointer-events-none absolute inset-s-3 top-1/2 size-4 -translate-y-1/2 text-text-secondary" />
-        <Input
+        <Search
+          strokeWidth={2}
+          className={
+            isToolbar
+              ? "pointer-events-none ms-2.5 size-4 shrink-0 text-white/70"
+              : "pointer-events-none size-6 shrink-0 text-text-primary"
+          }
+        />
+
+        <input
           id={queryId}
+          type="text"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setSelectedQuery(null);
+            setOpen(true);
+          }}
           onFocus={() => setOpen(true)}
           placeholder={t("queryPlaceholder")}
           autoComplete="off"
           spellCheck={false}
           aria-label={t("query")}
-          className="h-11 ps-9"
           role="combobox"
           aria-expanded={open}
           aria-controls={`${queryId}-suggestions`}
           aria-autocomplete="list"
+          className={
+            isToolbar
+              ? "h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-white placeholder:text-white/70 focus:outline-none"
+              : "h-full min-w-0 flex-1 bg-transparent font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] tracking-normal text-text-primary placeholder:text-text-primary focus:outline-none"
+          }
         />
+
+        {isToolbar ? (
+          query.length > 0 ? (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => {
+                setQuery("");
+                setSelectedQuery(null);
+                if (initialQuery) {
+                  navigate({ q: undefined });
+                }
+              }}
+              className="me-1.5 flex size-7 shrink-0 items-center justify-center rounded-[var(--radius-999)] text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <X className="size-3.5" />
+            </button>
+          ) : null
+        ) : (
+          <Button
+            type="submit"
+            aria-label={t("submit")}
+            className="flex h-[var(--spacing-dim-44)] w-[var(--spacing-dim-44)] shrink-0 items-center justify-center rounded-[var(--radius-999)] bg-primary p-0 text-primary-foreground shadow-sm transition-all hover:bg-primary/90 lg:w-auto lg:min-w-[147px] lg:gap-[var(--spacing-space-10)] lg:px-[var(--spacing-space-24)] lg:py-[var(--spacing-space-10)]"
+          >
+            <span className="hidden whitespace-nowrap text-sm font-medium lg:inline">
+              {t("submit")}
+            </span>
+            <ArrowRight className="size-5 lg:hidden rtl:rotate-180" />
+          </Button>
+        )}
+
         {open && visible.length > 0 ? (
           <ul
             id={`${queryId}-suggestions`}
             role="listbox"
             aria-label={showingPopular ? t("popular") : t("suggestions")}
-            className="absolute inset-x-0 top-full z-20 mt-2 max-h-72 overflow-auto rounded-xl border border-border-default bg-background-primary p-1 shadow-large"
+            className="absolute inset-x-0 top-[calc(100%+8px)] z-30 max-h-72 overflow-auto rounded-2xl border border-border-default bg-background-primary p-1.5 text-start shadow-large"
           >
             {visible.map((suggestion) => (
               <li key={`${suggestion.kind}-${suggestion.slug}`}>
@@ -142,10 +266,9 @@ export function SearchPanel({
                   type="button"
                   role="option"
                   aria-selected={false}
-                  className="flex w-full rounded-lg px-3 py-2.5 text-start text-sm text-text-primary hover:bg-background-secondary"
+                  className="flex w-full rounded-xl px-3.5 py-2.5 text-start text-sm text-text-primary transition-colors hover:bg-background-secondary"
                   onMouseDown={(event) => {
                     event.preventDefault();
-                    applySuggestion(suggestion);
                   }}
                   onClick={() => applySuggestion(suggestion)}
                 >
@@ -156,9 +279,6 @@ export function SearchPanel({
           </ul>
         ) : null}
       </div>
-      <Button type="submit" className="h-11 shrink-0 px-5">
-        {t("submit")}
-      </Button>
     </form>
   );
 }
