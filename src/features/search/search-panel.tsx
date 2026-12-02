@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
 import {
   FAMOUS_SEARCHES,
@@ -64,19 +64,20 @@ export function SearchPanel({
   const bodyLabels = useTranslations("BodyTypes");
   const router = useRouter();
   const queryId = useId();
+
   const [query, setQuery] = useState(initialQuery);
+  const [hasEdited, setHasEdited] = useState(false);
+  const isFocusedRef = useRef(false);
   const [selectedQuery, setSelectedQuery] =
     useState<Partial<VehicleSearchQuery> | null>(null);
-  const [suggestions, setSuggestions] =
-    useState<SearchSuggestion[]>(popularSuggestions);
+  const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [open, setOpen] = useState(false);
-
   const trimmed = query.trim();
   const showingPopular = trimmed.length < 2;
   const isToolbar = variant === "toolbar";
 
   useEffect(() => {
-    if (trimmed.length < 2 || selectedQuery !== null) {
+    if (!hasEdited || trimmed.length < 2 || selectedQuery !== null) {
       return;
     }
 
@@ -94,7 +95,9 @@ export function SearchPanel({
         };
         if (body.success && body.data) {
           setSuggestions(body.data);
-          setOpen(true);
+          if (isFocusedRef.current) {
+            setOpen(true);
+          }
         }
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError")
@@ -106,7 +109,7 @@ export function SearchPanel({
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [city, country, selectedQuery, trimmed]);
+  }, [city, country, hasEdited, selectedQuery, trimmed]);
 
   function navigate(next: Partial<VehicleSearchQuery>) {
     setOpen(false);
@@ -122,6 +125,10 @@ export function SearchPanel({
     event.preventDefault();
     if (selectedQuery) {
       navigate(selectedQuery);
+      return;
+    }
+    if (isToolbar && !hasEdited && !currentQuery?.q) {
+      navigate({});
       return;
     }
     navigate({ q: trimmed || undefined });
@@ -146,14 +153,19 @@ export function SearchPanel({
   }
 
   function applySuggestion(suggestion: SearchSuggestion) {
-    setQuery(suggestionLabel(suggestion));
     const next = suggestionQuery(suggestion);
-    setSelectedQuery(next);
     setOpen(false);
 
     if (isToolbar) {
+      setQuery("");
+      setHasEdited(false);
+      setSelectedQuery(null);
       navigate(next);
+      return;
     }
+
+    setQuery(suggestionLabel(suggestion));
+    setSelectedQuery(next);
   }
 
   function suggestionLabel(suggestion: SearchSuggestion) {
@@ -185,6 +197,7 @@ export function SearchPanel({
           if (
             !event.currentTarget.contains(event.relatedTarget as Node | null)
           ) {
+            isFocusedRef.current = false;
             setOpen(false);
           }
         }}
@@ -204,10 +217,16 @@ export function SearchPanel({
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
+            setHasEdited(true);
             setSelectedQuery(null);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            isFocusedRef.current = true;
+            if (showingPopular || suggestions.length > 0) {
+              setOpen(true);
+            }
+          }}
           placeholder={t("queryPlaceholder")}
           autoComplete="off"
           spellCheck={false}
@@ -230,8 +249,11 @@ export function SearchPanel({
               aria-label="Clear search"
               onClick={() => {
                 setQuery("");
+                setHasEdited(false);
                 setSelectedQuery(null);
-                if (initialQuery) {
+                setSuggestions([]);
+                setOpen(false);
+                if (initialQuery && currentQuery?.q) {
                   navigate({ q: undefined });
                 }
               }}
