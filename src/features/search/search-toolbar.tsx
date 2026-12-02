@@ -212,6 +212,7 @@ export function SearchToolbar({
       onRemove: () => pushQuery({ q: undefined }),
     });
   }
+  const searchInputInitialQuery = query.q ?? "";
 
   const currentSort = query.sort ?? "recommended";
   const selectedSortOption =
@@ -233,8 +234,9 @@ export function SearchToolbar({
                     variant="toolbar"
                     country={country}
                     city={city}
-                    initialQuery={query.q ?? ""}
+                    initialQuery={searchInputInitialQuery}
                     currentQuery={query}
+                    basePath={basePath}
                   />
                 </div>
 

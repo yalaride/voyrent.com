@@ -83,7 +83,6 @@ export async function SearchScreen({
               query={query}
               layout="list"
               cardVariant="responsive"
-              separateFeatured
               showHeader={false}
               useLayoutWrapper={false}
             />
