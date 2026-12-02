@@ -4,7 +4,7 @@
 
 Language adds only a prefix and keeps the same page: `/es`, `/ar/`, `/fr/location-voiture-dubai` is a French exception. Currency is a cookie (`currency=USD`) and the URL does not change.
 
-GleeCars follows the same default: `/` and `/ar` are the Dubai homepage. City, make, and listing paths stay as documented below.
+VoyRent follows the same default: `/` and `/ar` are the Dubai homepage. City, make, and listing paths stay as documented below.
 
 | Page | URL |
 | --- | --- |

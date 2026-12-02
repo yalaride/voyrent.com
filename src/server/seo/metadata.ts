@@ -46,7 +46,7 @@ function languageAlternates(country: string, path: string): Record<string, strin
 }
 
 function titled(value: string): string {
-  return `${value} · GleeCars`;
+  return `${value} · VoyRent`;
 }
 
 function robotsFor(indexable: boolean): Metadata["robots"] {
@@ -136,7 +136,7 @@ export async function buildRentMetadata(input: {
       url: canonical,
       title: titled(title),
       description,
-      siteName: "GleeCars",
+      siteName: "VoyRent",
       locale: input.locale === "ar" ? "ar_AE" : input.locale === "en" ? "en_US" : input.locale,
       images: ogImage ? [{ url: ogImage }] : undefined,
     },
@@ -163,7 +163,7 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "GleeCars",
+    name: "VoyRent",
     url: origin,
   };
 }
@@ -174,7 +174,7 @@ export function websiteJsonLd(market: Market, locale: AppLocale) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "GleeCars",
+    name: "VoyRent",
     url: siteOrigin(),
     potentialAction: {
       "@type": "SearchAction",

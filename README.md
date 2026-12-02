@@ -1,4 +1,4 @@
-# GleeCars
+# VoyRent
 
 Public marketplace for comparing rental cars across cities, languages, and currencies.
 

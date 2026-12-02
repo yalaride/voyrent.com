@@ -1,4 +1,26 @@
 {
+  "Auth": {
+    "working": "Iniciando sesión…",
+    "failed": "No se pudo completar el inicio de sesión.",
+    "doneElsewhere": "Ya iniciaste sesión. Puedes cerrar esta pestaña.",
+    "tryAgain": "Intentar de nuevo",
+    "home": "Volver al inicio"
+  },
+  "Account": {
+    "title": "Perfil",
+    "loading": "Cargando tu perfil…",
+    "signedOut": "Inicia sesión para ver tu perfil.",
+    "signIn": "Iniciar sesión",
+    "unavailable": "No pudimos cargar tu perfil.",
+    "retry": "Intentar de nuevo",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "email": "Correo",
+    "status": "Estado",
+    "active": "Activo",
+    "disabled": "Desactivado",
+    "memberSince": "Miembro desde"
+  },
   "Meta": {
     "marketTitle": "Alquiler de coches en {city}",
     "marketDescription": "Compara coches de alquiler por día y por mes en {city}, directo con empresas locales. Sin comisión de plataforma.",
@@ -27,6 +49,9 @@
     "language": "Idioma",
     "currency": "Moneda",
     "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión",
+    "profile": "Perfil",
+    "account": "Cuenta",
     "displaySettings": "Configuración de pantalla",
     "region": "Región",
     "save": "Guardar",
@@ -725,7 +750,7 @@
       "fields": {
         "yourName": {
           "label": "Tu nombre",
-          "placeholder": "Anas Ansari"
+          "placeholder": "John Doe"
         },
         "companyName": {
           "label": "Nombre de la empresa",

@@ -12,7 +12,7 @@ const envSchema = z.object({
    * Public origin used for canonical URLs, sitemap, and Open Graph.
    * Replace this when the production domain is connected.
    */
-  NEXT_PUBLIC_SITE_URL: z.string().url().default("https://www.gleecars.com"),
+  NEXT_PUBLIC_SITE_URL: z.string().url().default("https://www.voyrent.com"),
   NEXT_PUBLIC_GTM_ID: z.preprocess(emptyToUndefined, z.string().regex(/^GTM-[A-Z0-9]+$/).optional()),
   NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
   NEXT_PUBLIC_BING_SITE_VERIFICATION: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
@@ -22,6 +22,11 @@ const envSchema = z.object({
    * When omitted, catalog and reference calls stay on the in-process fixture.
    */
   API_BASE_URL: z.preprocess(emptyToUndefined, z.string().url().optional()),
+  /**
+   * Gateway origin for the signed-in account profile.
+   * Development falls back to the local gateway when this is omitted.
+   */
+  IAM_BASE_URL: z.preprocess(emptyToUndefined, z.string().url().optional()),
 });
 
 export const serverEnv = envSchema.parse({
@@ -33,6 +38,7 @@ export const serverEnv = envSchema.parse({
   NEXT_PUBLIC_BING_SITE_VERIFICATION: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION,
   NEXT_PUBLIC_OG_IMAGE: process.env.NEXT_PUBLIC_OG_IMAGE,
   API_BASE_URL: process.env.API_BASE_URL,
+  IAM_BASE_URL: process.env.IAM_BASE_URL,
 });
 
 export const isRemoteCatalog = Boolean(serverEnv.API_BASE_URL);

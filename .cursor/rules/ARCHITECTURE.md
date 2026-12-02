@@ -1,6 +1,6 @@
 # Architecture
 
-GleeCars web is the public marketplace frontend. NestJS is a separate service and is not required to run locally.
+VoyRent web is the public marketplace frontend. NestJS is a separate service and is not required to run locally.
 
 ## Stack
 

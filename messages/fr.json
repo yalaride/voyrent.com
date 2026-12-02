@@ -1,4 +1,26 @@
 {
+  "Auth": {
+    "working": "Connexion en cours…",
+    "failed": "La connexion n'a pas pu aboutir.",
+    "doneElsewhere": "Vous êtes connecté. Vous pouvez fermer cet onglet.",
+    "tryAgain": "Réessayer",
+    "home": "Retour à l'accueil"
+  },
+  "Account": {
+    "title": "Profil",
+    "loading": "Chargement de votre profil…",
+    "signedOut": "Connectez-vous pour voir votre profil.",
+    "signIn": "Se connecter",
+    "unavailable": "Nous n'avons pas pu charger votre profil.",
+    "retry": "Réessayer",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "E-mail",
+    "status": "Statut",
+    "active": "Actif",
+    "disabled": "Désactivé",
+    "memberSince": "Membre depuis"
+  },
   "Meta": {
     "marketTitle": "Location de voiture à {city}",
     "marketDescription": "Comparez des locations à la journée et au mois à {city}, directement auprès de loueurs locaux. Sans commission de plateforme.",
@@ -28,6 +50,9 @@
     "carBrands": "Marques de voitures",
     "dealers": "Proposez vos voitures",
     "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "profile": "Profil",
+    "account": "Compte",
     "displaySettings": "Paramètres d'affichage",
     "region": "Région",
     "save": "Sauvegarder",
@@ -700,7 +725,7 @@
       "fields": {
         "yourName": {
           "label": "Votre nom",
-          "placeholder": "Anas Ansari"
+          "placeholder": "John Doe"
         },
         "companyName": {
           "label": "Nom de l'entreprise",

@@ -1,4 +1,26 @@
 {
+  "Auth": {
+    "working": "A iniciar sessão…",
+    "failed": "Não foi possível concluir o início de sessão.",
+    "doneElsewhere": "Já iniciou sessão. Pode fechar este separador.",
+    "tryAgain": "Tentar novamente",
+    "home": "Voltar ao início"
+  },
+  "Account": {
+    "title": "Perfil",
+    "loading": "A carregar o seu perfil…",
+    "signedOut": "Inicie sessão para ver o seu perfil.",
+    "signIn": "Iniciar sessão",
+    "unavailable": "Não foi possível carregar o seu perfil.",
+    "retry": "Tentar novamente",
+    "firstName": "Nome",
+    "lastName": "Apelido",
+    "email": "E-mail",
+    "status": "Estado",
+    "active": "Ativo",
+    "disabled": "Desativado",
+    "memberSince": "Membro desde"
+  },
   "Meta": {
     "marketTitle": "Aluguer de carros em {city}",
     "marketDescription": "Compare alugueres diários e mensais em {city}, diretamente com empresas locais. Sem comissão da plataforma.",
@@ -27,6 +49,9 @@
     "carBrands": "Marcas de carros",
     "dealers": "Anuncie os seus carros",
     "signIn": "Iniciar sessão",
+    "signOut": "Terminar sessão",
+    "profile": "Perfil",
+    "account": "Conta",
     "displaySettings": "Configurações de exibição",
     "region": "Região",
     "save": "Salvar",
@@ -726,7 +751,7 @@
       "fields": {
         "yourName": {
           "label": "Seu nome",
-          "placeholder": "Anas Ansari"
+          "placeholder": "John Doe"
         },
         "companyName": {
           "label": "Nome da empresa",

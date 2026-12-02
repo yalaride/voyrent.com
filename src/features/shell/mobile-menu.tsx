@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   ChevronLeftIcon,
@@ -20,6 +20,9 @@ import {
   type HeaderNavModel,
   type NavLinkItem,
 } from "@/features/shell/mega-menus";
+import { loadSession } from "@/features/auth/session";
+import { signOut } from "@/features/auth/sign-out";
+import { startSignIn } from "@/features/auth/start-sign-in";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import {
@@ -44,9 +47,17 @@ export function MobileMenu({
   const categories = nav.columns[0];
   const viewAll = categories?.links[0];
   const categoryLinks = categories?.links.slice(1) ?? [];
-  const profileLabel = t.has("myProfile" as never)
-    ? t("myProfile" as never)
-    : "My Profile";
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadSession().then((session) => {
+      if (!cancelled) setSignedIn(Boolean(session));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname]);
 
   return (
     <Sheet
@@ -100,7 +111,21 @@ export function MobileMenu({
               onClick={() => setPanel("brands")}
             />
             <DrawerLink href="/dealer-plans" label={nav.dealersLabel} />
-            <DrawerLink href="/auth/signin" label={profileLabel} />
+            {signedIn ? <DrawerLink href="/account" label={t("profile")} /> : null}
+            <button
+              type="button"
+              className={drawerRowClass}
+              onClick={() => {
+                if (signedIn) signOut();
+                else void startSignIn();
+              }}
+            >
+              <span>{signedIn ? t("signOut") : t("signIn")}</span>
+              <ChevronRightIcon
+                className="size-3 shrink-0 text-text-secondary rtl:rotate-180"
+                aria-hidden="true"
+              />
+            </button>
           </div>
 
           {panel ? (

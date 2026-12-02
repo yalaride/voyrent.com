@@ -1,4 +1,26 @@
 {
+  "Auth": {
+    "working": "Signing you in…",
+    "failed": "Sign-in could not be finished.",
+    "doneElsewhere": "You're signed in. You can close this tab.",
+    "tryAgain": "Try again",
+    "home": "Back to home"
+  },
+  "Account": {
+    "title": "Profile",
+    "loading": "Loading your profile…",
+    "signedOut": "Sign in to see your profile.",
+    "signIn": "Sign in",
+    "unavailable": "We could not load your profile.",
+    "retry": "Try again",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "status": "Status",
+    "active": "Active",
+    "disabled": "Disabled",
+    "memberSince": "Member since"
+  },
   "Meta": {
     "marketTitle": "Car rental in {city}",
     "marketDescription": "Compare daily and monthly rental cars in {city} from local suppliers. No platform commission.",
@@ -27,6 +49,9 @@
     "carBrands": "Car Brands",
     "dealers": "For Dealers",
     "signIn": "Sign In",
+    "signOut": "Sign out",
+    "profile": "Profile",
+    "account": "Account",
     "displaySettings": "Display Settings",
     "region": "Region",
     "save": "Save",
@@ -707,7 +732,7 @@
       "fields": {
         "yourName": {
           "label": "Your Name",
-          "placeholder": "Anas Ansari"
+          "placeholder": "John Doe"
         },
         "companyName": {
           "label": "Company Name",
