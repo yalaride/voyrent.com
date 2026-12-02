@@ -212,7 +212,7 @@ export function SearchToolbar({
       onRemove: () => pushQuery({ q: undefined }),
     });
   }
-  const searchInputInitialQuery = query.q ?? "";
+  const searchInputInitialQuery = "";
 
   const currentSort = query.sort ?? "recommended";
   const selectedSortOption =
