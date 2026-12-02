@@ -111,10 +111,13 @@ export async function SiteHeader({
       name: localize(city.names, locale),
     })),
   }));
+  const regionSlugs = countries.flatMap((country) =>
+    country.cities.map((city) => city.slug),
+  );
   const homeHref = "/";
 
   return (
-    <HeaderShell sticky={sticky}>
+    <HeaderShell sticky={sticky} regionSlugs={regionSlugs}>
       <div className="relative flex h-20 w-full items-stretch justify-between gap-4">
         {/* Left: Brand Logo (28px mobile, 36px tablet & desktop) + Desktop Nav */}
         <div className="flex min-w-0 items-stretch gap-3 lg:gap-8">
