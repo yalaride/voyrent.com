@@ -13,18 +13,12 @@ let exchangeStarted = false;
 export function AuthCallback() {
   const t = useTranslations("Auth");
   const [error, setError] = useState(false);
-  const [finishedElsewhere, setFinishedElsewhere] = useState(false);
 
   useEffect(() => {
     if (exchangeStarted) return;
     exchangeStarted = true;
     finishSignIn()
       .then((result) => {
-        if ("close" in result) {
-          setFinishedElsewhere(true);
-          window.close();
-          return;
-        }
         if ("stay" in result) window.location.replace(result.stay);
       })
       .catch(() => {
@@ -34,27 +28,27 @@ export function AuthCallback() {
       });
   }, []);
 
+  if (!error) {
+    return <main className="min-h-dvh bg-background" aria-busy="true" aria-live="polite" />;
+  }
+
   return (
     <main className="grid min-h-dvh place-items-center bg-background px-6 text-text-primary">
       <div className="grid max-w-sm justify-items-center gap-4 text-center">
-        <p className="text-body">
-          {error ? t("failed") : finishedElsewhere ? t("doneElsewhere") : t("working")}
-        </p>
-        {error ? (
-          <div className="flex items-center gap-3">
-            <Button
-              type="button"
-              onClick={() => {
-                void startSignIn();
-              }}
-            >
-              {t("tryAgain")}
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/">{t("home")}</Link>
-            </Button>
-          </div>
-        ) : null}
+        <p className="text-body">{t("failed")}</p>
+        <div className="flex items-center gap-3">
+          <Button
+            type="button"
+            onClick={() => {
+              void startSignIn();
+            }}
+          >
+            {t("tryAgain")}
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/">{t("home")}</Link>
+          </Button>
+        </div>
       </div>
     </main>
   );

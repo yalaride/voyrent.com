@@ -89,26 +89,8 @@ export function claimHandoff(state: string): void {
   localStorage.setItem(CLAIM_KEY, state);
 }
 
-export function handoffClaimed(state: string | null): boolean {
-  return !!state && localStorage.getItem(CLAIM_KEY) === state;
-}
-
 export function readClaimedHandoff(): AuthHandoff | null {
   return readHandoff(localStorage.getItem(CLAIM_KEY));
-}
-
-export function waitForClaim(state: string, waitMs = 6000): Promise<boolean> {
-  if (handoffClaimed(state)) return Promise.resolve(true);
-  return new Promise((resolve) => {
-    const started = Date.now();
-    const timer = window.setInterval(() => {
-      const claimed = handoffClaimed(state);
-      if (claimed || Date.now() - started >= waitMs) {
-        window.clearInterval(timer);
-        resolve(claimed);
-      }
-    }, 100);
-  });
 }
 
 export function waitForHandoff(state: string | null, waitMs = 2500): Promise<AuthHandoff | null> {

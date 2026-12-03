@@ -8,7 +8,6 @@ import {
   readClaimedHandoff,
   readHandoff,
   saveSession,
-  waitForClaim,
   waitForHandoff,
   type AuthHandoff,
 } from "@/features/auth/session";
@@ -27,11 +26,7 @@ function adoptHandoff(handoff: AuthHandoff): { stay: string } | { leave: true } 
   return { stay: safeReturnPath(handoff.returnTo) };
 }
 
-async function releasedByOtherTab(state: string): Promise<boolean> {
-  return waitForClaim(state);
-}
-
-export async function finishSignIn(): Promise<{ stay: string } | { leave: true } | { close: true }> {
+export async function finishSignIn(): Promise<{ stay: string } | { leave: true }> {
   const params = new URLSearchParams(window.location.search);
   const keycloakError = params.get("error");
   const code = params.get("code");
@@ -41,7 +36,10 @@ export async function finishSignIn(): Promise<{ stay: string } | { leave: true }
     throw new Error("Sign-in could not be verified");
   }
 
-  if (!code && !state && !keycloakError && readClaimedHandoff()) return { close: true };
+  if (!code && !state && !keycloakError) {
+    const claimed = readClaimedHandoff();
+    if (claimed) return adoptHandoff(claimed);
+  }
 
   const alreadyFinished = readHandoff(state);
   if (alreadyFinished) return adoptHandoff(alreadyFinished);
@@ -83,13 +81,11 @@ export async function finishSignIn(): Promise<{ stay: string } | { leave: true }
     publishHandoff({ state, at: Date.now(), returnTo: transaction.returnTo, leave });
     discardTransaction(state);
     clearSession();
-    if (await releasedByOtherTab(state)) return { close: true };
     window.location.replace(leave);
     return { leave: true };
   }
   saveSession(tokens);
   publishHandoff({ state, at: Date.now(), returnTo: transaction.returnTo, session: tokens });
   discardTransaction(state);
-  if (await releasedByOtherTab(state)) return { close: true };
   return { stay: safeReturnPath(transaction.returnTo) };
 }
