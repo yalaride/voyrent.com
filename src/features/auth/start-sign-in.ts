@@ -15,7 +15,7 @@ export function safeReturnPath(path: string | null | undefined): string {
   }
 }
 
-function currentLocale(): string {
+export function currentLocale(): string {
   const fromDocument = document.documentElement.lang.toLowerCase();
   if (isLocale(fromDocument)) return fromDocument;
   const segment = window.location.pathname.split("/").filter(Boolean)[0] ?? "";

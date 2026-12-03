@@ -12,7 +12,13 @@ import {
   type AuthHandoff,
 } from "@/features/auth/session";
 import { accountRole, tokenSet } from "@/features/auth/token";
-import { safeReturnPath } from "@/features/auth/start-sign-in";
+import { currentLocale, safeReturnPath } from "@/features/auth/start-sign-in";
+
+function portalUrl(base: string): string {
+  const url = new URL(base);
+  url.searchParams.set("lang", currentLocale());
+  return url.toString();
+}
 
 function adoptHandoff(handoff: AuthHandoff): { stay: string } | { leave: true } {
   claimHandoff(handoff.state);
@@ -77,7 +83,7 @@ export async function finishSignIn(): Promise<{ stay: string } | { leave: true }
   const tokens = tokenSet((await response.json()) as Parameters<typeof tokenSet>[0]);
   const role = accountRole(tokens.accessToken);
   if (role === "staff" || role === "tenant") {
-    const leave = role === "staff" ? authConfig.internalUrl : authConfig.dealerUrl;
+    const leave = portalUrl(role === "staff" ? authConfig.internalUrl : authConfig.dealerUrl);
     publishHandoff({ state, at: Date.now(), returnTo: transaction.returnTo, leave });
     discardTransaction(state);
     clearSession();
