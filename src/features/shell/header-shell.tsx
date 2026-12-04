@@ -159,11 +159,11 @@ export function HeaderShell({
   return (
     <header
       data-transparent={isTransparent ? "true" : "false"}
-      className={`group inset-x-0 top-0 z-50 w-full border-b ${positionClass} ${
+      className={`group inset-x-0 top-0 z-50 w-full ${positionClass} ${
         isTransparent
-          ? "border-transparent bg-transparent text-white"
-          : "border-border-subtle bg-background-primary text-text-primary shadow-xs"
-      } in-data-[mega-menu-open=true]:border-transparent in-data-[mega-menu-open=true]:bg-background-primary in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:shadow-none in-data-[mega-menu-open=true]:backdrop-blur-none in-data-[mega-menu-open=true]:transition-none`}
+          ? "bg-transparent text-white"
+          : "bg-background-primary text-text-primary shadow-xs"
+      } in-data-[mega-menu-open=true]:bg-background-primary in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:shadow-none in-data-[mega-menu-open=true]:backdrop-blur-none in-data-[mega-menu-open=true]:transition-none`}
     >
       <Suspense fallback={null}>
         <SearchFilterWatcher onChange={handleSearchFilterChange} />

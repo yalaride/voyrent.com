@@ -16,7 +16,10 @@ import {
 } from "@/features/catalog/listing-card";
 import { searchCatalog } from "@/server/catalog/catalog";
 import { getDisplayCurrency } from "@/server/preferences/currency";
-import { ListingSlider } from "@/components/mian-slider/listing-slider";
+import {
+  ListingSlider,
+  type ListingSliderVariant,
+} from "@/components/mian-slider/listing-slider";
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
 
 type ListingWithExtras = VehicleListing & {
@@ -195,7 +198,7 @@ export async function ListingSection({
   allCities?: boolean;
   layout?: "slider" | "list" | "grid";
   cardVariant?: "vertical" | "responsive";
-  sliderVariant?: "default" | "search";
+  sliderVariant?: ListingSliderVariant;
   showHeader?: boolean;
   autoPlay?: boolean;
   useLayoutWrapper?: boolean;

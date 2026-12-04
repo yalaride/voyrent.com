@@ -244,7 +244,7 @@ export function SearchToolbar({
                 <button
                   type="button"
                   onClick={() => setIsFilterDrawerOpen(true)}
-                  className="hidden h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-text-inverse/40 px-4 text-sm font-medium text-text-inverse transition-colors hover:bg-text-inverse/10 sm:inline-flex lg:hidden"
+                  className="hidden h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-text-inverse/40 px-4 text-sm font-medium text-text-inverse transition-colors sm:inline-flex lg:hidden"
                 >
                   <SlidersHorizontal className="size-4 shrink-0" />
                   <span>{filterLabel}</span>
@@ -256,7 +256,7 @@ export function SearchToolbar({
                     <button
                       type="button"
                       onClick={clearAllFilters}
-                      className="inline-flex h-6 cursor-pointer items-center align-middle text-[16px] font-medium leading-[1.5] text-text-inverse whitespace-nowrap transition-opacity hover:opacity-80"
+                      className="inline-flex h-6 cursor-pointer items-center align-middle text-[16px] font-medium leading-[1.5] text-text-inverse whitespace-nowrap transition-opacity "
                     >
                       {t("clearFilter")}
                     </button>
@@ -266,7 +266,7 @@ export function SearchToolbar({
                         type="button"
                         onClick={chip.onRemove}
                         aria-label={t("removeFilter", { label: chip.label })}
-                        className="inline-flex h-8 cursor-pointer items-center gap-[var(--spacing-space-6)] rounded-[var(--radius-999)] bg-text-inverse/15 py-[var(--spacing-space-6)] pe-[var(--spacing-space-10)] ps-[14px] text-sm font-medium leading-5 text-text-inverse transition-colors hover:bg-text-inverse/25"
+                        className="inline-flex h-8 cursor-pointer items-center gap-[var(--spacing-space-6)] rounded-[var(--radius-999)] bg-text-inverse/15 py-[var(--spacing-space-6)] pe-[var(--spacing-space-10)] ps-[14px] text-sm font-medium leading-5 text-text-inverse transition-colors "
                       >
                         <span>{chip.label}</span>
                         <X className="size-3.5 shrink-0" />
@@ -294,7 +294,7 @@ export function SearchToolbar({
                   aria-haspopup="listbox"
                   aria-expanded={isSortOpen}
                   onClick={() => setIsSortOpen((prev) => !prev)}
-                  className="flex cursor-pointer items-center gap-[var(--spacing-space-8)] rounded-[var(--radius-8)] px-[var(--spacing-space-8)] py-[var(--spacing-space-4)] text-[16px] font-medium leading-[1.5] text-text-inverse transition-colors hover:bg-text-inverse/10 focus-visible:outline-2 focus-visible:outline-ring"
+                  className="flex cursor-pointer items-center gap-[var(--spacing-space-8)] rounded-[var(--radius-8)] px-[var(--spacing-space-8)] py-[var(--spacing-space-4)] text-[16px] font-medium leading-[1.5] text-text-inverse transition-colors  focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <span>{t(selectedSortOption.labelKey)}</span>
                   <ChevronDown

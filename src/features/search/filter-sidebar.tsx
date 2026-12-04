@@ -87,18 +87,18 @@ function AccordionCard({
   const [open, setOpen] = React.useState(defaultOpen);
 
   return (
-    <div className="rounded-[var(--radius-16)] border border-border-subtle bg-background-primary p-[var(--spacing-space-12)]">
+    <div className="rounded-[var(--radius-16)] bg-background-primary p-[var(--spacing-space-12)]">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full cursor-pointer items-center justify-between gap-2 text-start text-sm font-semibold text-text-primary"
+        className="flex h-8 w-full cursor-pointer items-center justify-between gap-[var(--spacing-space-10)] text-start font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] text-background-section"
         aria-expanded={open}
       >
         <span>{title}</span>
         {open ? (
-          <ChevronUp className="size-4 shrink-0 text-text-secondary" />
+          <ChevronUp className="size-5 shrink-0 text-background-section" />
         ) : (
-          <ChevronDown className="size-4 shrink-0 text-text-secondary" />
+          <ChevronDown className="size-5 shrink-0 text-background-section" />
         )}
       </button>
       {open ? (
@@ -107,6 +107,42 @@ function AccordionCard({
         </div>
       ) : null}
     </div>
+  );
+}
+
+interface FilterCheckboxRowProps {
+  checked: boolean;
+  onChange: () => void;
+  label: React.ReactNode;
+}
+
+function FilterCheckboxRow({
+  checked,
+  onChange,
+  label,
+}: FilterCheckboxRowProps) {
+  return (
+    <label className="flex h-8 shrink-0 cursor-pointer items-center gap-[var(--spacing-space-10)]">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onChange}
+        className="peer sr-only"
+      />
+      <span
+        aria-hidden="true"
+        className={`flex size-5 shrink-0 items-center justify-center rounded-[var(--radius-4)] border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-ring ${
+          checked
+            ? "border-primary bg-primary text-primary-foreground"
+            : "border-text-secondary bg-background-primary"
+        }`}
+      >
+        {checked ? <Check className="size-3.5" strokeWidth={2.5} /> : null}
+      </span>
+      <span className="truncate font-sans text-[13px] font-medium leading-[1.1] text-text-primary">
+        {label}
+      </span>
+    </label>
   );
 }
 
@@ -173,7 +209,7 @@ function CustomFilterSelect({
       >
         <span className="truncate">{selectedLabel}</span>
         <ChevronDown
-          className={`size-4 shrink-0 text-text-secondary transition-transform duration-200 ${
+          className={`size-5 shrink-0 text-background-section transition-transform duration-200 ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -273,17 +309,17 @@ export function FilterSidebar({
       : t("filter");
 
   const sidebarContent = (
-    <div className="flex flex-col gap-[var(--spacing-space-12)] rounded-[var(--radius-16)] bg-background-secondary p-[var(--spacing-space-16)]">
+    <div className="flex flex-col gap-[var(--spacing-space-12)] rounded-[var(--radius-16)] bg-[#EEEEEE] p-[var(--spacing-space-16)]">
       {/* Header */}
       <div className="flex h-6 w-full items-center justify-between">
-        <h2 className="text-sm font-semibold text-text-primary">
+        <h2 className="font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] text-text-primary">
           {filterTitleText}
         </h2>
         {activeCount > 0 ? (
           <button
             type="button"
             onClick={clearAll}
-            className="h-6 cursor-pointer text-[13px] font-medium leading-[1.1] text-link underline decoration-solid underline-offset-auto transition-opacity hover:opacity-80"
+            className="h-6 cursor-pointer font-sans text-[13px] font-medium leading-[1.1] text-link underline decoration-solid underline-offset-auto transition-opacity hover:opacity-80"
           >
             {t("clearAllFilters")}
           </button>
@@ -292,30 +328,28 @@ export function FilterSidebar({
 
       {/* 1. Car Type */}
       <AccordionCard title={t("carType")} defaultOpen>
-        <div className="filter-scrollbar max-h-44 space-y-2.5 overflow-y-auto pe-2 pl-4">
+        <div className="filter-scrollbar flex max-h-[160px] flex-col overflow-y-auto pe-[var(--spacing-space-10)]">
           {BODY_TYPES.map((type) => {
             const checked = query.bodyType === type;
             const count = facets?.bodyTypeCounts?.[type];
             return (
-              <label
+              <FilterCheckboxRow
                 key={type}
-                className="flex cursor-pointer items-center gap-2.5 text-sm text-text-primary"
-              >
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() =>
-                    pushQuery({ bodyType: checked ? undefined : type })
-                  }
-                  className="size-4 shrink-0 cursor-pointer rounded-[var(--radius-4)] border-border-default accent-primary"
-                />
-                <span className="truncate">
-                  {bodyLabels(type)}
-                  {typeof count === "number" ? (
-                    <span className="ms-1 text-text-secondary">({count})</span>
-                  ) : null}
-                </span>
-              </label>
+                checked={checked}
+                onChange={() =>
+                  pushQuery({ bodyType: checked ? undefined : type })
+                }
+                label={
+                  <>
+                    {bodyLabels(type)}
+                    {typeof count === "number" ? (
+                      <span className="ms-1 text-text-secondary">
+                        ({count})
+                      </span>
+                    ) : null}
+                  </>
+                }
+              />
             );
           })}
         </div>
@@ -461,19 +495,15 @@ export function FilterSidebar({
         title={t("deliveryOptions")}
         defaultOpen={query.pickup === "airport"}
       >
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm text-text-primary">
-          <input
-            type="checkbox"
-            checked={query.pickup === "airport"}
-            onChange={() =>
-              pushQuery({
-                pickup: query.pickup === "airport" ? undefined : "airport",
-              })
-            }
-            className="size-4 shrink-0 cursor-pointer rounded-[var(--radius-4)] border-border-default accent-primary"
-          />
-          <span>{t("airportDelivery")}</span>
-        </label>
+        <FilterCheckboxRow
+          checked={query.pickup === "airport"}
+          onChange={() =>
+            pushQuery({
+              pickup: query.pickup === "airport" ? undefined : "airport",
+            })
+          }
+          label={t("airportDelivery")}
+        />
       </AccordionCard>
 
       {/* Backend-Gated Sections */}
@@ -608,9 +638,9 @@ export function FilterSidebar({
             className="fixed inset-0 bg-black/50"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative z-10 flex h-full w-full max-w-xs flex-col overflow-y-auto bg-background-secondary p-[var(--spacing-space-16)] shadow-[var(--shadow-large)]">
+          <div className="relative z-10 flex h-full w-full max-w-xs flex-col overflow-y-auto bg-[#EEEEEE] p-[var(--spacing-space-16)] shadow-[var(--shadow-large)]">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-base font-semibold text-text-primary">
+              <span className="font-sans text-[length:var(--text-body)] font-medium text-text-primary">
                 {t("filtersHeading")}
               </span>
               <button

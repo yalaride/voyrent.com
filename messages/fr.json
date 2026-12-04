@@ -68,6 +68,8 @@
     "type": "Type de voiture",
     "query": "Recherche",
     "queryPlaceholder": "Rechercher une voiture",
+    "toolbarPlaceholder": "Décrivez la voiture que vous recherchez",
+
     "anyMake": "Toutes les marques",
     "anyModel": "Tous les modèles",
     "anyType": "Tous les types",
@@ -221,6 +223,8 @@
     "emptyTitle": "Aucune voiture ne correspond à cette recherche",
     "emptyBody": "Essayez une autre marque, un autre modèle ou un autre type de véhicule.",
     "perDay": "par jour",
+    "recommendedCarRentals": "Locations de voitures recommandées",
+
     "perMonth": "par mois",
     "viewOfferLabel": "Voir l'offre",
     "noDeposit": "Sans caution",

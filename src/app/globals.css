@@ -188,6 +188,9 @@
   --shadow-large:
     0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-spread: 0 0 20px 0 rgb(0 0 0 / 0.1);
+  --text-tooltip: 0.8125rem;
+  --text-tooltip--line-height: 1.45;
+  --text-tooltip--font-weight: 400;
 
   /* ================= Figma Typography ================= */
   --text-title: 4.5rem;
@@ -275,7 +278,7 @@
   html[data-mega-menu-open="true"] header {
     background-color: var(--ds-background-primary);
     color: var(--ds-text-primary);
-    border-bottom-color: transparent;
+    border-bottom-color: var(--ds-border-subtle);
     box-shadow: none;
     transition: none;
   }

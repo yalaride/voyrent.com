@@ -188,7 +188,7 @@ export async function SiteFooter() {
               dir="ltr"
               className="@container flex w-full select-none justify-center overflow-y-clip pt-5 md:pt-7 lg:pt-9"
             >
-              <p className="-mb-[0.009em] translate-y-[5%] whitespace-nowrap bg-linear-to-b from-text-inverse/20 to-transparent bg-clip-text text-center font-sans text-[27cqw] font-medium leading-[0.82] tracking-[-0.02em] text-transparent">
+              <p className="-mb-[0.009em] translate-y-[7%] whitespace-nowrap bg-linear-to-b from-text-inverse/20 to-transparent bg-clip-text text-center font-sans text-[27cqw] font-medium leading-[0.82] tracking-[-0.02em] text-transparent">
                 Vo<span className="text-[0.70em]">Y</span>Rent
               </p>
             </div>

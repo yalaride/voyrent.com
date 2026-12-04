@@ -200,8 +200,9 @@ export function ListingSlider({
     viewAllHref && viewAllLabel ? (
       <Button
         asChild
-        variant="outline"
-        className="h-10 min-w-[107px] gap-2 rounded-full border border-[#0B7AD3] bg-transparent py-0 pe-3 ps-4 text-sm font-medium text-[#0B7AD3] shadow-none transition-colors hover:bg-[#0B7AD3]/10"
+        variant="outline-brand"
+        size="icon-text-sm"
+        className="min-w-[107px] border-primary bg-transparent pe-3 ps-4 text-base shadow-none"
       >
         <Link href={viewAllHref}>
           <span className="truncate">{viewAllLabel}</span>
@@ -225,7 +226,9 @@ export function ListingSlider({
               className={
                 isLanding
                   ? "text-[24px] font-semibold leading-[120%] tracking-[-0.02em] text-text-primary md:text-[28px]"
-                  : "text-[28px] font-semibold leading-[120%] tracking-[-0.02em] text-text-primary md:text-[36px]"
+                  : variant === "related"
+                    ? "text-[36px] font-semibold leading-[120%] tracking-[-0.02em] text-text-primary"
+                    : "text-[28px] font-semibold leading-[120%] tracking-[-0.02em] text-text-primary md:text-[36px]"
               }
             >
               {heading}

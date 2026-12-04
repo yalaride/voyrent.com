@@ -122,7 +122,7 @@ async function MarketplaceBenefitsSection() {
                 <Icon className="h-[52px] w-[52px] shrink-0 text-primary" />
 
                 <div className="flex w-full flex-col items-start gap-[var(--spacing-space-8)] text-start">
-                  <h3 className="w-full text-[length:var(--text-h4)] leading-[1.26] font-semibold tracking-[-0.02em] text-text-primary">
+                  <h3 className="w-full text-[length:var(--text-h5)] leading-[1.26] font-semibold tracking-[-0.02em] text-text-primary">
                     {title}
                   </h3>
                   <p className="w-full text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">
