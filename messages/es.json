@@ -946,6 +946,10 @@
     "phoneLabel": "Teléfono",
     "nameShort": "Introduce tu nombre completo.",
     "emailInvalid": "Introduce un correo válido.",
-    "messageShort": "Escribe un mensaje breve."
+    "messageShort": "Escribe un mensaje breve.",
+    "namePlaceholder": "Introduce tu nombre",
+    "emailPlaceholder": "Introduce tu correo electrónico",
+    "phonePlaceholder": "Introduce tu número de teléfono",
+    "messagePlaceholder": "Escribe tu mensaje..."
   }
 }

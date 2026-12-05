@@ -953,6 +953,10 @@
     "phoneLabel": "Téléphone",
     "nameShort": "Entrez votre nom complet.",
     "emailInvalid": "Entrez une adresse e-mail valide.",
-    "messageShort": "Écrivez un court message."
+    "messageShort": "Écrivez un court message.",
+    "namePlaceholder": "Entrez votre nom",
+    "emailPlaceholder": "Entrez votre adresse e-mail",
+    "phonePlaceholder": "Entrez votre numéro de téléphone",
+    "messagePlaceholder": "Écrivez votre message..."
   }
 }

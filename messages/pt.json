@@ -955,6 +955,10 @@
     "phoneLabel": "Telefone",
     "nameShort": "Introduza o seu nome completo.",
     "emailInvalid": "Introduza um e-mail válido.",
-    "messageShort": "Escreva uma mensagem curta."
+    "messageShort": "Escreva uma mensagem curta.",
+    "namePlaceholder": "Digite seu nome",
+    "emailPlaceholder": "Digite seu e-mail",
+    "phonePlaceholder": "Digite seu número de telefone",
+    "messagePlaceholder": "Escreva sua mensagem..."
   }
 }
