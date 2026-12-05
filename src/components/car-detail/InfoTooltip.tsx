@@ -80,7 +80,7 @@ export function InfoTooltip({
       {open ? (
         <span
           role="tooltip"
-          className={`pointer-events-none absolute bottom-full z-30 mb-2 w-max min-w-[9.5rem] max-w-[min(11.5rem,calc(100vw-2rem))] whitespace-normal break-words rounded-[var(--radius-8)] border border-border-default bg-text-primary px-2.5 py-1.5 text-start text-[0.8125rem] font-normal leading-[1.45] text-text-inverse shadow-[var(--shadow-medium)] sm:max-w-[15rem] sm:rounded-[var(--radius-12)] sm:px-3 sm:py-2 lg:max-w-[17rem] ${getAlignClasses(align)}`}
+          className={`pointer-events-none absolute bottom-full z-30 mb-2 w-max min-w-[9.5rem] max-w-[min(11.5rem,calc(100vw-2rem))] whitespace-normal break-words rounded-[var(--radius-8)] border border-border-default bg-text-primary px-2.5 py-1.5 text-start text-[0.8125rem] font-light leading-[1.45] tracking-[0.01em] text-text-inverse shadow-[var(--shadow-medium)] sm:max-w-[15rem] sm:rounded-[var(--radius-12)] sm:px-3 sm:py-2 lg:max-w-[17rem] ${getAlignClasses(align)}`}
         >
           {content}
         </span>

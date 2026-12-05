@@ -952,6 +952,10 @@
     "phoneLabel": "الهاتف",
     "nameShort": "أدخل اسمك الكامل.",
     "emailInvalid": "أدخل بريدًا صالحًا.",
-    "messageShort": "اكتب رسالة قصيرة."
+    "messageShort": "اكتب رسالة قصيرة.",
+    "namePlaceholder": "أدخل اسمك",
+    "emailPlaceholder": "أدخل بريدك الإلكتروني",
+    "phonePlaceholder": "أدخل رقم هاتفك",
+    "messagePlaceholder": "اكتب رسالتك..."
   }
 }

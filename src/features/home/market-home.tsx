@@ -127,7 +127,7 @@ export async function MarketHome({
       />
       <div className="mt-10">
         <DealerBanner
-          joinHref="/dealers/join"
+          joinHref="/dealer-plans"
           pricingHref="/pricing"
           imageSrc="/banner/Dealer-Banner.jpg"
         />
