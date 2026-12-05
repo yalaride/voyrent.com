@@ -67,6 +67,8 @@
     "type": "Tipo de coche",
     "query": "Buscar",
     "queryPlaceholder": "Buscar un coche",
+    "toolbarPlaceholder": "Describe el coche que estás buscando",
+
     "anyMake": "Cualquier marca",
     "anyModel": "Cualquier modelo",
     "anyType": "Cualquier tipo",
@@ -220,6 +222,8 @@
     "emptyTitle": "Ningún coche coincide con esta búsqueda",
     "emptyBody": "Prueba con otra marca, modelo o tipo de vehículo.",
     "perDay": "por día",
+    "recommendedCarRentals": "Alquileres de coches recomendados",
+
     "perMonth": "por mes",
     "noDeposit": "Sin depósito",
     "airport": "Entrega en aeropuerto",
@@ -338,7 +342,7 @@
     "fallbackLanguageArabic": "Árabe",
     "fallbackLanguageUrdu": "Urdu",
     "fallbackLanguageFrench": "Francés",
-    "showMoreImages": "Ver más",
+    "showMoreImages": "Mostrar todas las fotos",
     "defaultOpeningHours": "9:00 - 19:00",
     "defaultClosesAtTime": "19:00",
     "dealerInfoTitle": "Información del proveedor",

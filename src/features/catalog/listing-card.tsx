@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { MapPin, Star } from "lucide-react";
+import { MapPin, Star, Crown } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import {
-  CrownIcon,
   HeartIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -155,19 +155,21 @@ export function ListingCard({
 
         {/* Badge: Premium OR Featured OR None */}
         {badgeType === "premium" && listing.premiumLabel ? (
-          <div className="absolute start-2.5 top-2.5 z-20 flex h-[26px] items-center gap-[6px] rounded-full bg-warning px-2.5 py-1 text-text-inverse shadow-xs">
-            <CrownIcon className="size-3.5 shrink-0 fill-current" />
-            <span className="truncate text-[11px] font-semibold leading-none">
-              {listing.premiumLabel}
-            </span>
-          </div>
+          <Badge
+            variant="premium"
+            className="absolute start-2.5 top-2.5 z-20 max-w-[calc(100%-64px)]"
+          >
+            <Crown className="shrink-0" />
+            <span className="truncate">{listing.premiumLabel}</span>
+          </Badge>
         ) : badgeType === "featured" && listing.featuredLabel ? (
-          <div className="absolute start-2.5 top-2.5 z-20 flex h-[26px] max-w-[calc(100%-64px)] items-center gap-[6px] rounded-full bg-primary px-2.5 py-1 text-text-inverse shadow-xs">
+          <Badge
+            variant="featured"
+            className="absolute start-2.5 top-2.5 z-20 max-w-[calc(100%-64px)]"
+          >
             <Star className="size-3.5 shrink-0" />
-            <span className="truncate text-[11px] font-semibold leading-none">
-              {listing.featuredLabel}
-            </span>
-          </div>
+            <span className="truncate">{listing.featuredLabel}</span>
+          </Badge>
         ) : null}
 
         {/* Favorite Heart Button */}
@@ -539,15 +541,15 @@ export function ListingCard({
             </div>
 
             {badgeType === "premium" && listing.premiumLabel ? (
-              <span className="inline-flex h-[26px] shrink-0 items-center gap-[var(--spacing-space-6)] rounded-[var(--radius-999)] bg-warning py-[var(--spacing-space-6)] pe-[var(--spacing-space-10)] ps-[var(--spacing-space-6)] text-xs font-medium leading-none text-text-inverse">
-                <CrownIcon className="size-3.5 shrink-0 fill-current" />
+              <Badge variant="premium">
+                <Crown className="shrink-0" />
                 <span>{listing.premiumLabel}</span>
-              </span>
+              </Badge>
             ) : badgeType === "featured" && listing.featuredLabel ? (
-              <span className="inline-flex h-[26px] max-w-[180px] shrink-0 items-center gap-[var(--spacing-space-6)] rounded-[var(--radius-999)] bg-primary py-[var(--spacing-space-6)] pe-[var(--spacing-space-10)] ps-[var(--spacing-space-6)] text-xs font-medium leading-none text-text-inverse">
-                <Star className="size-3.5 shrink-0" />
+              <Badge variant="featured">
+                <Star className="shrink-0" />
                 <span className="truncate">{listing.featuredLabel}</span>
-              </span>
+              </Badge>
             ) : null}
           </div>
 

@@ -67,6 +67,8 @@
     "type": "Tipo de carro",
     "query": "Pesquisar",
     "queryPlaceholder": "Procurar um carro",
+    "toolbarPlaceholder": "Descreva o carro que você está procurando",
+
     "anyMake": "Qualquer marca",
     "anyModel": "Qualquer modelo",
     "anyType": "Qualquer tipo",
@@ -221,6 +223,8 @@
     "emptyTitle": "Nenhum carro corresponde a esta pesquisa",
     "emptyBody": "Tente outra marca, modelo ou tipo de veículo.",
     "perDay": "por dia",
+    "recommendedCarRentals": "Alugueres de carros recomendados",
+
     "perMonth": "por mês",
     "noDeposit": "Sem caução",
     "airport": "Entrega no aeroporto",
@@ -229,7 +233,7 @@
     "manual": "Manual",
     "viewOfferLabel": "Ver oferta",
     "supplier": "Fornecedor",
-    "showMoreImages": "Ver mais",
+    "showMoreImages": "Mostrar todas as fotos",
     "defaultOpeningHours": "9:00 - 19:00",
     "defaultClosesAtTime": "19:00",
     "dealerInfoTitle": "Informações do fornecedor",

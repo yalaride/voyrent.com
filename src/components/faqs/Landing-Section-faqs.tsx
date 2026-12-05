@@ -64,7 +64,7 @@ function FaqCard({
         }`}
       >
         <div className="overflow-hidden">
-          <p className="pt-[var(--spacing-space-12)] text-sm font-normal leading-6 text-text-secondary sm:text-base">
+          <p className="pt-[var(--spacing-space-20)] text-sm font-normal leading-6 text-text-secondary sm:text-base">
             {item.answer}
           </p>
         </div>
@@ -116,7 +116,7 @@ export default function LandingFaqSection({ items }: { items?: FaqItem[] }) {
           {[leftColumn, rightColumn].map((column, columnIndex) => (
             <div
               key={columnIndex}
-              className="flex flex-col gap-[var(--spacing-space-12)]"
+              className="flex flex-col gap-[var(--spacing-space-20)]"
             >
               {column.map((item, columnItemIndex) => {
                 const idx =

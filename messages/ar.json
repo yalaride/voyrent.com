@@ -67,6 +67,8 @@
     "type": "نوع السيارة",
     "query": "بحث",
     "queryPlaceholder": "ابحث عن سيارة",
+    "toolbarPlaceholder": "صف السيارة التي تبحث عنها",
+
     "anyMake": "أي شركة",
     "anyModel": "أي طراز",
     "anyType": "أي نوع",
@@ -220,6 +222,8 @@
     "emptyTitle": "لا توجد سيارات تطابق هذا البحث",
     "emptyBody": "جرّب ماركة أو طرازاً أو نوع سيارة آخر.",
     "perDay": "في اليوم",
+    "recommendedCarRentals": "تأجير السيارات الموصى به",
+
     "perMonth": "في الشهر",
     "noDeposit": "بدون تأمين",
     "airport": "التوصيل إلى المطار",
@@ -259,7 +263,7 @@
     "save": "حفظ",
     "prevImage": "الصورة السابقة",
     "nextImage": "الصورة التالية",
-    "showMoreImages": "عرض المزيد",
+    "showMoreImages": "عرض جميع الصور",
     "lastUpdatedDefault": "تم التحديث مؤخراً",
     "pricingTitle": "الأسعار",
     "dayUnit": "يوم",

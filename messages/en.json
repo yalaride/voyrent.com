@@ -67,6 +67,8 @@
     "type": "Car type",
     "query": "Search",
     "queryPlaceholder": "Search for a car",
+    "toolbarPlaceholder": "Describe the car you're looking for",
+
     "anyMake": "Any make",
     "anyModel": "Any model",
     "anyType": "Any type",
@@ -220,6 +222,8 @@
     "emptyTitle": "No cars match this search",
     "emptyBody": "Try another make, model, or car type.",
     "perDay": "per day",
+    "recommendedCarRentals": "Recommended Car Rentals",
+
     "perMonth": "per month",
     "noDeposit": "No deposit",
     "airport": "Airport delivery",
@@ -258,7 +262,7 @@
     "save": "Save",
     "prevImage": "Previous image",
     "nextImage": "Next image",
-    "showMoreImages": "Show more",
+    "showMoreImages": "Show all photos",
     "lastUpdatedDefault": "Recently updated",
     "pricingTitle": "Pricing",
     "dayUnit": "day",

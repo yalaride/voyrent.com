@@ -635,7 +635,7 @@ export async function ListingDetail({
   return (
     <article className="w-full">
       {/* Breadcrumb Bar */}
-      <div className="w-full border-t border-border-subtle bg-background-primary">
+      <div className="w-full  bg-background-primary">
         <LayoutWrapper className="flex min-h-12 items-center py-3 md:min-h-16 md:py-[var(--spacing-space-20)]">
           <nav aria-label={breadcrumbLabel} className="w-full">
             <ol className="flex flex-nowrap items-center gap-[var(--spacing-space-6)] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap">
@@ -727,7 +727,7 @@ export async function ListingDetail({
             {/* 1. Title + Location + Last Updated + Action Buttons */}
             <header className="order-1 flex flex-col gap-[var(--spacing-space-12)] sm:gap-[var(--spacing-space-16)]">
               <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                <h1 className="text-[22px] font-semibold leading-[1.3] tracking-tight text-text-primary sm:text-[26px] lg:text-[32px] lg:leading-[1.35]">
+                <h1 className="text-[22px] font-semibold leading-[1.3] tracking-tight text-text-primary sm:text-[26px] lg:text-[36px] lg:leading-[1.35]">
                   {fullTitle}
                 </h1>
 
@@ -735,11 +735,12 @@ export async function ListingDetail({
                   <Button variant="outline" size="icon" aria-label={shareLabel}>
                     <ShareIcon />
                   </Button>
+
                   <Button
                     variant="outline"
                     size="icon"
                     aria-label={saveLabel}
-                    className="hover:border-danger hover:text-danger"
+                    className="hover:border-foreground/30 hover:text-foreground"
                   >
                     <HeartIcon />
                   </Button>
@@ -937,6 +938,8 @@ export async function ListingDetail({
         <ListingSection
           market={market}
           locale={locale}
+          heading={tf("recommendedCarRentals", "Recommended Car Rentals")}
+          sliderVariant="related"
           query={{
             country: market.country,
             city: market.city,

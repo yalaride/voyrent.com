@@ -4,23 +4,42 @@ import { ArrowRight, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
+import { Button } from "@/components/ui/button";
 import {
   FAMOUS_SEARCHES,
   getFamousSearch,
 } from "@/domain/catalog/famous-searches";
-import { catalogPath } from "@/domain/routing/rent-paths";
 import type {
   SearchSuggestion,
   VehicleSearchQuery,
 } from "@/domain/catalog/types";
+import { catalogPath } from "@/domain/routing/rent-paths";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
 
 const popularSuggestions: SearchSuggestion[] = FAMOUS_SEARCHES.map((item) => ({
   kind: "famous",
   slug: item.slug,
   messageKey: item.messageKey,
 }));
+
+const VARIANT_STYLES = {
+  hero: {
+    form: "mx-auto w-full max-w-[361px] md:max-w-[561px] lg:max-w-[637px]",
+    container:
+      "relative flex h-[54px] w-full items-center justify-between gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border border-white/50 bg-[#CFCFCF] py-[var(--spacing-space-0)] ps-[var(--spacing-space-16)] pe-[5px] transition-all focus-within:border-white focus-within:bg-white focus-within:shadow-spread dark:border-white/15",
+    icon: "pointer-events-none size-6 shrink-0 text-text-primary",
+    input:
+      "h-full min-w-0 flex-1 bg-transparent font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] tracking-normal text-text-primary placeholder:text-text-primary focus:outline-none",
+  },
+  toolbar: {
+    form: "w-full shrink-0 lg:max-w-[406px]",
+    container:
+      "relative flex h-[var(--spacing-dim-48)] w-full items-center gap-[var(--spacing-space-10)] rounded-[var(--radius-999)] border border-border-default bg-transparent py-[var(--spacing-space-10)] pe-[var(--spacing-space-16)] ps-[var(--spacing-space-20)] transition-colors focus-within:border-text-inverse focus-within:bg-text-inverse/10",
+    icon: "pointer-events-none size-6 shrink-0 text-border-default",
+    input:
+      "h-full min-w-0 flex-1 bg-transparent font-sans text-[16px] font-medium leading-[1.5] tracking-normal text-text-inverse placeholder:text-border-default focus:outline-none",
+  },
+} as const;
 
 function buildBasePathUrl(
   basePath: string,
@@ -50,6 +69,7 @@ export function SearchPanel({
   city,
   initialQuery = "",
   variant = "hero",
+  placeholder,
   currentQuery,
   basePath,
 }: {
@@ -57,6 +77,7 @@ export function SearchPanel({
   city: string;
   initialQuery?: string;
   variant?: "hero" | "toolbar";
+  placeholder?: string;
   currentQuery?: Partial<VehicleSearchQuery>;
   basePath?: string;
 }) {
@@ -72,9 +93,19 @@ export function SearchPanel({
     useState<Partial<VehicleSearchQuery> | null>(null);
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [open, setOpen] = useState(false);
+
   const trimmed = query.trim();
   const showingPopular = trimmed.length < 2;
   const isToolbar = variant === "toolbar";
+  const styles = VARIANT_STYLES[variant];
+
+  const resolvedPlaceholder =
+    placeholder ??
+    (isToolbar
+      ? t.has("toolbarPlaceholder")
+        ? t("toolbarPlaceholder")
+        : "Describe the car you're looking for"
+      : t("queryPlaceholder"));
 
   useEffect(() => {
     if (!hasEdited || trimmed.length < 2 || selectedQuery !== null) {
@@ -100,8 +131,9 @@ export function SearchPanel({
           }
         }
       } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError")
+        if (error instanceof DOMException && error.name === "AbortError") {
           return;
+        }
       }
     }, 160);
 
@@ -140,15 +172,12 @@ export function SearchPanel({
     if (suggestion.kind === "famous") {
       return getFamousSearch(suggestion.slug)?.query ?? {};
     }
-
     if (suggestion.kind === "bodyType") {
       return { bodyType: suggestion.slug };
     }
-
     if (suggestion.kind === "make") {
       return { make: suggestion.slug, model: undefined };
     }
-
     return { make: suggestion.makeSlug, model: suggestion.slug };
   }
 
@@ -169,30 +198,21 @@ export function SearchPanel({
   }
 
   function suggestionLabel(suggestion: SearchSuggestion) {
-    if (suggestion.kind === "famous")
+    if (suggestion.kind === "famous") {
       return t(`famous.${suggestion.messageKey}`);
-    if (suggestion.kind === "bodyType") return bodyLabels(suggestion.slug);
+    }
+    if (suggestion.kind === "bodyType") {
+      return bodyLabels(suggestion.slug);
+    }
     return suggestion.label;
   }
 
   const visible = showingPopular ? popularSuggestions : suggestions;
 
   return (
-    <form
-      role="search"
-      onSubmit={onSubmit}
-      className={
-        isToolbar
-          ? "w-full shrink-0 lg:max-w-[330px]"
-          : "mx-auto w-full max-w-[361px] md:max-w-[561px] lg:max-w-[637px]"
-      }
-    >
+    <form role="search" onSubmit={onSubmit} className={styles.form}>
       <div
-        className={
-          isToolbar
-            ? "relative flex h-11 w-full items-center rounded-[var(--radius-999)] border border-white/25 bg-white/5 px-1.5 transition-colors focus-within:border-white/60 focus-within:bg-white/10"
-            : "relative flex h-[54px] w-full items-center justify-between gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border border-white/50 bg-[#CFCFCF] py-[var(--spacing-space-0)] ps-[var(--spacing-space-16)] pe-[5px] transition-all focus-within:border-white focus-within:bg-white focus-within:shadow-spread dark:border-white/15"
-        }
+        className={styles.container}
         onBlur={(event) => {
           if (
             !event.currentTarget.contains(event.relatedTarget as Node | null)
@@ -202,14 +222,7 @@ export function SearchPanel({
           }
         }}
       >
-        <Search
-          strokeWidth={2}
-          className={
-            isToolbar
-              ? "pointer-events-none ms-2.5 size-4 shrink-0 text-white/70"
-              : "pointer-events-none size-6 shrink-0 text-text-primary"
-          }
-        />
+        <Search strokeWidth={2} className={styles.icon} />
 
         <input
           id={queryId}
@@ -227,7 +240,7 @@ export function SearchPanel({
               setOpen(true);
             }
           }}
-          placeholder={t("queryPlaceholder")}
+          placeholder={resolvedPlaceholder}
           autoComplete="off"
           spellCheck={false}
           aria-label={t("query")}
@@ -235,11 +248,7 @@ export function SearchPanel({
           aria-expanded={open}
           aria-controls={`${queryId}-suggestions`}
           aria-autocomplete="list"
-          className={
-            isToolbar
-              ? "h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-white placeholder:text-white/70 focus:outline-none"
-              : "h-full min-w-0 flex-1 bg-transparent font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] tracking-normal text-text-primary placeholder:text-text-primary focus:outline-none"
-          }
+          className={styles.input}
         />
 
         {isToolbar ? (
@@ -257,7 +266,7 @@ export function SearchPanel({
                   navigate({ q: undefined });
                 }
               }}
-              className="me-1.5 flex size-7 shrink-0 items-center justify-center rounded-[var(--radius-999)] text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              className="me-1.5 flex size-7 shrink-0 items-center justify-center rounded-[var(--radius-999)] text-text-inverse/70 transition-colors hover:bg-text-inverse/10 hover:text-text-inverse"
             >
               <X className="size-3.5" />
             </button>
@@ -280,7 +289,7 @@ export function SearchPanel({
             id={`${queryId}-suggestions`}
             role="listbox"
             aria-label={showingPopular ? t("popular") : t("suggestions")}
-            className="absolute inset-x-0 top-[calc(100%+8px)] z-30 max-h-72 overflow-auto rounded-2xl border border-border-default bg-background-primary p-1.5 text-start shadow-large"
+            className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-72 overflow-auto rounded-2xl border border-border-default bg-background-primary p-1.5 text-start shadow-large"
           >
             {visible.map((suggestion) => (
               <li key={`${suggestion.kind}-${suggestion.slug}`}>
