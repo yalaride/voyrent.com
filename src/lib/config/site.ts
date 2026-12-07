@@ -1,5 +1,5 @@
 export const site = {
-  name: "GleeCars",
+  name: "VoyRent",
   defaultCountry: "ae",
   defaultCity: "dubai",
   currencyCookie: "gc_currency",

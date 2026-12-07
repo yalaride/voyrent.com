@@ -6,7 +6,11 @@ import { LOCALES } from "@/domain/geo/locales";
 import { localize, type Market } from "@/domain/geo/markets";
 import { makeBySlug } from "@/domain/catalog/directory";
 import type { VehicleListing } from "@/domain/catalog/types";
-import { catalogPath, type LandingId, type RentView } from "@/domain/routing/rent-paths";
+import {
+  catalogPath,
+  type LandingId,
+  type RentView,
+} from "@/domain/routing/rent-paths";
 import { DEFAULT_LOCALE } from "@/domain/geo/locales";
 import { serverEnv } from "@/lib/config/env";
 import { absoluteUrl, siteOrigin } from "@/server/seo/origins";
@@ -30,7 +34,10 @@ function localizedUrl(locale: AppLocale, path: string): string {
   return absoluteUrl(localePath(locale, path));
 }
 
-function languageAlternates(country: string, path: string): Record<string, string> {
+function languageAlternates(
+  country: string,
+  path: string,
+): Record<string, string> {
   const region = REGION[country] ?? country.toUpperCase();
   const languages: Record<string, string> = {
     "x-default": localizedUrl(DEFAULT_LOCALE, path),
@@ -46,7 +53,7 @@ function languageAlternates(country: string, path: string): Record<string, strin
 }
 
 function titled(value: string): string {
-  return `${value} · GleeCars`;
+  return `${value} · VoyRent`;
 }
 
 function robotsFor(indexable: boolean): Metadata["robots"] {
@@ -55,7 +62,11 @@ function robotsFor(indexable: boolean): Metadata["robots"] {
     : { index: false, follow: true };
 }
 
-function landingLabel(landing: LandingId, search: (key: string) => string, bodies: (key: string) => string): string {
+function landingLabel(
+  landing: LandingId,
+  search: (key: string) => string,
+  bodies: (key: string) => string,
+): string {
   switch (landing) {
     case "economy":
     case "sedan":
@@ -88,9 +99,18 @@ export async function buildRentMetadata(input: {
     input.view.kind === "country"
       ? localize(market.countryNames, input.locale)
       : localize(market.cityNames, input.locale);
-  const meta = await getTranslations({ locale: input.locale, namespace: "Meta" });
-  const search = await getTranslations({ locale: input.locale, namespace: "Search" });
-  const bodies = await getTranslations({ locale: input.locale, namespace: "BodyTypes" });
+  const meta = await getTranslations({
+    locale: input.locale,
+    namespace: "Meta",
+  });
+  const search = await getTranslations({
+    locale: input.locale,
+    namespace: "Search",
+  });
+  const bodies = await getTranslations({
+    locale: input.locale,
+    namespace: "BodyTypes",
+  });
   let title = meta("marketTitle", { city });
   let description = meta("marketDescription", { city });
 
@@ -104,7 +124,11 @@ export async function buildRentMetadata(input: {
     const makeName = makeBySlug(input.view.make)?.name ?? input.view.make;
     const modelName = input.view.model.replaceAll("-", " ");
     title = meta("modelTitle", { make: makeName, model: modelName, city });
-    description = meta("modelDescription", { make: makeName, model: modelName, city });
+    description = meta("modelDescription", {
+      make: makeName,
+      model: modelName,
+      city,
+    });
   }
 
   if (input.view.kind === "landing") {
@@ -112,12 +136,14 @@ export async function buildRentMetadata(input: {
     title = meta("filteredTitle", { filter, city });
     description = meta("filteredDescription", { filter, city });
   }
-
   if (input.listing) {
     const name = `${input.listing.make} ${input.listing.model}`;
-    title = input.listing.seo?.title?.[input.locale] ?? meta("listingTitle", { name, city });
+    title =
+      input.listing.seo?.title?.[input.locale] ??
+      meta("listingTitle", { name, city });
     description =
-      input.listing.seo?.description?.[input.locale] ?? meta("marketDescription", { city });
+      input.listing.seo?.description?.[input.locale] ??
+      meta("marketDescription", { city });
   }
 
   const canonical = absoluteUrl(localePath(input.locale, input.path));
@@ -136,8 +162,13 @@ export async function buildRentMetadata(input: {
       url: canonical,
       title: titled(title),
       description,
-      siteName: "GleeCars",
-      locale: input.locale === "ar" ? "ar_AE" : input.locale === "en" ? "en_US" : input.locale,
+      siteName: "VoyRent",
+      locale:
+        input.locale === "ar"
+          ? "ar_AE"
+          : input.locale === "en"
+            ? "en_US"
+            : input.locale,
       images: ogImage ? [{ url: ogImage }] : undefined,
     },
     twitter: {
@@ -163,7 +194,7 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "GleeCars",
+    name: "VoyRent",
     url: origin,
   };
 }
@@ -174,7 +205,7 @@ export function websiteJsonLd(market: Market, locale: AppLocale) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "GleeCars",
+    name: "VoyRent",
     url: siteOrigin(),
     potentialAction: {
       "@type": "SearchAction",
@@ -184,7 +215,11 @@ export function websiteJsonLd(market: Market, locale: AppLocale) {
   };
 }
 
-export function vehicleJsonLd(listing: VehicleListing, locale: AppLocale, pageUrl: string) {
+export function vehicleJsonLd(
+  listing: VehicleListing,
+  locale: AppLocale,
+  pageUrl: string,
+) {
   const price = (listing.dailyPriceMinor / 100).toFixed(0);
   return {
     "@context": "https://schema.org",

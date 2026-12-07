@@ -1,6 +1,6 @@
 # Architecture
 
-GleeCars web is the public marketplace. It is a Next.js App Router application. The NestJS API is a separate service and is not required to run this app.
+VoyRent web is the public marketplace. It is a Next.js App Router application. The NestJS API is a separate service and is not required to run this app.
 
 ## Request path
 
@@ -8,8 +8,7 @@ GleeCars web is the public marketplace. It is a Next.js App Router application. 
 2. Server Components render the page from the market in the path: `/{locale}/{country}/{city}`.
 3. Catalog reads go through `src/server/catalog/catalog.ts`. Zod contracts live in `src/domain/catalog/contract.ts`. The NestJS HTTP calls live in `src/server/catalog/remote-catalog.ts`. The service file only chooses fixture or remote.
 
-Public rent URLs, canonical tags, hreflang, sitemap, and country-host redirects are documented in `docs/seo.md`.
-4. The browser calls only this origin, under `/api/v1`. Those route handlers use the same repository.
+Public rent URLs, canonical tags, hreflang, sitemap, and country-host redirects are documented in `docs/seo.md`. 4. The browser calls only this origin, under `/api/v1`. Those route handlers use the same repository.
 
 ## Catalog source
 

@@ -32,12 +32,12 @@ const arabic = Noto_Sans_Arabic({
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
   title: {
-    default: "GleeCars",
-    template: "%s · GleeCars",
+    default: "VoyRent",
+    template: "%s · VoyRent",
   },
   description:
     "Compare rental cars from local suppliers across cities, languages, and currencies.",
-  applicationName: "GleeCars",
+  applicationName: "VoyRent",
   verification: rootVerification(),
   robots: { index: true, follow: true },
 };
