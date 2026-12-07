@@ -136,7 +136,6 @@ export async function buildRentMetadata(input: {
     title = meta("filteredTitle", { filter, city });
     description = meta("filteredDescription", { filter, city });
   }
-
   if (input.listing) {
     const name = `${input.listing.make} ${input.listing.model}`;
     title =
