@@ -1,16 +1,19 @@
 "use client";
 
 import { Check, Mail, Phone } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
+import LayoutWrapper from "@/components/layout/LayoutWrapper";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 export function ContactScreen() {
   const t = useTranslations("Contact");
   const footer = useTranslations("Footer");
+  const formId = useId();
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
 
@@ -40,15 +43,25 @@ export function ContactScreen() {
   const phone = footer("contactPhone");
 
   return (
-    <section className="bg-background-primary px-4 py-16 sm:px-6 sm:py-20">
-      <div className="mx-auto grid w-full max-w-5xl items-start gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">
+    <section className="w-full bg-background-primary">
+      <LayoutWrapper className="flex flex-col gap-12 py-12 lg:flex-row lg:items-start lg:justify-between lg:pt-[var(--spacing-space-80)] lg:pb-[280px]">
+        {/* Left side data section (540 x 328, gap: 32) */}
+        <div className="flex w-full min-w-0 flex-col gap-8 lg:flex-1 lg:max-w-[540px]">
+          <h1 className="text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-text-primary sm:text-4xl lg:text-h2">
             {t("title")}
           </h1>
-          <p className="mt-4 max-w-md text-base leading-7 text-text-secondary">{t("body")}</p>
-          <div className="mt-10 max-w-md border-y border-border-subtle">
-            <ContactRow label={t("emailLabel")} href={`mailto:${email}`} icon={<Mail />}>
+
+          <p className="text-body text-justify text-text-secondary">
+            {t("body")}
+          </p>
+
+          {/* Email and phone container (209 x 104, gap: 20) */}
+          <div className="flex flex-col gap-[var(--spacing-space-20)]">
+            <ContactRow
+              label={t("emailLabel")}
+              href={`mailto:${email}`}
+              icon={<Mail />}
+            >
               {email}
             </ContactRow>
             <ContactRow
@@ -61,57 +74,113 @@ export function ContactScreen() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border-subtle bg-background-primary p-6 sm:p-8">
+        {/* Right side form (530 x 369, radius: 16, gap: 24) */}
+        <div className="w-full rounded-[var(--radius-16)] bg-background-primary lg:flex-1 lg:max-w-[530px]">
           {sent ? (
-            <div className="flex items-start gap-3">
-              <Check className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-              <p className="text-base leading-7 text-text-primary">{t("success")}</p>
+            <div className="flex items-start gap-3 p-6">
+              <Check
+                className="mt-0.5 size-5 shrink-0 text-primary"
+                aria-hidden
+              />
+              <p className="text-body text-text-primary">{t("success")}</p>
             </div>
           ) : (
-            <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label={t("name")}>
-                  <Input name="name" required autoComplete="name" className={fieldClass} />
-                </Field>
-                <Field label={t("email")}>
+            <form
+              onSubmit={submit}
+              className="flex flex-col gap-[var(--spacing-space-24)]"
+              noValidate
+            >
+              {/* First row: 530 x 52, gap: 12 */}
+              <div className="grid gap-[var(--spacing-space-12)] sm:grid-cols-2">
+                <FloatingField id={`${formId}-name`} label={t("name")}>
                   <Input
+                    id={`${formId}-name`}
+                    name="name"
+                    required
+                    autoComplete="name"
+                    placeholder={t("namePlaceholder")}
+                    className={floatingInputClass}
+                  />
+                </FloatingField>
+
+                <FloatingField id={`${formId}-email`} label={t("email")}>
+                  <Input
+                    id={`${formId}-email`}
                     name="email"
                     type="email"
                     required
                     autoComplete="email"
-                    className={fieldClass}
+                    placeholder={t("emailPlaceholder")}
+                    className={floatingInputClass}
                   />
-                </Field>
+                </FloatingField>
               </div>
-              <Field label={t("phone")}>
-                <Input name="phone" type="tel" autoComplete="tel" className={fieldClass} />
-              </Field>
-              <Field label={t("message")}>
-                <Textarea name="message" required rows={6} className={messageClass} />
-              </Field>
-              {error ? <p className="text-sm text-destructive">{error}</p> : null}
-              <Button type="submit" className="h-11 w-full sm:w-auto sm:px-8">
+
+              <FloatingField id={`${formId}-phone`} label={t("phone")}>
+                <Input
+                  id={`${formId}-phone`}
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder={t("phonePlaceholder")}
+                  className={floatingInputClass}
+                />
+              </FloatingField>
+
+              <FloatingField id={`${formId}-message`} label={t("message")}>
+                <Textarea
+                  id={`${formId}-message`}
+                  name="message"
+                  required
+                  rows={4}
+                  placeholder={t("messagePlaceholder")}
+                  className={floatingTextareaClass}
+                />
+              </FloatingField>
+
+              {error ? (
+                <p className="text-body-small text-danger">{error}</p>
+              ) : null}
+
+              <Button
+                type="submit"
+                className="h-[var(--spacing-dim-44)] w-full cursor-pointer rounded-[var(--radius-999)] bg-primary text-body font-medium text-text-inverse transition-colors hover:bg-primary/90 sm:w-auto sm:px-8"
+              >
                 {t("submit")}
               </Button>
             </form>
           )}
         </div>
-      </div>
+      </LayoutWrapper>
     </section>
   );
 }
 
-const fieldClass =
-  "mt-1.5 h-11 rounded-xl border-border-default bg-background-primary px-3 text-sm shadow-none";
-const messageClass =
-  "mt-1.5 min-h-36 rounded-xl border-border-default bg-background-primary px-3 py-3 text-sm shadow-none";
+const floatingInputClass =
+  "h-[52px] border-border-default bg-background-primary px-3 py-[13px] text-body font-medium text-text-primary shadow-none placeholder:text-body placeholder:font-normal placeholder:text-text-disabled hover:border-primary focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary dark:bg-background-primary";
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
+const floatingTextareaClass =
+  "min-h-[149px] resize-none border-border-default bg-background-primary p-3 text-body font-medium text-text-primary shadow-none placeholder:text-body placeholder:font-normal placeholder:text-text-disabled hover:border-primary focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary dark:bg-background-primary";
+
+function FloatingField({
+  id,
+  label,
+  children,
+}: {
+  id: string;
+  label: string;
+  children: ReactNode;
+}) {
   return (
-    <label className="block text-sm font-medium text-text-primary">
-      {label}
+    <div className="relative">
       {children}
-    </label>
+      <Label
+        htmlFor={id}
+        className="pointer-events-none absolute -top-2.5 start-3 z-10 bg-background-primary px-1.5 text-caption font-medium text-text-secondary"
+      >
+        {label}
+      </Label>
+    </div>
   );
 }
 
@@ -127,13 +196,18 @@ function ContactRow({
   children: ReactNode;
 }) {
   return (
-    <div className="flex items-center gap-3 border-b border-border-subtle py-4 last:border-b-0">
-      <span className="text-primary [&_svg]:size-4" aria-hidden>
+    <div className="flex items-center gap-[var(--spacing-space-12)]">
+      <span className="shrink-0 text-primary [&_svg]:size-6" aria-hidden>
         {icon}
       </span>
-      <div className="min-w-0">
-        <p className="text-xs font-medium text-text-secondary">{label}</p>
-        <a className="block truncate text-sm font-medium text-text-primary hover:text-primary" href={href}>
+      <div className="flex min-w-0 flex-col gap-[var(--spacing-space-4)]">
+        <p className="text-[13px] font-medium leading-[1.1] text-justify text-text-secondary">
+          {label}
+        </p>
+        <a
+          className="block truncate text-body font-medium leading-[1.5] text-justify text-text-primary transition-colors hover:text-primary"
+          href={href}
+        >
           {children}
         </a>
       </div>

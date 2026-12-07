@@ -225,7 +225,7 @@ export function ListingSlider({
             <h2
               className={
                 isLanding
-                  ? "text-[24px] font-semibold leading-[120%] tracking-[-0.02em] text-text-primary md:text-[28px]"
+                  ? "text-[24px] font-semibold leading-[120%] tracking-[-0.02em] text-text-primary lg:text-[28px]"
                   : variant === "related"
                     ? "text-[36px] font-semibold leading-[120%] tracking-[-0.02em] text-text-primary"
                     : "text-[28px] font-semibold leading-[120%] tracking-[-0.02em] text-text-primary md:text-[36px]"

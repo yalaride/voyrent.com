@@ -4,7 +4,13 @@ import { hasFlag } from "country-flag-icons";
 import * as Flags from "country-flag-icons/react/3x2";
 import { ChevronDownIcon, Settings2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, useTransition, type ComponentType } from "react";
+import {
+  useEffect,
+  useId,
+  useState,
+  useTransition,
+  type ComponentType,
+} from "react";
 
 import type { CurrencyCode } from "@/domain/currency/currencies";
 import { DEFAULT_LOCALE, type AppLocale } from "@/domain/geo/locales";
@@ -25,6 +31,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export function HeaderMenu({
   locale,
@@ -46,6 +54,7 @@ export function HeaderMenu({
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
+  const regionInputId = useId();
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [regionOpen, setRegionOpen] = useState(false);
@@ -175,112 +184,109 @@ export function HeaderMenu({
 
         <div className="flex flex-col gap-4 pt-1">
           {/* 1. Region */}
-          <div
-            role="button"
-            tabIndex={0}
-            aria-expanded={regionOpen}
-            onClick={() => setRegionOpen((open) => !open)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                setRegionOpen((open) => !open);
-              }
-            }}
-            className={`relative cursor-pointer rounded-xl border bg-white px-3 py-3 transition-colors dark:bg-background-primary ${
-              regionOpen
-                ? "z-30 border-primary ring-1 ring-primary"
-                : "z-10 border-border-default hover:border-primary"
-            }`}
-          >
-            <span className="pointer-events-none absolute -top-2.5 start-3 bg-white px-1.5 text-xs font-medium text-text-secondary dark:bg-background-primary">
-              {t("region")}
-            </span>
+          <div className="relative">
+            <Input
+              id={regionInputId}
+              type="text"
+              readOnly
+              role="combobox"
+              aria-expanded={regionOpen}
+              value={draftRegion.placeName}
+              onClick={() => setRegionOpen((open) => !open)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setRegionOpen((open) => !open);
+                }
+              }}
+              className={`h-auto cursor-pointer bg-white p-3 pe-9 text-sm font-medium text-text-primary focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary dark:bg-background-primary ${
+                regionOpen
+                  ? "relative z-30 border-primary ring-1 ring-primary"
+                  : "relative z-10 border-border-default hover:border-primary"
+              }`}
+            />
 
-            {/* Field Value & Arrow */}
-            <div className="flex w-full items-center justify-between text-start text-sm font-medium text-text-primary">
-              <span>{draftRegion.placeName}</span>
-              <ChevronDownIcon
-                className={`size-4 text-text-secondary transition-transform duration-200 ${
-                  regionOpen ? "rotate-180 text-primary" : ""
-                }`}
-              />
-            </div>
+            <Label
+              htmlFor={regionInputId}
+              className="pointer-events-none absolute -top-2.5 start-3 z-30 bg-white px-1.5 text-xs font-medium text-text-secondary dark:bg-background-primary"
+            >
+              {t("region")}
+            </Label>
+
+            <ChevronDownIcon
+              className={`pointer-events-none absolute end-3 top-1/2 z-30 size-4 -translate-y-1/2 text-text-secondary transition-transform duration-200 ${
+                regionOpen ? "rotate-180 text-primary" : ""
+              }`}
+            />
 
             {/* Floating List */}
             {regionOpen && (
               <>
-                {/* Backdrop to close when clicking outside */}
                 <div
                   className="fixed inset-0 z-40"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setRegionOpen(false);
-                  }}
+                  onClick={() => setRegionOpen(false)}
                 />
 
-                {/* Floating list */}
                 <div
                   onClick={(e) => e.stopPropagation()}
                   className="absolute start-0 top-[calc(100%+6px)] z-50 max-h-56 w-full overflow-y-auto rounded-xl border border-border-default bg-white p-2 shadow-2xl dark:bg-background-primary"
                 >
-                  {groups.map((country) => {
-                    return (
-                      <section key={country.code} className="mb-2 last:mb-0">
-                        <button
-                          type="button"
-                          className="flex w-full cursor-pointer rounded-md px-2 py-1.5 text-start text-sm font-semibold text-text-primary transition-colors hover:bg-primary/10 hover:text-primary"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            const capital = capitalOf(country);
-                            if (!capital) {
-                              return;
-                            }
-                            setDraftRegion({
-                              country: country.code,
-                              city: capital.slug,
-                              placeName: capital.name,
-                            });
-                            setRegionOpen(false);
-                          }}
-                        >
-                          {country.name}
-                        </button>
+                  {groups.map((country) => (
+                    <section key={country.code} className="mb-2 last:mb-0">
+                      <button
+                        type="button"
+                        className="flex w-full cursor-pointer rounded-md px-2 py-1.5 text-start text-sm font-semibold text-text-primary transition-colors hover:bg-primary/10 hover:text-primary"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          const capital = capitalOf(country);
+                          if (!capital) {
+                            return;
+                          }
+                          setDraftRegion({
+                            country: country.code,
+                            city: capital.slug,
+                            placeName: capital.name,
+                          });
+                          setRegionOpen(false);
+                        }}
+                      >
+                        {country.name}
+                      </button>
 
-                        <div className="grid gap-0.5 ps-3">
-                          {country.cities.map((city) => {
-                            const selected =
-                              draftRegion.country === country.code &&
-                              draftRegion.city === city.slug;
+                      <div className="grid gap-0.5 ps-3">
+                        {country.cities.map((city) => {
+                          const selected =
+                            draftRegion.country === country.code &&
+                            draftRegion.city === city.slug;
 
-                            return (
-                              <button
-                                key={city.slug}
-                                id={selected ? "region-selected" : undefined}
-                                type="button"
-                                aria-current={selected ? "true" : undefined}
-                                className={`flex w-full cursor-pointer rounded-md px-2 py-1 text-start text-sm transition-colors hover:bg-primary/10 hover:text-primary ${
-                                  selected
-                                    ? "bg-primary/10 font-semibold text-primary"
-                                    : "text-text-secondary"
-                                }`}
-                                onClick={(event) => {
-                                  event.stopPropagation();
-                                  setDraftRegion({
-                                    country: country.code,
-                                    city: city.slug,
-                                    placeName: city.name,
-                                  });
-                                  setRegionOpen(false);
-                                }}
-                              >
-                                {city.name}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </section>
-                    );
-                  })}
+                          return (
+                            <button
+                              key={city.slug}
+                              id={selected ? "region-selected" : undefined}
+                              type="button"
+                              aria-current={selected ? "true" : undefined}
+                              className={`flex w-full cursor-pointer rounded-md px-2 py-1 text-start text-sm transition-colors hover:bg-primary/10 hover:text-primary ${
+                                selected
+                                  ? "bg-primary/10 font-semibold text-primary"
+                                  : "text-text-secondary"
+                              }`}
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                setDraftRegion({
+                                  country: country.code,
+                                  city: city.slug,
+                                  placeName: city.name,
+                                });
+                                setRegionOpen(false);
+                              }}
+                            >
+                              {city.name}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  ))}
                 </div>
               </>
             )}
