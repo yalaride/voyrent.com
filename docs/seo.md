@@ -4,19 +4,19 @@
 
 Language adds only a prefix and keeps the same page: `/es`, `/ar/`, `/fr/location-voiture-dubai` is a French exception. Currency is a cookie (`currency=USD`) and the URL does not change.
 
-GleeCars follows the same default: `/` and `/ar` are the Dubai homepage. City, make, and listing paths stay as documented below.
+VoyRent follows the same default: `/` and `/ar` are the Dubai homepage. City, make, and listing paths stay as documented below.
 
-| Page | URL |
-| --- | --- |
-| Country hub | `/`, `/morocco/car-rental`, `/saudi-arabia/car-rental`, `/uk/car-rental`, `/spain/car-rental` |
-| City catalog | `/rent-a-car-dubai` |
-| Arabic city | `/ar/rent-a-car-dubai` |
-| Make | `/rent-bmw-car-dubai` |
-| Model | `/rent-bmw-4-series-dubai` |
-| Body type | `/rent-4x4-suvs-in-dubai`, `/rent-sedan-cars-in-dubai`, `/rent-cheap-economy-cars-dubai` |
-| No deposit | `/rent-a-car-dubai-without-deposit` |
-| Monthly | `/rent-a-car-monthly-dubai-deals` |
-| Listing | `/details/index/search-car-rentals-dubai/Kia/Picanto?id={id}` |
+| Page         | URL                                                                                           |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| Country hub  | `/`, `/morocco/car-rental`, `/saudi-arabia/car-rental`, `/uk/car-rental`, `/spain/car-rental` |
+| City catalog | `/rent-a-car-dubai`                                                                           |
+| Arabic city  | `/ar/rent-a-car-dubai`                                                                        |
+| Make         | `/rent-bmw-car-dubai`                                                                         |
+| Model        | `/rent-bmw-4-series-dubai`                                                                    |
+| Body type    | `/rent-4x4-suvs-in-dubai`, `/rent-sedan-cars-in-dubai`, `/rent-cheap-economy-cars-dubai`      |
+| No deposit   | `/rent-a-car-dubai-without-deposit`                                                           |
+| Monthly      | `/rent-a-car-monthly-dubai-deals`                                                             |
+| Listing      | `/details/index/search-car-rentals-dubai/Kia/Picanto?id={id}`                                 |
 
 A keyword that is a known make redirects to the make path. Currency stays in the `gc_currency` cookie and is not part of the canonical URL. Supplier currency is what structured data advertises, so the indexed price does not change when a visitor switches display currency.
 

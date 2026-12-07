@@ -8,11 +8,13 @@ import { ContactScreen } from "@/features/contact/contact-screen";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "Contact" });
-  return { title: { absolute: `${t("title")} · GleeCars` } };
+  return { title: { absolute: `${t("title")} · VoyRent` } };
 }
 
 export default function ContactPage({ params }: PageProps) {
