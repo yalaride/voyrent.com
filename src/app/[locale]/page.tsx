@@ -5,7 +5,7 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
 import { isLocale } from "@/domain/geo/locales";
-import { ResolvedMarketHome } from "@/features/home/resolved-market-home";
+import { MarketHome } from "@/features/home/market-home";
 import { AppShell } from "@/features/shell/app-shell";
 import { routing } from "@/i18n/routing";
 import { getPreferredMarket } from "@/server/preferences/market";
@@ -67,7 +67,7 @@ async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
           __html: JSON.stringify(websiteJsonLd(market, locale)),
         }}
       />
-      <ResolvedMarketHome market={market} locale={locale} />
+      <MarketHome market={market} locale={locale} />
     </AppShell>
   );
 }

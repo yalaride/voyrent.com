@@ -15,7 +15,7 @@ import {
   queryFromView,
 } from "@/domain/routing/rent-paths";
 import { ListingDetail } from "@/features/catalog/listing-detail";
-import { ResolvedMarketHome } from "@/features/home/resolved-market-home";
+import { MarketHome } from "@/features/home/market-home";
 import { SearchScreen } from "@/features/search/search-screen";
 import { AppShell } from "@/features/shell/app-shell";
 import { redirect } from "@/i18n/navigation";
@@ -177,7 +177,7 @@ async function RentRouteContent({
         }}
       />
       {showHome ? (
-        <ResolvedMarketHome
+        <MarketHome
           market={view.market}
           locale={locale}
           scope={view.kind === "country" ? "country" : "city"}
