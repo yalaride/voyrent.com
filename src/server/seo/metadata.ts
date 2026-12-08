@@ -56,10 +56,8 @@ function titled(value: string): string {
   return `${value} · VoyRent`;
 }
 
-function robotsFor(indexable: boolean): Metadata["robots"] {
-  return indexable
-    ? { index: true, follow: true }
-    : { index: false, follow: true };
+function robotsFor(): Metadata["robots"] {
+  return { index: false, follow: false };
 }
 
 function landingLabel(
@@ -156,7 +154,7 @@ export async function buildRentMetadata(input: {
       canonical,
       languages: languageAlternates(market.country, input.path),
     },
-    robots: robotsFor(input.indexable),
+    robots: robotsFor(),
     openGraph: {
       type: input.listing ? "article" : "website",
       url: canonical,

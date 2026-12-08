@@ -15,7 +15,7 @@ import {
   queryFromView,
 } from "@/domain/routing/rent-paths";
 import { ListingDetail } from "@/features/catalog/listing-detail";
-import { MarketHome } from "@/features/home/market-home";
+import { ResolvedMarketHome } from "@/features/home/resolved-market-home";
 import { SearchScreen } from "@/features/search/search-screen";
 import { AppShell } from "@/features/shell/app-shell";
 import { redirect } from "@/i18n/navigation";
@@ -57,7 +57,6 @@ export async function generateMetadata({
   if (!locale) return {};
   const view = rentView(slug);
   if (!view) return {};
-  const query = searchQueryFor(view, raw, locale);
   const listing =
     view.kind === "listing"
       ? await getListingForPath({
@@ -84,7 +83,7 @@ export async function generateMetadata({
     locale,
     view,
     path,
-    indexable: isIndexable(view, query),
+    indexable: false,
     listing,
   });
 }
@@ -161,7 +160,8 @@ async function RentRouteContent({
   }
 
   const showHome =
-    (view.kind === "country" || view.kind === "city") && isIndexable(view, query);
+    (view.kind === "country" || view.kind === "city") &&
+    isIndexable(view, query);
 
   return (
     <AppShell
@@ -177,7 +177,7 @@ async function RentRouteContent({
         }}
       />
       {showHome ? (
-        <MarketHome
+        <ResolvedMarketHome
           market={view.market}
           locale={locale}
           scope={view.kind === "country" ? "country" : "city"}
