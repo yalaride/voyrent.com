@@ -56,7 +56,7 @@ async function CarMarketplaceContent({ params }: PageProps) {
         title={tDealerCta("title")}
         description={tDealerCta("description")}
         buttonLabel={tDealerCta("buttonLabel")}
-        href={`/${locale}/dealer-plans`}
+        href={`/${locale}/list-your-rental`}
       />
       <LandingFaqSection />
     </>

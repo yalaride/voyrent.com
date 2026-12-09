@@ -84,7 +84,7 @@ export async function loadHeaderNav(
     ],
     dealers: {
       title: t("nav.forDealers"),
-      links: [item("listCars", "/dealer-plans")],
+      links: [item("listCars", "/list-your-rental")],
     },
     brandsTitle: t("nav.rentalBrands"),
     searchPlaceholder: t("nav.searchBrand"),

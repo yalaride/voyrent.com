@@ -99,7 +99,7 @@ export function MobileMenu({
               label={nav.brandsLabel}
               onClick={() => setPanel("brands")}
             />
-            <DrawerLink href="/dealer-plans" label={nav.dealersLabel} />
+            <DrawerLink href="/list-your-rental" label={nav.dealersLabel} />
             <DrawerLink href="/auth/signin" label={profileLabel} />
           </div>
 

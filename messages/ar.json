@@ -25,7 +25,7 @@
     "currency": "العملة",
     "rentCar": "استئجار سيارة",
     "carBrands": "ماركات السيارات",
-    "dealers": "اعرض سياراتك",
+    "dealers": "أدرج إيجارك",
     "signIn": "تسجيل الدخول",
     "displaySettings": "إعدادات العرض",
     "region": "المنطقة",
@@ -35,7 +35,7 @@
       "bodyTypes": "أنواع الهيكل",
       "period": "الإيجار حسب المدة",
       "trending": "الرائج",
-      "forDealers": "للوكلاء",
+      "forDealers": "أدرج إيجارك",
       "viewAll": "عرض كل السيارات",
       "luxury": "تأجير سيارات فاخرة في {city}",
       "sports": "تأجير سيارات رياضية في {city}",
@@ -166,7 +166,7 @@
   "HeaderNav": {
     "rentLabel": "استئجار سيارة",
     "brandsLabel": "العلامات التجارية",
-    "dealersLabel": "خطط الوكلاء",
+    "dealersLabel": "خطط مستخدمي الأعمال",
     "searchPlaceholder": "ابحث عن علامة تجارية...",
     "emptyBrands": "لم يتم العثور على علامات تجارية مطابقة لبحثك.",
     "brandsCountUnit": "علامة تجارية",
@@ -319,9 +319,9 @@
     "close": "إغلاق",
 
     "dealerInfoLocation": "معلومات الوكيل والموقع",
-    "dealerInfoTitle": "معلومات الوكيل",
+    "dealerInfoTitle": "معلومات مستخدم الأعمال",
     "viewMoreDetail": "عرض مزيد من التفاصيل",
-    "viewAllCarsByDealer": "عرض جميع سيارات هذا الوكيل",
+    "viewAllCarsByDealer": "عرض جميع سيارات مستخدم الأعمال",
     "carFleet": "أسطول السيارات",
     "listedIn": "مدرج في",
     "paymentModes": "طرق الدفع",
@@ -329,7 +329,7 @@
     "dealerPageTitle": "{name}: عروض مباشرة في {city}",
     "dealerPageSubtitle": "اختر من بين {count, plural, zero {لا توجد سيارات إيجار} one {سيارة إيجار واحدة} two {سيارتي إيجار} few {# سيارات إيجار} many {# سيارة إيجار} other {# سيارة إيجار}} واحجز مباشرة عبر VoyRent. بدون عمولة وبدون رسوم حجز!",
     "instantCallOrWhatsapp": "اتصال فوري أو عبر واتساب",
-    "bookDirectWithDealer": "احجز مباشرة مع الوكيل",
+    "bookDirectWithDealer": "احجز مباشرة مع مستخدم الأعمال",
     "ratesUpdatedDaily": "الأسعار تُحدَّث يومياً",
 
     "branchInCity": "الفرع في {city}",
@@ -452,9 +452,9 @@
   "DealerBanner": {
     "title": "حرّك مخزونك بشكل أسرع مع مشترين مؤهلين.",
     "subtitle": "احصل على عرض نقدي فوري، أو اعرض سياراتك لملايين المشترين، أو بع لتاجر معتمد بالقرب منك. أنت تختار ما يناسبك.",
-    "joinCta": "انضم كتاجر",
+    "joinCta": "انضم كمستخدم أعمال",
     "pricingCta": "عرض الأسعار",
-    "badgeDashboard": "لوحة تحكم التاجر",
+    "badgeDashboard": "لوحة مستخدم الأعمال",
     "badgeInventory": "إدارة المخزون",
     "badgeCalls": "مكالمات العملاء المباشرة",
     "imageAlt": "مستشار مبيعات سيارات يعرض المركبات على المشترين"
@@ -508,13 +508,13 @@
     "usedCarsDubai": "سيارات مستعملة في دبي",
     "newCarsDubai": "سيارات جديدة في دبي",
     "sellMyCar": "بع سيارتك",
-    "dealerDirectory": "دليل المعارض",
+    "dealerDirectory": "دليل مستخدمي الأعمال",
     "carBuyingGuide": "دليل شراء السيارات",
     "companyTitle": "الشركة",
     "aboutUs": "من نحن",
     "contactUs": "تواصل معنا",
-    "joinAsDealer": "انضم كمعرض",
-    "dealerLogin": "تسجيل دخول الوكلاء (البوابة)",
+    "joinAsDealer": "انضم كمستخدم أعمال",
+    "dealerLogin": "دخول مستخدم الأعمال",
     "legalTitle": "الشؤون القانونية",
     "privacyPolicy": "سياسة الخصوصية",
     "termsConditions": "الشروط والأحكام",
@@ -711,14 +711,39 @@
   "DealerPlansCta": {
     "title": "هل تملك شركة لتأجير السيارات؟",
     "description": "أدرج سياراتك على VoyRent وتواصل مع المستأجرين مباشرة.",
-    "buttonLabel": "عرض خطط التجار"
+    "buttonLabel": "عرض خطط مستخدمي الأعمال"
   },
 
   "DealerPlans": {
     "metaTitle": "أدرج أسطول سياراتك",
     "hero": {
       "title": "اجعل سيارتك مصدرًا للدخل",
-      "subtitle": "اعرض سياراتك حيث يبحث المستأجرون بالفعل، واستخدم الإعلانات المميزة وتحديثات الإعلانات للحفاظ على ظهورها."
+      "subtitle": "اعرض سياراتك حيث يبحث المستأجرون بالفعل، واستخدم الإعلانات المميزة وتحديثات الإعلانات للحفاظ على ظهورها.",
+      "signup": {
+        "button": "سجّل كمستخدم أعمال",
+        "title": "سجّل كمستخدم أعمال",
+        "description": "أخبرنا من يفتح حساب الأعمال.",
+        "firstName": "الاسم الأول",
+        "lastName": "اسم العائلة",
+        "companyName": "اسم الشركة",
+        "whatsappPhone": "رقم واتساب",
+        "whatsappPlaceholder": "50 000 0000",
+        "email": "البريد الإلكتروني",
+        "emailPlaceholder": "name@company.com",
+        "terms": "أوافق على الشروط",
+        "firstNameInvalid": "أدخل الاسم الأول.",
+        "lastNameInvalid": "أدخل اسم العائلة.",
+        "companyNameInvalid": "اسم الشركة طويل جدًا.",
+        "whatsappInvalid": "اختر رمز الدولة وأدخل رقم واتساب صالحًا.",
+        "emailInvalid": "أدخل بريدًا إلكترونيًا صالحًا.",
+        "termsRequired": "وافق على الشروط للمتابعة.",
+        "verifyTitle": "تحقق من بريدك الإلكتروني",
+        "verifyBody": "تحقق من عنوان بريدك الإلكتروني لتفعيل حسابك.",
+        "verifySent": "أرسلنا تعليمات التحقق إلى <address>{email}</address>.",
+        "verifyMissing": "لم يصلك البريد؟",
+        "verifyResend": "إعادة إرسال البريد",
+        "verifyResent": "أرسلنا بريد التحقق مرة أخرى إلى {email}."
+      }
     },
     "plans": {
       "title": "اختر الخطة التي تناسب احتياجات عملك",

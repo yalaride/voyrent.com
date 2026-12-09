@@ -320,7 +320,7 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
       </div>
 
       <Link
-        href="/dealer-plans"
+        href="/list-your-rental"
         prefetch={false}
         className={triggerClass}
         onMouseEnter={() => show(null)}
