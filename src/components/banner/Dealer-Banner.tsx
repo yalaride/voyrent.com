@@ -17,8 +17,8 @@ interface DealerBannerProps {
 }
 
 export async function DealerBanner({
-  joinHref = "/dealer-plans",
-  pricingHref = "/dealer-plans",
+  joinHref = "/list-your-rental",
+  pricingHref = "/list-your-rental",
   imageSrc = "/landing-page/dealer-banner.png",
 }: DealerBannerProps) {
   const t = await getTranslations("DealerBanner");

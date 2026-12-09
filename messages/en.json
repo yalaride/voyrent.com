@@ -25,7 +25,7 @@
     "currency": "Currency",
     "rentCar": "Rent a Car",
     "carBrands": "Car Brands",
-    "dealers": "For Dealers",
+    "dealers": "List your Rental",
     "signIn": "Sign In",
     "displaySettings": "Display Settings",
     "region": "Region",
@@ -35,7 +35,7 @@
       "bodyTypes": "Body Types",
       "period": "Rental by Period",
       "trending": "Trending",
-      "forDealers": "For dealers",
+      "forDealers": "List your Rental",
       "viewAll": "View all cars",
       "luxury": "Luxury car rental {city}",
       "sports": "Sports car rental {city}",
@@ -166,7 +166,7 @@
   "HeaderNav": {
     "rentLabel": "Rent a car",
     "brandsLabel": "Brands",
-    "dealersLabel": "Dealer Plans",
+    "dealersLabel": "Business User Plans",
     "searchPlaceholder": "Search a Brand...",
     "emptyBrands": "No brands found matching your search.",
     "brandsCountUnit": "brands",
@@ -339,10 +339,10 @@
     "close": "Close",
     "viewOfferLabel": "View Offer",
 
-    "dealerInfoLocation": "Dealer's Info & Location",
-    "dealerInfoTitle": "Dealer Information",
+    "dealerInfoLocation": "Business User Info & Location",
+    "dealerInfoTitle": "Business User Information",
     "viewMoreDetail": "View more detail",
-    "viewAllCarsByDealer": "View All Cars by this Dealer",
+    "viewAllCarsByDealer": "View all cars from this business user",
     "carFleet": "Car Fleet",
     "listedIn": "Listed In",
     "paymentModes": "Payment Modes",
@@ -350,7 +350,7 @@
     "dealerPageTitle": "{name}: Live Offers in {city}",
     "dealerPageSubtitle": "Choose among {count, plural, one {# rental car} other {# rental cars}} and book directly via VoyRent. Zero commission, zero booking fees!",
     "instantCallOrWhatsapp": "Instant call or WhatsApp",
-    "bookDirectWithDealer": "Book direct with dealer",
+    "bookDirectWithDealer": "Book direct with the business user",
     "ratesUpdatedDaily": "Rates updated daily",
 
     "branchInCity": "Branch in {city}",
@@ -451,10 +451,10 @@
   },
   "DealerBanner": {
     "title": "Move inventory faster with qualified buyers.",
-    "subtitle": "Get an instant cash offer, list to millions of buyers, or sell to a verified dealer near you. You choose what works.",
-    "joinCta": "Join as a Dealer",
+    "subtitle": "Get an instant cash offer, list to millions of buyers, or sell to a verified business user near you. You choose what works.",
+    "joinCta": "Join as a Business User",
     "pricingCta": "See Pricing",
-    "badgeDashboard": "Dealer Dashboard",
+    "badgeDashboard": "Business User Dashboard",
     "badgeInventory": "Manage Inventory",
     "badgeCalls": "Direct Customer Calls",
     "imageAlt": "Car dealership advisor presenting vehicles to buyers"
@@ -469,19 +469,19 @@
       },
       "q2": {
         "question": "Is VoyRent a dealership?",
-        "answer": "No. VoyRent is a marketplace that connects buyers and renters directly with verified dealers and rental partners. We do not own the vehicles listed on the platform."
+        "answer": "No. VoyRent is a marketplace that connects buyers and renters directly with verified business users and rental partners. We do not own the vehicles listed on the platform."
       },
       "q3": {
         "question": "Can I contact a seller directly?",
-        "answer": "Yes. Every listing lets you reach out directly to the dealer or seller by phone, WhatsApp, or inquiry form with no middleman markup."
+        "answer": "Yes. Every listing lets you reach out directly to the business user or seller by phone, WhatsApp, or inquiry form with no middleman markup."
       },
       "q4": {
         "question": "Why do some cars have more photos than others?",
-        "answer": "Dealers and partners upload photos directly for each vehicle. We encourage complete multi-angle galleries, though photo counts vary depending on the seller."
+        "answer": "Business users and partners upload photos directly for each vehicle. We encourage complete multi-angle galleries, though photo counts vary depending on the seller."
       },
       "q5": {
         "question": "How do I know if a car is priced fairly?",
-        "answer": "You can compare similar makes, models, years, and mileage across multiple dealers in your city on VoyRent to see transparent supplier pricing."
+        "answer": "You can compare similar makes, models, years, and mileage across multiple business users in your city on VoyRent to see transparent supplier pricing."
       },
       "q6": {
         "question": "What should I check before contacting a seller?",
@@ -504,13 +504,13 @@
     "usedCarsDubai": "Used Cars Dubai",
     "newCarsDubai": "New Cars Dubai",
     "sellMyCar": "Sell My Car",
-    "dealerDirectory": "Dealer Directory",
+    "dealerDirectory": "Business User Directory",
     "carBuyingGuide": "Car Buying Guide",
     "companyTitle": "Company",
     "aboutUs": "About Us",
     "contactUs": "Contact Us",
-    "joinAsDealer": "Join as a Dealer",
-    "dealerLogin": "Dealer Login (Portal)",
+    "joinAsDealer": "Join as a Business User",
+    "dealerLogin": "Business User Login",
     "legalTitle": "Legal",
     "privacyPolicy": "Privacy Policy",
     "termsConditions": "Terms & Conditions",
@@ -716,13 +716,38 @@
   "DealerPlansCta": {
     "title": "Own a car rental company?",
     "description": "List your cars on VoyRent and reach renters directly.",
-    "buttonLabel": "View Dealer Plans"
+    "buttonLabel": "View Business User Plans"
   },
   "DealerPlans": {
     "metaTitle": "List Your Fleet",
     "hero": {
       "title": "Make Your Car Earn",
-      "subtitle": "List your cars where renters are already searching, then use featured placement and refreshes to keep them seen."
+      "subtitle": "List your cars where renters are already searching, then use featured placement and refreshes to keep them seen.",
+      "signup": {
+        "button": "Signup as a business user",
+        "title": "Signup as a business user",
+        "description": "Tell us who is opening the business account.",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "companyName": "Company name",
+        "whatsappPhone": "WhatsApp phone number",
+        "whatsappPlaceholder": "50 000 0000",
+        "email": "Email",
+        "emailPlaceholder": "name@company.com",
+        "terms": "I agree to the terms",
+        "firstNameInvalid": "Enter a first name.",
+        "lastNameInvalid": "Enter a last name.",
+        "companyNameInvalid": "Company name is too long.",
+        "whatsappInvalid": "Select a country code and enter a valid WhatsApp number.",
+        "emailInvalid": "Enter a valid email.",
+        "termsRequired": "Accept the terms to continue.",
+        "verifyTitle": "Verify your email",
+        "verifyBody": "Verify your email address to activate your account.",
+        "verifySent": "We sent the verification instructions to <address>{email}</address>.",
+        "verifyMissing": "Didn't receive the email?",
+        "verifyResend": "Resend the email",
+        "verifyResent": "We sent the verification email again to {email}."
+      }
     },
     "plans": {
       "title": "Select a plan that suits your business needs",

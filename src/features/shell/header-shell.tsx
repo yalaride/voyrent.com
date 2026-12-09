@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Suspense,
@@ -115,7 +115,7 @@ export function HeaderShell({
     normalizedPath === "/" ||
     /^\/[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,4})?\/?$/.test(normalizedPath);
 
-  const isDealerPlansPage = normalizedPath.includes("/dealer-plans");
+  const isDealerPlansPage = normalizedPath.includes("/list-your-rental");
 
   // Matches /rent-a-car-<slug> or /<locale>/rent-a-car-<slug>
   const regionMatch = normalizedPath.match(

@@ -54,7 +54,7 @@ export async function SiteFooter() {
       items: [
         { label: t("aboutUs") },
         { label: t("contactUs"), href: "/contact" },
-        { label: t("joinAsDealer"), href: "/dealer-plans" },
+        { label: t("joinAsDealer"), href: "/list-your-rental" },
         { label: t("dealerLogin") },
       ],
     },
