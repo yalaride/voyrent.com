@@ -4,8 +4,10 @@ import { Clock, MapPin } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { DealerOpeningHours } from "@/components/car-detail/dealer-opening-hours";
+import { ListingContactActions } from "@/components/contact-button/ListingContactActions";
 import { ListingDealerDrawer } from "@/components/car-detail/ListingDealerDrawer";
 import { ListingDesktopGallery } from "@/components/car-detail/ListingDesktopGallery";
+import { ListingDocumentsCard } from "@/components/car-detail/ListingDocumentsCard";
 import {
   ListingFeaturesCard,
   type FeatureCategoryData,
@@ -88,6 +90,7 @@ type ListingWithDetails = VehicleListing & {
   mpgLabel?: string;
   fuelType?: string;
   engine?: string;
+  horsepower?: string;
   exteriorColor?: string;
   interiorColor?: string;
   features?: {
@@ -96,7 +99,6 @@ type ListingWithDetails = VehicleListing & {
     safety?: string[];
     appearance?: string[];
   };
-  installedOptions?: string[];
   supplierSlug?: string;
   supplierLogo?: string;
   supplierPhone?: string;
@@ -143,14 +145,6 @@ export async function ListingDetail({
   const featuresTitle = tf("featuresTitle", "Features");
   const viewAllFeaturesLabel = tf("viewAllFeatures", "View all features");
   const showLessFeaturesLabel = tf("showLess", "Show less");
-  const installedOptionsTitle = tf(
-    "installedOptionsTitle",
-    "Installed options & packages",
-  );
-  const installedOptionsNote = tf(
-    "installedOptionsNote",
-    "*May replace standard equipment.",
-  );
 
   const dayUnit = tf("dayUnit", "day");
   const weekUnit = tf("weekUnit", "week");
@@ -337,10 +331,6 @@ export async function ListingDetail({
 
   const overviewRows: Array<{ label: string; value: string }> = [
     {
-      label: tf("bodyType", body("title")),
-      value: body(listing.bodyType),
-    },
-    {
       label: tf("make", "Make"),
       value: listing.make,
     },
@@ -349,18 +339,20 @@ export async function ListingDetail({
       value: listing.model,
     },
     {
+      label: tf("bodyType", body("title")),
+      value: body(listing.bodyType),
+    },
+    {
       label: tf("mileage", "Mileage"),
       value: details.mileageLabel?.trim() || tf("fallbackMileage", "12,500 km"),
     },
     {
-      label: tf("seatingCapacity", "Seating Capacity"),
-      value: t.has("passengers")
-        ? t("passengers", { count: listing.seats })
-        : t("seats", { count: listing.seats }),
+      label: tf("engine", "Engine"),
+      value: engineLabel,
     },
     {
-      label: tf("mpg", "Mpg"),
-      value: details.mpgLabel?.trim() || tf("fallbackMpg", "22 City / 30 Hwy"),
+      label: tf("horsepower", "Horsepower"),
+      value: details.horsepower?.trim() || tf("fallbackHorsepower", "180 hp"),
     },
     {
       label: tf("transmissionLabel", "Transmission"),
@@ -371,8 +363,14 @@ export async function ListingDetail({
       value: details.fuelType?.trim() || tf("gasoline", "Gasoline"),
     },
     {
-      label: tf("engine", "Engine"),
-      value: engineLabel,
+      label: tf("mpg", "Mpg"),
+      value: details.mpgLabel?.trim() || tf("fallbackMpg", "22 City / 30 Hwy"),
+    },
+    {
+      label: tf("seatingCapacity", "Seating Capacity"),
+      value: t.has("passengers")
+        ? t("passengers", { count: listing.seats })
+        : t("seats", { count: listing.seats }),
     },
     {
       label: tf("extColor", "Ext. Color"),
@@ -448,18 +446,6 @@ export async function ListingDetail({
       ],
     },
   ];
-
-  const installedOptions =
-    details.installedOptions && details.installedOptions.length > 0
-      ? details.installedOptions
-      : [
-          `${tf("engine", "Engine")}: ${engineLabel}`,
-          `${tf("transmissionLabel", "Transmission")}: ${t(listing.transmission)}`,
-          ...(listing.airportDelivery
-            ? [tf("airport", "Airport Delivery")]
-            : []),
-          ...(!listing.depositRequired ? [tf("noDeposit", "No Deposit")] : []),
-        ];
 
   const rentalTermItems: RentalTermItem[] = [
     {
@@ -581,61 +567,32 @@ export async function ListingDetail({
   const companySlug = details.supplierSlug?.trim() || slugify(listing.supplier);
 
   const dealerHref = `/company/${market.city}/${companySlug}`;
-  const callLabel = tf("call", "Call");
-  const whatsappLabel = tf("whatsapp", "WhatsApp");
 
-  const callButton = (
-    <Button
-      asChild
-      variant="default"
-      size="lg"
-      className="w-full rounded-full px-4 no-underline"
-    >
-      <a href={phoneHref}>
-        <Image
-          unoptimized
-          src="/icons/phone.svg"
-          alt=""
-          width={20}
-          height={20}
-          aria-hidden="true"
-          className="size-5 shrink-0 brightness-0 invert"
-        />
-        <span>{callLabel}</span>
-      </a>
-    </Button>
-  );
-
-  const whatsappButton = (
-    <Button
-      asChild
-      variant="whatsapp-solid"
-      size="lg"
-      className="w-full rounded-full px-4 no-underline"
-    >
-      <a
-        href={whatsappHref}
-        target={details.supplierWhatsapp ? "_blank" : undefined}
-        rel={details.supplierWhatsapp ? "noopener noreferrer" : undefined}
-      >
-        <Image
-          unoptimized
-          src="/icons/whatsapp.svg"
-          alt=""
-          width={20}
-          height={20}
-          aria-hidden="true"
-          className="size-5 shrink-0 brightness-0 invert"
-        />
-        <span>{whatsappLabel}</span>
-      </a>
-    </Button>
-  );
+  const contactLabels = {
+    call: tf("call", "Call"),
+    whatsapp: tf("whatsapp", "WhatsApp"),
+    callNow: tf("callNow", "Call now"),
+    continueToWhatsapp: tf("continueToWhatsapp", "Continue to WhatsApp"),
+    close: tf("close", "Close"),
+    saferTransactionTitle: tf(
+      "saferTransactionTitle",
+      "Tips for a safer transaction:",
+    ),
+    saferTransactionTip1: tf(
+      "saferTransactionTip1",
+      "Check the condition of the item",
+    ),
+    saferTransactionTip2: tf(
+      "saferTransactionTip2",
+      "Meet the seller in person",
+    ),
+    saferTransactionTip3: tf("saferTransactionTip3", "Don’t wire money online"),
+  };
 
   return (
     <article className="w-full">
       {/* Breadcrumb Bar */}
-      <div className="w-full  bg-background-primary">
+      <div className="w-full bg-background-primary">
         <LayoutWrapper className="flex min-h-12 items-center py-3 md:min-h-16 md:py-[var(--spacing-space-20)]">
           <nav aria-label={breadcrumbLabel} className="w-full">
             <ol className="flex flex-nowrap items-center gap-[var(--spacing-space-6)] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap">
@@ -721,7 +678,6 @@ export async function ListingDetail({
 
         {/* Main Responsive Layout */}
         <div className="mt-6 grid grid-cols-1 gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_411px]">
-          {" "}
           {/* Left Column Group */}
           <div className="contents lg:flex lg:flex-col lg:gap-[var(--spacing-space-20)]">
             {/* 1. Title + Location + Last Updated + Action Buttons */}
@@ -799,7 +755,7 @@ export async function ListingDetail({
                 {overviewRows.map((row) => (
                   <div
                     key={row.label}
-                    className="flex min-h-[52px] items-center justify-between gap-[var(--spacing-space-6)] border-b border-border-subtle py-[var(--spacing-space-12)] last:border-b-0 sm:min-h-[56px] sm:py-[var(--spacing-space-16)]"
+                    className="flex min-h-[52px] items-center justify-between gap-[var(--spacing-space-6)] border-b border-border-subtle py-[var(--spacing-space-12)] last:border-b-0 sm:min-h-[56px] sm:py-[var(--spacing-space-16)] lg:[&:nth-last-child(-n+2)]:border-b-0"
                   >
                     <dt className="text-[14px] font-normal leading-[1.5] text-text-secondary sm:text-[15px]">
                       {row.label}
@@ -812,19 +768,74 @@ export async function ListingDetail({
               </dl>
             </section>
 
-            {/* 4. Features + Installed Options & Packages Card */}
-            <div className="order-5 ">
+            {/* 4. Features Card */}
+            <div className="order-5">
               <ListingFeaturesCard
                 featuresTitle={featuresTitle}
                 categories={featureCategories}
                 viewAllFeaturesLabel={viewAllFeaturesLabel}
                 showLessLabel={showLessFeaturesLabel}
-                installedOptionsTitle={installedOptionsTitle}
-                installedOptions={installedOptions}
-                installedOptionsNote={installedOptionsNote}
+              />
+            </div>
+
+            {/* 5. Documents Required Card (Separate Section) */}
+            <div className="order-6">
+              <ListingDocumentsCard
+                title={tf("documentsRequiredTitle", "Documents Required")}
+                subtitle={tf(
+                  "documentsRequiredSubtitle",
+                  "Please have the following valid documents ready when renting a car. Requirements vary by destination and rental provider.",
+                )}
+                localTabLabel={tf("documentsTabLocal", "Local")}
+                internationalTabLabel={tf(
+                  "documentsTabInternational",
+                  "International",
+                )}
+                localItems={[
+                  {
+                    label: tf(
+                      "docLocalDrivingLicense",
+                      "Valid local driving license",
+                    ),
+                  },
+                  {
+                    label: tf(
+                      "docNationalIdOrPermit",
+                      "National ID or residence permit",
+                    ),
+                    note: tf(
+                      "docResidenceVisaNote",
+                      "(A residence visa may be accepted, where applicable)",
+                    ),
+                  },
+                ]}
+                localFooter={tf(
+                  "documentsLocalFooter",
+                  "Document requirements vary by destination and rental provider. Confirm the accepted documents before booking.",
+                )}
+                internationalItems={[
+                  { label: tf("docPassport", "Passport") },
+                  {
+                    label: tf("docVisitVisa", "Visit visa (where required)"),
+                  },
+                  {
+                    label: tf(
+                      "docHomeDrivingLicense",
+                      "Home country driving license",
+                    ),
+                  },
+                  {
+                    label: tf("docIdp", "International Driving Permit (IDP)"),
+                  },
+                ]}
+                internationalFooter={tf(
+                  "documentsInternationalFooter",
+                  "An IDP may be required depending on your license and destination. Confirm license and visa requirements with the rental provider.",
+                )}
               />
             </div>
           </div>
+
           {/* Dealer Info & Contact Card */}
           <aside className="order-3 flex h-fit w-full flex-col gap-[var(--spacing-space-16)] rounded-[var(--radius-24)] border border-border-default bg-background-primary p-4 sm:gap-[var(--spacing-space-20)] sm:p-[var(--spacing-space-24)] lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:order-none">
             {/* Dealer Header */}
@@ -926,10 +937,15 @@ export async function ListingDetail({
             </div>
 
             {/* Action Buttons inside card for Tablet & Desktop (sm+) */}
-            <div className="hidden grid-cols-2 gap-[var(--spacing-space-12)] sm:grid">
-              {callButton}
-              {whatsappButton}
-            </div>
+            <ListingContactActions
+              supplierName={listing.supplier}
+              supplierLogo={details.supplierLogo}
+              phoneHref={phoneHref}
+              whatsappHref={whatsappHref}
+              hasWhatsappNumber={Boolean(details.supplierWhatsapp)}
+              labels={contactLabels}
+              className="hidden grid-cols-2 gap-[var(--spacing-space-12)] sm:grid"
+            />
           </aside>
         </div>
       </LayoutWrapper>
@@ -952,10 +968,15 @@ export async function ListingDetail({
       </Suspense>
 
       {/* Sticky Bottom Action Bar for Mobile (< sm) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-[var(--spacing-space-12)] border-t border-border-default bg-background-primary px-4 py-3 shadow-[var(--shadow-medium)] sm:hidden">
-        {callButton}
-        {whatsappButton}
-      </div>
+      <ListingContactActions
+        supplierName={listing.supplier}
+        supplierLogo={details.supplierLogo}
+        phoneHref={phoneHref}
+        whatsappHref={whatsappHref}
+        hasWhatsappNumber={Boolean(details.supplierWhatsapp)}
+        labels={contactLabels}
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-[var(--spacing-space-12)] border-t border-border-default bg-background-primary px-4 py-3 shadow-[var(--shadow-medium)] sm:hidden"
+      />
     </article>
   );
 }

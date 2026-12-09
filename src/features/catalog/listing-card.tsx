@@ -14,6 +14,10 @@ import {
   CheckIcon,
   RoadIcon,
 } from "@/components/icons";
+import {
+  ListingContactModal,
+  type ContactModalMode,
+} from "@/components/contact-button/ListingContactActions";
 
 export type ListingBadgeType = "premium" | "featured" | "none";
 
@@ -87,6 +91,8 @@ export function ListingCard({
 }) {
   const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
   const [isLiked, setIsLiked] = React.useState(false);
+  const [contactModal, setContactModal] =
+    React.useState<ContactModalMode>(null);
 
   const images =
     listing.images?.length > 0 ? listing.images : ["/landing-page/hero.png"];
@@ -317,74 +323,41 @@ export function ListingCard({
         {/* Action Buttons */}
         <div className="flex h-10 w-full items-center gap-2">
           <Button
-            asChild
+            type="button"
             variant="outline-brand"
             size="sm"
             className="flex-1 px-0"
+            aria-label={listing.callLabel}
+            onClick={() => setContactModal("call")}
           >
-            {listing.phoneHref ? (
-              <a href={listing.phoneHref} aria-label={listing.callLabel}>
-                <Image
-                  unoptimized
-                  src="/icons/phone.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  aria-hidden="true"
-                  className="size-5 shrink-0"
-                />
-              </a>
-            ) : (
-              <Link href={listing.href} aria-label={listing.callLabel}>
-                <Image
-                  unoptimized
-                  src="/icons/phone.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  aria-hidden="true"
-                  className="size-5 shrink-0"
-                />
-              </Link>
-            )}
+            <Image
+              unoptimized
+              src="/icons/phone.svg"
+              alt=""
+              width={20}
+              height={20}
+              aria-hidden="true"
+              className="size-5 shrink-0"
+            />
           </Button>
 
           <Button
-            asChild
+            type="button"
             variant="whatsapp-outline"
             size="sm"
             className="flex-1 px-0"
+            aria-label={listing.whatsappLabel}
+            onClick={() => setContactModal("whatsapp")}
           >
-            {listing.whatsappHref ? (
-              <a
-                href={listing.whatsappHref}
-                aria-label={listing.whatsappLabel}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  unoptimized
-                  src="/icons/whatsapp.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  aria-hidden="true"
-                  className="size-5 shrink-0"
-                />
-              </a>
-            ) : (
-              <Link href={listing.href} aria-label={listing.whatsappLabel}>
-                <Image
-                  unoptimized
-                  src="/icons/whatsapp.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  aria-hidden="true"
-                  className="size-5 shrink-0"
-                />
-              </Link>
-            )}
+            <Image
+              unoptimized
+              src="/icons/whatsapp.svg"
+              alt=""
+              width={20}
+              height={20}
+              aria-hidden="true"
+              className="size-5 shrink-0"
+            />
           </Button>
 
           {listing.dealerHref ? (
@@ -433,8 +406,25 @@ export function ListingCard({
     </div>
   );
 
+  const contactModalNode = (
+    <ListingContactModal
+      mode={contactModal}
+      onClose={() => setContactModal(null)}
+      supplierName={listing.dealerName}
+      supplierLogo={listing.dealerLogoUrl}
+      phoneHref={listing.phoneHref || listing.href}
+      whatsappHref={listing.whatsappHref || listing.href}
+      hasWhatsappNumber={Boolean(listing.whatsappHref)}
+    />
+  );
+
   if (variant === "vertical") {
-    return verticalCard;
+    return (
+      <>
+        {verticalCard}
+        {contactModalNode}
+      </>
+    );
   }
 
   // Horizontal Card JSX for Laptop & Desktop (lg+)
@@ -645,82 +635,41 @@ export function ListingCard({
           {/* Row 3: Call + WhatsApp + Dealer Avatar + Location */}
           <div className="flex items-center gap-[var(--spacing-space-6)]">
             <Button
-              asChild
+              type="button"
               variant="outline-brand"
               size="icon-text-sm"
               className="h-10 min-w-0 flex-1 gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border px-3 py-[var(--spacing-space-10)] 2xl:pe-[var(--spacing-space-24)] 2xl:ps-[var(--spacing-space-20)]"
+              onClick={() => setContactModal("call")}
             >
-              {listing.phoneHref ? (
-                <a href={listing.phoneHref} className="min-w-0">
-                  <Image
-                    unoptimized
-                    src="/icons/phone.svg"
-                    alt=""
-                    width={20}
-                    height={20}
-                    aria-hidden="true"
-                    className="size-5 shrink-0"
-                  />
-                  <span className="min-w-0 truncate">{listing.callLabel}</span>
-                </a>
-              ) : (
-                <Link href={listing.href} className="min-w-0">
-                  <Image
-                    unoptimized
-                    src="/icons/phone.svg"
-                    alt=""
-                    width={20}
-                    height={20}
-                    aria-hidden="true"
-                    className="size-5 shrink-0"
-                  />
-                  <span className="min-w-0 truncate">{listing.callLabel}</span>
-                </Link>
-              )}
+              <Image
+                unoptimized
+                src="/icons/phone.svg"
+                alt=""
+                width={20}
+                height={20}
+                aria-hidden="true"
+                className="size-5 shrink-0"
+              />
+              <span className="min-w-0 truncate">{listing.callLabel}</span>
             </Button>
 
             <Button
-              asChild
+              type="button"
               variant="whatsapp-outline"
               size="icon-text-sm"
               className="h-10 min-w-0 flex-1 gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border px-3 py-[var(--spacing-space-10)] 2xl:pe-[var(--spacing-space-24)] 2xl:ps-[var(--spacing-space-20)]"
+              onClick={() => setContactModal("whatsapp")}
             >
-              {listing.whatsappHref ? (
-                <a
-                  href={listing.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-w-0"
-                >
-                  <Image
-                    unoptimized
-                    src="/icons/whatsapp.svg"
-                    alt=""
-                    width={20}
-                    height={20}
-                    aria-hidden="true"
-                    className="size-5 shrink-0"
-                  />
-                  <span className="min-w-0 truncate">
-                    {listing.whatsappLabel}
-                  </span>
-                </a>
-              ) : (
-                <Link href={listing.href} className="min-w-0">
-                  <Image
-                    unoptimized
-                    src="/icons/whatsapp.svg"
-                    alt=""
-                    width={20}
-                    height={20}
-                    aria-hidden="true"
-                    className="size-5 shrink-0"
-                  />
-                  <span className="min-w-0 truncate">
-                    {listing.whatsappLabel}
-                  </span>
-                </Link>
-              )}
+              <Image
+                unoptimized
+                src="/icons/whatsapp.svg"
+                alt=""
+                width={20}
+                height={20}
+                aria-hidden="true"
+                className="size-5 shrink-0"
+              />
+              <span className="min-w-0 truncate">{listing.whatsappLabel}</span>
             </Button>
 
             {/* Dealer Avatar (40 x 40) + Location */}
@@ -779,6 +728,7 @@ export function ListingCard({
           </div>
         </div>
       </article>
+      {contactModalNode}
     </>
   );
 }
