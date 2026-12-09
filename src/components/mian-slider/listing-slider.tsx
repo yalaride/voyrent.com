@@ -301,7 +301,10 @@ export function ListingSlider({
           >
             {cards.map((listing) => (
               <div key={listing.id ?? listing.href} className={cardWidthClass}>
-                <ListingCard listing={listing} />
+                <ListingCard
+                  listing={listing}
+                  hideFooter={variant === "related"}
+                />
               </div>
             ))}
           </div>
