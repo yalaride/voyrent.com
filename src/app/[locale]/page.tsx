@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     locale,
     view: { kind: "city", market },
     path: "/",
-    indexable: true,
+    indexable: false,
   });
 }
 

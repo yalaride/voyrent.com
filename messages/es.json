@@ -716,186 +716,134 @@
     "description": "Publica tus coches en VoyRent y llega directamente a los clientes.",
     "buttonLabel": "Ver planes para distribuidores"
   },
+
   "DealerPlans": {
-    "metaTitle": "Publica tu flota",
+    "metaTitle": "Publica Tu Flota",
     "hero": {
-      "title": "Haz que tu coche genere ingresos",
-      "subtitle": "Publica tus coches donde los clientes ya están buscando y usa la colocación destacada y las renovaciones para que sigan siendo visibles."
+      "title": "Haz Que Tu Coche Genere Ingresos",
+      "subtitle": "Publica tus coches donde los clientes ya están buscando alquileres y utiliza las promociones y actualizaciones para mantenerlos visibles."
     },
-    "form": {
-      "heading": "Publica tu flota hoy",
-      "submit": "Enviar",
-      "successMessage": "¡Gracias! Nuestro equipo se pondrá en contacto contigo en breve.",
-      "fields": {
-        "yourName": {
-          "label": "Tu nombre",
-          "placeholder": "Anas Ansari"
-        },
-        "companyName": {
-          "label": "Nombre de la empresa",
-          "placeholder": "Priceless"
-        },
-        "jobTitle": {
-          "label": "Cargo"
-        },
-        "fleetSize": {
-          "label": "Tamaño de la flota"
-        },
-        "contactNo": {
-          "label": "Teléfono de contacto",
-          "placeholder": "300 1234567"
-        },
-        "email": {
-          "label": "Correo electrónico",
-          "placeholder": "Introduce tu correo electrónico"
-        },
-        "country": {
-          "label": "País"
-        },
-        "city": {
-          "label": "Ciudad"
-        }
+    "plans": {
+      "title": "Elige un plan que se adapte a las necesidades de tu negocio",
+      "subtitle": "Gestiona tu inventario, sigue las consultas de los compradores y mantén todo bajo control desde un único panel fácil de usar.",
+      "cta": "Solicitar Presupuesto",
+      "previousPlan": "Plan anterior",
+      "nextPlan": "Plan siguiente",
+      "billing": {
+        "monthly": "Mensual",
+        "annually": "Anual"
       },
-      "options": {
-        "jobTitles": {
-          "ownerFounder": "Propietario / Fundador",
-          "fleetManager": "Gerente de flota",
-          "operationsManager": "Gerente de operaciones",
-          "salesManager": "Gerente de ventas",
-          "marketingManager": "Gerente de marketing"
-        },
-        "fleetSizes": {
-          "1to5": "1 - 5 coches",
-          "6to20": "6 - 20 coches",
-          "21to50": "21 - 50 coches",
-          "51to100": "51 - 100 coches",
-          "100plus": "Más de 100 coches"
-        },
-        "countries": {
-          "uae": "Emiratos Árabes Unidos",
-          "saudiArabia": "Arabia Saudí",
-          "pakistan": "Pakistán",
-          "uk": "Reino Unido",
-          "us": "Estados Unidos"
-        },
-        "cities": {
-          "dubai": "Dubái",
-          "abuDhabi": "Abu Dabi",
-          "sharjah": "Sharjah",
-          "ajman": "Ajmán",
-          "riyadh": "Riad",
-          "jeddah": "Yeda",
-          "dammam": "Dammam",
-          "karachi": "Karachi",
-          "lahore": "Lahore",
-          "islamabad": "Islamabad",
-          "london": "Londres",
-          "manchester": "Mánchester",
-          "birmingham": "Birmingham"
-        },
-        "plans": {
-          "title": "Elige el plan que se adapte a las necesidades de tu negocio",
-          "subtitle": "Gestiona tu inventario, sigue las consultas de los compradores y mantén el control desde un único panel fácil de usar.",
-          "cta": "Solicitar presupuesto",
-          "previousPlan": "Plan anterior",
-          "nextPlan": "Plan siguiente",
-          "billing": {
-            "monthly": "Mensual",
-            "annually": "Anual"
+      "billingUnit": {
+        "monthly": "mes",
+        "annually": "año"
+      },
+      "countries": {
+        "uae": "Emiratos Árabes Unidos",
+        "saudiArabia": "Arabia Saudí",
+        "pakistan": "Pakistán",
+        "uk": "Reino Unido",
+        "us": "Estados Unidos"
+      },
+      "packs": {
+        "starter": {
+          "title": "Plan Inicial",
+          "subtitle": "Lo esencial para nuevos negocios",
+          "badge": "14 días de prueba gratis",
+          "cta": "Iniciar Prueba Gratis",
+          "footerNote": "Hoy no se realizará ningún cargo. El acceso al panel comienza de inmediato.",
+          "monthly": {
+            "billingNote": "Facturación mensual después del período de prueba.",
+            "trialNotice": "Gratis durante 14 días, después {price}/mes. Cancela en cualquier momento antes del día 14 y no pagarás nada.",
+            "listings": "{count} Anuncios de Coches",
+            "refreshes": "{count} Actualizaciones",
+            "visibility": "Visible en la Web y la Aplicación"
           },
-          "countries": {
-            "uae": "Emiratos Árabes Unidos",
-            "saudiArabia": "Arabia Saudita",
-            "pakistan": "Pakistán",
-            "uk": "Reino Unido",
-            "us": "Estados Unidos"
-          },
-          "packs": {
-            "starter": {
-              "title": "Paquete Starter",
-              "subtitle": "Lo esencial para negocios nuevos",
-              "monthly": {
-                "listings": "{count} anuncios de coches",
-                "refreshes": "{count} renovaciones",
-                "visibility": "Visible en la web y la app"
-              },
-              "annually": {
-                "listings": "{count} anuncios de coches / año",
-                "refreshes": "{count} renovaciones / año",
-                "visibility": "Visible en la web y la app (sincronización prioritaria)"
-              }
-            },
-            "pro": {
-              "title": "Paquete Pro",
-              "subtitle": "Ideal para hacer crecer tu clientela",
-              "badge": "Oferta especial",
-              "annualBadge": "Ahorra un 20 %",
-              "monthly": {
-                "listings": "{count} anuncios de coches",
-                "refreshes": "{count} renovaciones",
-                "visibility": "Visible en la web y la app",
-                "featured": "Anuncio destacado"
-              },
-              "annually": {
-                "listings": "{count} anuncios de coches / año",
-                "refreshes": "{count} renovaciones / año",
-                "visibility": "Visible en la web y la app",
-                "featured": "Anuncio destacado + 2 meses gratis"
-              }
-            },
-            "luxury": {
-              "title": "Paquete Luxury",
-              "subtitle": "Funciones para flotas más grandes",
-              "monthly": {
-                "listings": "{count} anuncios de coches",
-                "refreshes": "{count} renovaciones",
-                "visibility": "Visible en la web y la app",
-                "featured": "Anuncio destacado",
-                "multiCity": "Cobertura en varias ciudades"
-              },
-              "annually": {
-                "listings": "{count} anuncios de coches / año",
-                "refreshes": "{count} renovaciones / año",
-                "visibility": "Visible en la web y la app",
-                "featured": "Anuncio destacado prioritario",
-                "multiCity": "Cobertura en todas las ciudades ({country})"
-              }
-            }
+          "annually": {
+            "billingNote": "Facturación anual después del período de prueba.",
+            "trialNotice": "Gratis durante 14 días, después {price}/año. Cancela en cualquier momento antes del día 14 y no pagarás nada.",
+            "listings": "{count} Anuncios de Coches / año",
+            "refreshes": "{count} Actualizaciones / año",
+            "visibility": "Visible en la Web y la Aplicación (Sincronización Prioritaria)"
           }
         },
-        "benefits": {
-          "title": "Mantén tu flota en la carretera",
-          "subtitle": "Publica tus coches donde los clientes ya están buscando y usa la colocación destacada y las renovaciones para que sigan siendo visibles.",
-          "items": {
-            "reachRenters": {
-              "title": "Llega a clientes listos para reservar",
-              "description": "Haz que te vean las personas que ya buscan un coche de alquiler, en la web y en la app."
-            },
-            "featuredListings": {
-              "title": "Destaca con anuncios destacados",
-              "description": "En los planes Pro y Luxury, tus coches destacados tienen prioridad en los resultados de búsqueda."
-            },
-            "listingsOnTop": {
-              "title": "Mantén tus anuncios arriba",
-              "description": "Usa tus renovaciones cuando quieras subir un anuncio de nuevo, para que tus coches sean fáciles de encontrar."
-            },
-            "ownRates": {
-              "title": "Fija tus propias tarifas",
-              "description": "Elige tus precios por día, semana y mes y actualiza tu disponibilidad cuando quieras."
-            },
-            "manageOnePlace": {
-              "title": "Gestiona todo en un solo lugar",
-              "description": "Administra tus anuncios, renovaciones y consultas de clientes desde un único panel."
-            },
-            "growCities": {
-              "title": "Crece en varias ciudades",
-              "description": "El plan Luxury cubre varias ciudades, para que tu flota llegue a los clientes allí donde operes."
-            }
+        "pro": {
+          "title": "Plan Pro",
+          "subtitle": "Ideal para aumentar tu cartera de clientes",
+          "badge": "Oferta Especial",
+          "annualBadge": "Ahorra un 20 %",
+          "cta": "Suscribirse Ahora",
+          "footerNote": "Pago seguro. Acceso inmediato al panel.",
+          "monthly": {
+            "billingNote": "Facturación mensual. Cancela cuando quieras.",
+            "listings": "{count} Anuncios de Coches",
+            "refreshes": "{count} Actualizaciones",
+            "visibility": "Visible en la Web y la Aplicación",
+            "featured": "Anuncio Destacado"
+          },
+          "annually": {
+            "billingNote": "Facturación anual. Cancela cuando quieras.",
+            "listings": "{count} Anuncios de Coches / año",
+            "refreshes": "{count} Actualizaciones / año",
+            "visibility": "Visible en la Web y la Aplicación",
+            "featured": "Anuncio Destacado + 2 Meses Gratis"
           }
+        },
+        "luxury": {
+          "title": "Plan Luxury",
+          "subtitle": "Funciones para flotas más grandes",
+          "cta": "Suscribirse Ahora",
+          "footerNote": "Pago seguro. Acceso inmediato al panel.",
+          "monthly": {
+            "billingNote": "Facturación mensual. Cancela cuando quieras.",
+            "listings": "{count} Anuncios de Coches",
+            "refreshes": "{count} Actualizaciones",
+            "visibility": "Visible en la Web y la Aplicación",
+            "featured": "Anuncio Destacado",
+            "multiCity": "Cobertura en Varias Ciudades"
+          },
+          "annually": {
+            "billingNote": "Facturación anual. Cancela cuando quieras.",
+            "listings": "{count} Anuncios de Coches / año",
+            "refreshes": "{count} Actualizaciones / año",
+            "visibility": "Visible en la Web y la Aplicación",
+            "featured": "Anuncio Destacado Prioritario",
+            "multiCity": "Cobertura en Todas las Ciudades ({country})"
+          }
+        }
+      }
+    },
+    "benefits": {
+      "title": "Mantén Tu Flota en Movimiento",
+      "subtitle": "Publica tus coches donde los clientes ya están buscando alquileres y utiliza las promociones y actualizaciones para mantenerlos visibles.",
+      "items": {
+        "reachRenters": {
+          "title": "Llega a clientes listos para reservar",
+          "description": "Haz que te encuentren las personas que ya buscan coches de alquiler, tanto en la web como en la aplicación."
+        },
+        "featuredListings": {
+          "title": "Destaca con anuncios promocionados",
+          "description": "Con los planes Pro y Luxury, tus coches destacados reciben prioridad en los resultados de búsqueda."
+        },
+        "listingsOnTop": {
+          "title": "Mantén tus anuncios en los primeros puestos",
+          "description": "Utiliza tus actualizaciones cuando quieras para volver a posicionar un anuncio y facilitar que encuentren tus coches."
+        },
+        "ownRates": {
+          "title": "Establece tus propias tarifas",
+          "description": "Elige tus precios diarios, semanales y mensuales y actualiza tu disponibilidad en cualquier momento."
+        },
+        "manageOnePlace": {
+          "title": "Gestiona todo desde un solo lugar",
+          "description": "Administra tus anuncios, actualizaciones y consultas de clientes desde un único panel."
+        },
+        "growCities": {
+          "title": "Expande tu negocio a otras ciudades",
+          "description": "El plan Luxury ofrece cobertura en varias ciudades para que tu flota llegue a clientes de todas las zonas donde operas."
         }
       }
     }
   },
+
   "RoadRules": {
     "breadcrumb": {
       "ariaLabel": "Ruta de navegación",

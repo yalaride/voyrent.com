@@ -114,6 +114,7 @@
   --color-background-primary: var(--ds-background-primary);
   --color-background-secondary: var(--ds-background-secondary);
   --color-background-section: var(--ds-background-section);
+  --color-primary-light: var(--ds-primary-light);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -152,6 +153,7 @@
   --ds-danger: #d62f2f;
   --ds-info: #0b7ad3;
   --ds-link: #0b7ad3;
+  --ds-primary-light: #e8f3fc;
 
   /* ================= shadcn / base (bridged to Figma roles) ================= */
   --background: var(--ds-background-primary);

@@ -716,102 +716,26 @@
     "description": "Anuncie seus carros na VoyRent e alcance os clientes diretamente.",
     "buttonLabel": "Ver planos para concessionárias"
   },
+
   "DealerPlans": {
-    "metaTitle": "Anuncie sua frota",
+    "metaTitle": "Anuncie Sua Frota",
     "hero": {
-      "title": "Faça seu carro render",
-      "subtitle": "Anuncie seus carros onde os locatários já estão procurando e use o destaque e as atualizações para mantê-los visíveis."
-    },
-    "form": {
-      "heading": "Anuncie sua frota hoje",
-      "submit": "Enviar",
-      "successMessage": "Obrigado! Nossa equipe entrará em contato em breve.",
-      "validationError": "Preencha todos os campos obrigatórios.",
-      "fields": {
-        "yourName": {
-          "label": "Seu nome",
-          "placeholder": "Anas Ansari"
-        },
-        "companyName": {
-          "label": "Nome da empresa",
-          "placeholder": "Nome da empresa"
-        },
-        "jobTitle": {
-          "label": "Cargo",
-          "placeholder": "Selecione o cargo"
-        },
-        "fleetSize": {
-          "label": "Tamanho da frota",
-          "placeholder": "Selecione o tamanho da frota"
-        },
-        "contactNo": {
-          "label": "Telefone de contato",
-          "placeholder": "300 1234567"
-        },
-        "email": {
-          "label": "E-mail",
-          "placeholder": "Digite seu e-mail"
-        },
-        "country": {
-          "label": "País",
-          "placeholder": "Selecione o país"
-        },
-        "city": {
-          "label": "Cidade",
-          "placeholder": "Selecione a cidade"
-        }
-      },
-      "options": {
-        "jobTitles": {
-          "ownerFounder": "Proprietário / Fundador",
-          "fleetManager": "Gerente de frota",
-          "operationsManager": "Gerente de operações",
-          "salesManager": "Gerente de vendas",
-          "marketingManager": "Gerente de marketing"
-        },
-        "fleetSizes": {
-          "1to5": "1 - 5 carros",
-          "6to20": "6 - 20 carros",
-          "21to50": "21 - 50 carros",
-          "51to100": "51 - 100 carros",
-          "100plus": "Mais de 100 carros"
-        },
-        "countries": {
-          "uae": "Emirados Árabes Unidos",
-          "saudiArabia": "Arábia Saudita",
-          "pakistan": "Paquistão",
-          "uk": "Reino Unido",
-          "us": "Estados Unidos"
-        },
-        "cities": {
-          "dubai": "Dubai",
-          "abuDhabi": "Abu Dhabi",
-          "sharjah": "Sharjah",
-          "ajman": "Ajman",
-          "riyadh": "Riade",
-          "jeddah": "Jidá",
-          "dammam": "Damã",
-          "karachi": "Carachi",
-          "lahore": "Lahore",
-          "islamabad": "Islamabad",
-          "london": "Londres",
-          "manchester": "Manchester",
-          "birmingham": "Birmingham",
-          "newYork": "Nova York",
-          "losAngeles": "Los Angeles",
-          "chicago": "Chicago"
-        }
-      }
+      "title": "Faça Seu Carro Gerar Renda",
+      "subtitle": "Anuncie seus carros onde os locatários já estão pesquisando e use destaques e atualizações para manter seus anúncios visíveis."
     },
     "plans": {
-      "title": "Escolha o plano ideal para as necessidades do seu negócio",
-      "subtitle": "Gerencie seu estoque, acompanhe as consultas dos compradores e mantenha o controle em um único painel fácil de usar.",
-      "cta": "Solicitar orçamento",
+      "title": "Escolha um plano adequado às necessidades do seu negócio",
+      "subtitle": "Gerencie seu estoque, acompanhe as consultas dos compradores e mantenha tudo sob controle em um único painel fácil de usar.",
+      "cta": "Solicitar Orçamento",
       "previousPlan": "Plano anterior",
       "nextPlan": "Próximo plano",
       "billing": {
         "monthly": "Mensal",
         "annually": "Anual"
+      },
+      "billingUnit": {
+        "monthly": "mês",
+        "annually": "ano"
       },
       "countries": {
         "uae": "Emirados Árabes Unidos",
@@ -822,72 +746,87 @@
       },
       "packs": {
         "starter": {
-          "title": "Pacote Starter",
+          "title": "Plano Inicial",
           "subtitle": "Essencial para novos negócios",
+          "badge": "14 dias de teste grátis",
+          "cta": "Começar Teste Grátis",
+          "footerNote": "Nenhuma cobrança hoje. O acesso ao painel começa imediatamente.",
           "monthly": {
-            "listings": "{count} anúncios de carros",
-            "refreshes": "{count} atualizações",
-            "visibility": "Visível no site e no app"
+            "billingNote": "Cobrança mensal após o período de teste.",
+            "trialNotice": "Grátis por 14 dias, depois {price}/mês. Cancele a qualquer momento antes do 14º dia e não pague nada.",
+            "listings": "{count} Anúncios de Carros",
+            "refreshes": "{count} Atualizações",
+            "visibility": "Visível na Web e no Aplicativo"
           },
           "annually": {
-            "listings": "{count} anúncios de carros / ano",
-            "refreshes": "{count} atualizações / ano",
-            "visibility": "Visível no site e no app (sincronização prioritária)"
+            "billingNote": "Cobrança anual após o período de teste.",
+            "trialNotice": "Grátis por 14 dias, depois {price}/ano. Cancele a qualquer momento antes do 14º dia e não pague nada.",
+            "listings": "{count} Anúncios de Carros / ano",
+            "refreshes": "{count} Atualizações / ano",
+            "visibility": "Visível na Web e no Aplicativo (Sincronização Prioritária)"
           }
         },
         "pro": {
-          "title": "Pacote Pro",
-          "subtitle": "O melhor para ampliar sua clientela",
-          "badge": "Oferta especial",
+          "title": "Plano Pro",
+          "subtitle": "Ideal para expandir sua base de clientes",
+          "badge": "Oferta Especial",
           "annualBadge": "Economize 20%",
+          "cta": "Assinar Agora",
+          "footerNote": "Pagamento seguro. Acesso imediato ao painel.",
           "monthly": {
-            "listings": "{count} anúncios de carros",
-            "refreshes": "{count} atualizações",
-            "visibility": "Visível no site e no app",
-            "featured": "Anúncio em destaque"
+            "billingNote": "Cobrança mensal. Cancele a qualquer momento.",
+            "listings": "{count} Anúncios de Carros",
+            "refreshes": "{count} Atualizações",
+            "visibility": "Visível na Web e no Aplicativo",
+            "featured": "Anúncio em Destaque"
           },
           "annually": {
-            "listings": "{count} anúncios de carros / ano",
-            "refreshes": "{count} atualizações / ano",
-            "visibility": "Visível no site e no app",
-            "featured": "Anúncio em destaque + 2 meses grátis"
+            "billingNote": "Cobrança anual. Cancele a qualquer momento.",
+            "listings": "{count} Anúncios de Carros / ano",
+            "refreshes": "{count} Atualizações / ano",
+            "visibility": "Visível na Web e no Aplicativo",
+            "featured": "Anúncio em Destaque + 2 Meses Grátis"
           }
         },
         "luxury": {
-          "title": "Pacote Luxury",
+          "title": "Plano Luxury",
           "subtitle": "Recursos para frotas maiores",
+          "cta": "Assinar Agora",
+          "footerNote": "Pagamento seguro. Acesso imediato ao painel.",
           "monthly": {
-            "listings": "{count} anúncios de carros",
-            "refreshes": "{count} atualizações",
-            "visibility": "Visível no site e no app",
-            "featured": "Anúncio em destaque",
-            "multiCity": "Cobertura de várias cidades"
+            "billingNote": "Cobrança mensal. Cancele a qualquer momento.",
+            "listings": "{count} Anúncios de Carros",
+            "refreshes": "{count} Atualizações",
+            "visibility": "Visível na Web e no Aplicativo",
+            "featured": "Anúncio em Destaque",
+            "multiCity": "Cobertura em Várias Cidades"
           },
           "annually": {
-            "listings": "{count} anúncios de carros / ano",
-            "refreshes": "{count} atualizações / ano",
-            "visibility": "Visível no site e no app",
-            "featured": "Anúncio em destaque prioritário",
-            "multiCity": "Cobertura de todas as cidades ({country})"
+            "billingNote": "Cobrança anual. Cancele a qualquer momento.",
+            "listings": "{count} Anúncios de Carros / ano",
+            "refreshes": "{count} Atualizações / ano",
+            "visibility": "Visível na Web e no Aplicativo",
+            "featured": "Anúncio em Destaque Prioritário",
+            "multiCity": "Cobertura em Todas as Cidades ({country})"
           }
         }
       }
     },
     "benefits": {
-      "title": "Mantenha sua frota na estrada",
-      "subtitle": "Anuncie seus carros onde os locatários já estão procurando e use o destaque e as atualizações para mantê-los visíveis.",
+      "title": "Mantenha sua frota em movimento",
+      "subtitle": "Anuncie seus carros onde os locatários já estão pesquisando e use destaques e atualizações para manter seus anúncios visíveis.",
       "items": {
         "reachRenters": {
           "title": "Alcance locatários prontos para reservar",
-          "description": "Seja visto por pessoas que já estão procurando um carro para alugar, no site e no app."
+          "description": "Seja visto por pessoas que já estão procurando carros para alugar, na web e no aplicativo."
         },
         "featuredListings": {
-          "title": "Destaque-se com anúncios em destaque",
-          "description": "Nos planos Pro e Luxury, seus carros em destaque têm prioridade nos resultados de busca."
+          "title": "Destaque-se com anúncios em evidência",
+          "description": "Nos planos Pro e Luxury, seus carros em destaque recebem prioridade nos resultados de pesquisa."
         },
         "listingsOnTop": {
           "title": "Mantenha seus anúncios no topo",
-          "description": "Use suas atualizações sempre que quiser levar um anúncio de volta ao topo, para que seus carros sejam fáceis de encontrar."
+          "description": "Use suas atualizações sempre que quiser reposicionar um anúncio no topo, facilitando a localização dos seus carros."
         },
         "ownRates": {
           "title": "Defina seus próprios preços",
@@ -895,15 +834,16 @@
         },
         "manageOnePlace": {
           "title": "Gerencie tudo em um só lugar",
-          "description": "Cuide dos seus anúncios, atualizações e consultas de locatários em um único painel."
+          "description": "Gerencie seus anúncios, atualizações e consultas de locatários em um único painel."
         },
         "growCities": {
-          "title": "Expanda para várias cidades",
-          "description": "O plano Luxury cobre várias cidades, para que sua frota alcance locatários onde você atua."
+          "title": "Expanda para outras cidades",
+          "description": "O plano Luxury cobre várias cidades, permitindo que sua frota alcance locatários em todas as regiões onde você opera."
         }
       }
     }
   },
+
   "RoadRules": {
     "breadcrumb": {
       "ariaLabel": "Trilha de navegação",

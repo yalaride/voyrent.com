@@ -1,13 +1,12 @@
 import { Suspense } from "react";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import type { AppLocale } from "@/domain/geo/locales";
 import { getCountry, localize, type Market } from "@/domain/geo/markets";
 import { cityRentPath } from "@/domain/routing/rent-paths";
+import { MarketHomeHero } from "@/components/landing-hero/market-home-hero";
 import { ListingSection } from "@/features/catalog/listing-section";
 import { ListingSkeleton } from "@/features/catalog/listing-skeleton";
-import { SearchPanel } from "@/features/search/search-panel";
 import { BrandSlider } from "@/features/catalog/brand-slider";
 import { BrowseCarsSection } from "@/features/catalog/broswer-car-section";
 import { listMakes } from "@/server/catalog/catalog";
@@ -31,10 +30,8 @@ export async function MarketHome({
 }) {
   const t = await getTranslations({ locale });
   const brands = await listMakes(market.country, market.city);
-  const cityName = localize(market.cityNames, locale);
   const countryName = localize(market.countryNames, locale);
 
-  const place = scope === "country" ? countryName : cityName;
   const country = getCountry(market.country);
 
   const popularCities: PopularCityItem[] =
@@ -50,47 +47,7 @@ export async function MarketHome({
 
   return (
     <>
-      <section className="relative z-20 flex h-[627px] w-full flex-col justify-between overflow-visible bg-background-section px-4 pt-24 pb-8 md:h-[499px] md:justify-center md:pt-0 md:pb-0 lg:h-[620px]">
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <Image
-            src="/landing-page/hero.png"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="hidden object-cover object-center lg:block"
-          />
-          <Image
-            src="/landing-page/hero-tablet.png"
-            alt=""
-            fill
-            sizes="100vw"
-            className="hidden object-cover object-center md:block lg:hidden"
-          />
-          <Image
-            src="/landing-page/hero-mobile.png"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center md:hidden"
-          />
-          <div className="absolute inset-0 bg-black/45" />
-        </div>
-
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-between text-center md:flex-initial md:justify-center">
-          <h1 className="text-h2 lg:text-title w-full max-w-[361px] font-semibold leading-[1.16] tracking-[-0.02em] text-text-inverse drop-shadow-sm md:max-w-[363px] lg:max-w-[637px] lg:font-semibold lg:leading-[1.1]">
-            {t.rich("Hero.title", {
-              city: place,
-              place,
-              line: (chunks) => <span className="block">{chunks}</span>,
-            })}
-          </h1>
-
-          <div className="mt-auto w-full md:mt-8 lg:mt-10">
-            <SearchPanel country={market.country} city={market.city} />
-          </div>
-        </div>
-      </section>
+      <MarketHomeHero market={market} locale={locale} scope={scope} />
 
       <section className="bg-white">
         <BrandSlider city={market.city} brands={brands} />

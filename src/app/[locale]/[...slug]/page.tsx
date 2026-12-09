@@ -57,7 +57,6 @@ export async function generateMetadata({
   if (!locale) return {};
   const view = rentView(slug);
   if (!view) return {};
-  const query = searchQueryFor(view, raw, locale);
   const listing =
     view.kind === "listing"
       ? await getListingForPath({
@@ -84,7 +83,7 @@ export async function generateMetadata({
     locale,
     view,
     path,
-    indexable: isIndexable(view, query),
+    indexable: false,
     listing,
   });
 }
@@ -161,7 +160,8 @@ async function RentRouteContent({
   }
 
   const showHome =
-    (view.kind === "country" || view.kind === "city") && isIndexable(view, query);
+    (view.kind === "country" || view.kind === "city") &&
+    isIndexable(view, query);
 
   return (
     <AppShell

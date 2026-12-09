@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     "Compare rental cars from local suppliers across cities, languages, and currencies.",
   applicationName: "VoyRent",
   verification: rootVerification(),
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export function generateStaticParams() {

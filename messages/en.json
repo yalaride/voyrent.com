@@ -703,87 +703,6 @@
       "title": "Make Your Car Earn",
       "subtitle": "List your cars where renters are already searching, then use featured placement and refreshes to keep them seen."
     },
-    "form": {
-      "heading": "List Your Fleet Today",
-      "submit": "Submit",
-      "successMessage": "Thank you! Our team will contact you shortly.",
-      "validationError": "Please fill in all required fields.",
-      "fields": {
-        "yourName": {
-          "label": "Your Name",
-          "placeholder": "Anas Ansari"
-        },
-        "companyName": {
-          "label": "Company Name",
-          "placeholder": "Priceless"
-        },
-        "jobTitle": {
-          "label": "Job Title",
-          "placeholder": "Select job title"
-        },
-        "fleetSize": {
-          "label": "Fleet Size",
-          "placeholder": "Select fleet size"
-        },
-        "contactNo": {
-          "label": "Contact No",
-          "placeholder": "300 1234567"
-        },
-        "email": {
-          "label": "Email Address",
-          "placeholder": "Enter email address"
-        },
-        "country": {
-          "label": "Country",
-          "placeholder": "Select country"
-        },
-        "city": {
-          "label": "City",
-          "placeholder": "Select city"
-        }
-      },
-      "options": {
-        "jobTitles": {
-          "ownerFounder": "Owner / Founder",
-          "fleetManager": "Fleet Manager",
-          "operationsManager": "Operations Manager",
-          "salesManager": "Sales Manager",
-          "marketingManager": "Marketing Manager"
-        },
-        "fleetSizes": {
-          "1to5": "1 - 5 Cars",
-          "6to20": "6 - 20 Cars",
-          "21to50": "21 - 50 Cars",
-          "51to100": "51 - 100 Cars",
-          "100plus": "100+ Cars"
-        },
-        "countries": {
-          "uae": "UAE",
-          "saudiArabia": "Saudi Arabia",
-          "pakistan": "Pakistan",
-          "uk": "United Kingdom",
-          "us": "United States"
-        },
-        "cities": {
-          "dubai": "Dubai",
-          "abuDhabi": "Abu Dhabi",
-          "sharjah": "Sharjah",
-          "ajman": "Ajman",
-          "riyadh": "Riyadh",
-          "jeddah": "Jeddah",
-          "dammam": "Dammam",
-          "karachi": "Karachi",
-          "lahore": "Lahore",
-          "islamabad": "Islamabad",
-          "london": "London",
-          "manchester": "Manchester",
-          "birmingham": "Birmingham",
-          "newYork": "New York",
-          "losAngeles": "Los Angeles",
-          "chicago": "Chicago"
-        }
-      }
-    },
     "plans": {
       "title": "Select a plan that suits your business needs",
       "subtitle": "Manage inventory, track buyer inquiries, and stay in control with a single, easy-to-use dashboard.",
@@ -793,6 +712,10 @@
       "billing": {
         "monthly": "Monthly",
         "annually": "Annually"
+      },
+      "billingUnit": {
+        "monthly": "month",
+        "annually": "year"
       },
       "countries": {
         "uae": "UAE",
@@ -805,12 +728,19 @@
         "starter": {
           "title": "Starter Pack",
           "subtitle": "Essential for new businesses",
+          "badge": "14 day free trial",
+          "cta": "Start Free Trial",
+          "footerNote": "No charge today. Dashboard access starts right away.",
           "monthly": {
+            "billingNote": "Billed monthly after your trial.",
+            "trialNotice": "Free for 14 days, then {price}/month. Cancel anytime before day 14 and pay nothing.",
             "listings": "{count} Car Listings",
             "refreshes": "{count} Refreshes",
             "visibility": "Visible on Web + App"
           },
           "annually": {
+            "billingNote": "Billed annually after your trial.",
+            "trialNotice": "Free for 14 days, then {price}/year. Cancel anytime before day 14 and pay nothing.",
             "listings": "{count} Car Listings / year",
             "refreshes": "{count} Refreshes / year",
             "visibility": "Visible on Web + App (Priority Sync)"
@@ -821,13 +751,17 @@
           "subtitle": "Best for customer growth",
           "badge": "Special Offer",
           "annualBadge": "Save 20%",
+          "cta": "Subscribe Now",
+          "footerNote": "Secure payment. Instant dashboard access.",
           "monthly": {
+            "billingNote": "Billed monthly. Cancel anytime.",
             "listings": "{count} Car Listings",
             "refreshes": "{count} Refreshes",
             "visibility": "Visible on Web + App",
             "featured": "Featured Listing"
           },
           "annually": {
+            "billingNote": "Billed annually. Cancel anytime.",
             "listings": "{count} Car Listings / year",
             "refreshes": "{count} Refreshes / year",
             "visibility": "Visible on Web + App",
@@ -837,7 +771,10 @@
         "luxury": {
           "title": "Luxury Pack",
           "subtitle": "Features for larger fleets",
+          "cta": "Subscribe Now",
+          "footerNote": "Secure payment. Instant dashboard access.",
           "monthly": {
+            "billingNote": "Billed monthly. Cancel anytime.",
             "listings": "{count} Car Listings",
             "refreshes": "{count} Refreshes",
             "visibility": "Visible on Web + App",
@@ -845,6 +782,7 @@
             "multiCity": "Multiple City Coverage"
           },
           "annually": {
+            "billingNote": "Billed annually. Cancel anytime.",
             "listings": "{count} Car Listings / year",
             "refreshes": "{count} Refreshes / year",
             "visibility": "Visible on Web + App",
