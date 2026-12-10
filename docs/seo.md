@@ -16,7 +16,7 @@ VoyRent follows the same default: `/` and `/ar` are the Dubai homepage. City, ma
 | Body type    | `/rent-4x4-suvs-in-dubai`, `/rent-sedan-cars-in-dubai`, `/rent-cheap-economy-cars-dubai`      |
 | No deposit   | `/rent-a-car-dubai-without-deposit`                                                           |
 | Monthly      | `/rent-a-car-monthly-dubai-deals`                                                             |
-| Listing      | `/details/index/search-car-rentals-dubai/Kia/Picanto?id={id}`                                 |
+| Listing      | `/car/kia-picanto-dubai?id={id}`                                                              |
 
 A keyword that is a known make redirects to the make path. Currency stays in the `gc_currency` cookie and is not part of the canonical URL. Supplier currency is what structured data advertises, so the indexed price does not change when a visitor switches display currency.
 
@@ -36,4 +36,4 @@ Tag Manager renders only when the id is set. `sitemap.xml` is an index. Rent URL
 
 ## Dynamic copy from the API
 
-UI chrome comes from `messages/{locale}.json`. Listing titles and descriptions prefer `listing.seo.title[locale]` when NestJS sends that object. Otherwise the template in `src/server/seo/metadata.ts` is used. Slugs stay language-neutral. The catalog request already sends `locale`, so translated names can replace the fixture strings without a route change.
+UI chrome comes from `messages/{locale}.json`. Listing titles and descriptions prefer `listing.seo.title[locale]` and `listing.seo.description[locale]` when NestJS sends them. Otherwise localized templates in `messages/{locale}.json` use vehicle and location details, daily/weekly/monthly prices, gearbox, seats, and supplier. Listing titles omit the default VoyRent brand suffix; other rent pages retain it. Slugs stay language-neutral. The catalog request already sends `locale`, so translated names can replace the fixture strings without a route change.

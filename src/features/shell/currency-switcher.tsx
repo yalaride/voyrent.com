@@ -66,7 +66,7 @@ export function CurrencySwitcher({
 
       <DropdownMenuContent
         align="start"
-        className="z-50 max-h-56 w-[var(--radix-dropdown-menu-trigger-width)] overflow-y-auto rounded-xl border border-border-default bg-background-primary p-1.5 shadow-xl"
+        className="z-[70] max-h-56 w-[var(--radix-dropdown-menu-trigger-width)] overflow-y-auto rounded-xl border border-border-default bg-background-primary p-1.5 shadow-xl"
       >
         <DropdownMenuRadioGroup
           value={value}
