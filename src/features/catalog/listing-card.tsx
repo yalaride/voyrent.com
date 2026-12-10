@@ -14,6 +14,10 @@ import {
   CheckIcon,
   RoadIcon,
 } from "@/components/icons";
+import {
+  ListingContactModal,
+  type ContactModalMode,
+} from "@/components/contact-button/ListingContactActions";
 
 export type ListingBadgeType = "premium" | "featured" | "none";
 
@@ -77,6 +81,7 @@ function formatUnit(label: string, fallback: "day" | "mon"): string {
 export function ListingCard({
   listing,
   variant = "vertical",
+  hideFooter = false,
 }: {
   listing: ListingCardModel;
   /**
@@ -84,9 +89,12 @@ export function ListingCard({
    * "responsive": vertical on mobile (1 col) & tablet (2 cols), exact horizontal card on laptop/desktop (lg+)
    */
   variant?: "vertical" | "responsive";
+  hideFooter?: boolean;
 }) {
   const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
   const [isLiked, setIsLiked] = React.useState(false);
+  const [contactModal, setContactModal] =
+    React.useState<ContactModalMode>(null);
 
   const images =
     listing.images?.length > 0 ? listing.images : ["/landing-page/hero.png"];
@@ -129,9 +137,9 @@ export function ListingCard({
   const verticalCard = (
     <div
       data-slot="listing-card"
-      className={`group relative flex min-h-[454px] w-full flex-col gap-[10px] overflow-hidden rounded-[16px] border border-border-default bg-background-primary p-0 pb-[20px] shadow-small transition-shadow duration-200 hover:shadow-medium ${
-        variant === "responsive" ? "lg:hidden" : ""
-      }`}
+      className={`group relative flex w-full flex-col gap-[10px] overflow-hidden rounded-[16px] border border-border-default bg-background-primary p-0 pb-[20px] shadow-small transition-shadow duration-200 hover:shadow-medium ${
+        hideFooter ? "" : "min-h-[454px]"
+      } ${variant === "responsive" ? "lg:hidden" : ""}`}
     >
       {/* 1. IMAGE CONTAINER */}
       <div className="group/image relative h-[200px] w-full shrink-0 overflow-hidden bg-background-secondary">
@@ -177,13 +185,13 @@ export function ListingCard({
           type="button"
           onClick={handleLike}
           aria-label={isLiked ? listing.likedLabel : listing.likeLabel}
-          className="absolute end-2.5 top-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-border-subtle bg-background-primary/80 backdrop-blur-xs transition hover:scale-105 hover:bg-background-primary"
+          className="absolute end-2.5 top-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-border-subtle bg-background-primary/80 backdrop-blur-xs"
         >
           <HeartIcon
             className={`size-4 transition-colors ${
               isLiked
                 ? "fill-danger text-danger"
-                : "text-text-primary hover:text-danger"
+                : "text-text-primary"
             }`}
           />
         </button>
@@ -236,7 +244,7 @@ export function ListingCard({
           <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">
             <div className="flex flex-wrap items-center gap-1.5">
               {listing.dailyDiscount ? (
-                <span className="inline-flex h-5 items-center justify-center rounded-[4px] bg-text-primary px-2 text-[10px] font-bold text-text-inverse">
+                <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-[var(--radius-4)] bg-text-primary px-[var(--spacing-space-10)] font-sans text-xs font-normal leading-[1.1] text-text-inverse">
                   {listing.dailyDiscount}
                 </span>
               ) : null}
@@ -270,7 +278,7 @@ export function ListingCard({
               <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {listing.monthlyDiscount ? (
-                    <span className="inline-flex h-5 items-center justify-center rounded-[4px] bg-text-primary px-2 text-[10px] font-bold text-text-inverse">
+                    <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-[var(--radius-4)] bg-text-primary px-[var(--spacing-space-10)] font-sans text-xs font-normal leading-[1.1] text-text-inverse">
                       {listing.monthlyDiscount}
                     </span>
                   ) : null}
@@ -299,31 +307,33 @@ export function ListingCard({
           ) : null}
         </div>
 
-        <div className="h-0 w-full shrink-0 border-t-[0.5px] border-border-subtle" />
+        {!hideFooter ? (
+          <>
+            <div className="h-0 w-full shrink-0 border-t-[0.5px] border-border-subtle" />
 
-        {/* Features Checklist */}
-        <div className="grid w-full grid-cols-2 grid-rows-2 gap-x-2 gap-y-1">
-          {featuresList.map((feature, idx) => (
-            <div
-              key={idx}
-              className="flex min-w-0 items-center gap-1.5 text-[13px] font-normal leading-tight text-text-secondary"
-            >
-              <CheckIcon className="size-3.5 shrink-0 text-text-secondary" />
-              <span className="truncate">{feature}</span>
+            {/* Features Checklist */}
+            <div className="grid w-full grid-cols-2 grid-rows-2 gap-x-2 gap-y-1">
+              {featuresList.map((feature, idx) => (
+                <div
+                  key={idx}
+                  className="flex min-w-0 items-center gap-1.5 text-[13px] font-normal leading-tight text-text-secondary"
+                >
+                  <CheckIcon className="size-3.5 shrink-0 text-text-secondary" />
+                  <span className="truncate">{feature}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
 
-        {/* Action Buttons */}
-        <div className="flex h-10 w-full items-center gap-2">
-          <Button
-            asChild
-            variant="outline-brand"
-            size="sm"
-            className="flex-1 px-0"
-          >
-            {listing.phoneHref ? (
-              <a href={listing.phoneHref} aria-label={listing.callLabel}>
+            {/* Action Buttons */}
+            <div className="flex h-10 w-full items-center gap-2">
+              <Button
+                type="button"
+                variant="outline-brand"
+                size="sm"
+                className="flex-1 px-0"
+                aria-label={listing.callLabel}
+                onClick={() => setContactModal("call")}
+              >
                 <Image
                   unoptimized
                   src="/icons/phone.svg"
@@ -333,34 +343,15 @@ export function ListingCard({
                   aria-hidden="true"
                   className="size-5 shrink-0"
                 />
-              </a>
-            ) : (
-              <Link href={listing.href} aria-label={listing.callLabel}>
-                <Image
-                  unoptimized
-                  src="/icons/phone.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  aria-hidden="true"
-                  className="size-5 shrink-0"
-                />
-              </Link>
-            )}
-          </Button>
+              </Button>
 
-          <Button
-            asChild
-            variant="whatsapp-outline"
-            size="sm"
-            className="flex-1 px-0"
-          >
-            {listing.whatsappHref ? (
-              <a
-                href={listing.whatsappHref}
+              <Button
+                type="button"
+                variant="whatsapp-outline"
+                size="sm"
+                className="flex-1 px-0"
                 aria-label={listing.whatsappLabel}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => setContactModal("whatsapp")}
               >
                 <Image
                   unoptimized
@@ -371,70 +362,75 @@ export function ListingCard({
                   aria-hidden="true"
                   className="size-5 shrink-0"
                 />
-              </a>
-            ) : (
-              <Link href={listing.href} aria-label={listing.whatsappLabel}>
-                <Image
-                  unoptimized
-                  src="/icons/whatsapp.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  aria-hidden="true"
-                  className="size-5 shrink-0"
-                />
-              </Link>
-            )}
-          </Button>
+              </Button>
 
-          {listing.dealerHref ? (
-            <Link
-              href={listing.dealerHref}
-              aria-label={listing.dealerName}
-              title={listing.dealerName}
-              className="group/dealer flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-999)] border border-border-default bg-background-primary p-1 text-text-secondary no-underline transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
-            >
-              {listing.dealerLogoUrl ? (
-                <Image
-                  src={listing.dealerLogoUrl}
-                  alt={listing.dealerName}
-                  width={36}
-                  height={36}
-                  className="size-full object-contain"
-                />
+              {listing.dealerHref ? (
+                <Link
+                  href={listing.dealerHref}
+                  aria-label={listing.dealerName}
+                  title={listing.dealerName}
+                  className="group/dealer flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-999)] border border-border-default bg-background-primary p-1 text-text-secondary no-underline transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                >
+                  {listing.dealerLogoUrl ? (
+                    <Image
+                      src={listing.dealerLogoUrl}
+                      alt={listing.dealerName}
+                      width={36}
+                      height={36}
+                      className="size-full object-contain"
+                    />
+                  ) : (
+                    <span className="text-xs font-semibold text-text-primary transition-colors group-hover/dealer:text-primary">
+                      {listing.dealerName.slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
+                </Link>
               ) : (
-                <span className="text-xs font-semibold text-text-primary transition-colors group-hover/dealer:text-primary">
-                  {listing.dealerName.slice(0, 2).toUpperCase()}
-                </span>
-              )}
-            </Link>
-          ) : (
-            <div
-              title={listing.dealerName}
-              className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-999)] border border-border-default bg-background-primary p-1 transition-colors hover:border-primary hover:bg-primary/10"
-            >
-              {listing.dealerLogoUrl ? (
-                <Image
-                  src={listing.dealerLogoUrl}
-                  alt={listing.dealerName}
-                  width={36}
-                  height={36}
-                  className="size-full object-contain"
-                />
-              ) : (
-                <span className="text-xs font-semibold text-text-primary transition-colors hover:text-primary">
-                  {listing.dealerName.slice(0, 2).toUpperCase()}
-                </span>
+                <div
+                  title={listing.dealerName}
+                  className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-999)] border border-border-default bg-background-primary p-1 transition-colors hover:border-primary hover:bg-primary/10"
+                >
+                  {listing.dealerLogoUrl ? (
+                    <Image
+                      src={listing.dealerLogoUrl}
+                      alt={listing.dealerName}
+                      width={36}
+                      height={36}
+                      className="size-full object-contain"
+                    />
+                  ) : (
+                    <span className="text-xs font-semibold text-text-primary transition-colors hover:text-primary">
+                      {listing.dealerName.slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
+                </div>
               )}
             </div>
-          )}
-        </div>
+          </>
+        ) : null}
       </div>
     </div>
   );
 
+  const contactModalNode = hideFooter ? null : (
+    <ListingContactModal
+      mode={contactModal}
+      onClose={() => setContactModal(null)}
+      supplierName={listing.dealerName}
+      supplierLogo={listing.dealerLogoUrl}
+      phoneHref={listing.phoneHref || listing.href}
+      whatsappHref={listing.whatsappHref || listing.href}
+      hasWhatsappNumber={Boolean(listing.whatsappHref)}
+    />
+  );
+
   if (variant === "vertical") {
-    return verticalCard;
+    return (
+      <>
+        {verticalCard}
+        {contactModalNode}
+      </>
+    );
   }
 
   // Horizontal Card JSX for Laptop & Desktop (lg+)
@@ -468,13 +464,13 @@ export function ListingCard({
             onClick={handleLike}
             aria-label={isLiked ? listing.likedLabel : listing.likeLabel}
             aria-pressed={isLiked}
-            className="absolute end-3 top-3 z-20 flex size-8 cursor-pointer items-center justify-center gap-[var(--spacing-space-6)] rounded-[var(--radius-999)] bg-background-primary shadow-[var(--shadow-small)] transition hover:scale-105"
+            className="absolute end-3 top-3 z-20 flex size-8 cursor-pointer items-center justify-center gap-[var(--spacing-space-6)] rounded-[var(--radius-999)] bg-background-primary shadow-[var(--shadow-small)]"
           >
             <HeartIcon
               className={`size-4 stroke-[1.5] transition-colors ${
                 isLiked
                   ? "fill-danger text-danger"
-                  : "text-text-primary hover:text-danger"
+                  : "text-text-primary"
               }`}
             />
           </button>
@@ -562,7 +558,7 @@ export function ListingCard({
                 {listing.dailyDiscount || listing.dailyOriginalPrice ? (
                   <div className="flex items-center gap-1.5 2xl:gap-[var(--spacing-space-8)]">
                     {listing.dailyDiscount ? (
-                      <span className="inline-flex h-5 shrink-0 items-center rounded-[var(--radius-4)] bg-text-primary px-1.5 text-[11px] font-semibold text-text-inverse 2xl:h-6 2xl:px-[var(--spacing-space-10)] 2xl:text-xs">
+                      <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-[var(--radius-4)] bg-text-primary px-[var(--spacing-space-10)] font-sans text-xs font-normal leading-[1.1] text-text-inverse">
                         {listing.dailyDiscount}
                       </span>
                     ) : null}
@@ -600,7 +596,7 @@ export function ListingCard({
                   {listing.monthlyDiscount || listing.monthlyOriginalPrice ? (
                     <div className="flex items-center gap-1.5 2xl:gap-[var(--spacing-space-8)]">
                       {listing.monthlyDiscount ? (
-                        <span className="inline-flex h-5 shrink-0 items-center rounded-[var(--radius-4)] bg-text-primary px-1.5 text-[11px] font-semibold text-text-inverse 2xl:h-6 2xl:px-[var(--spacing-space-10)] 2xl:text-xs">
+                        <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-[var(--radius-4)] bg-text-primary px-[var(--spacing-space-10)] font-sans text-xs font-normal leading-[1.1] text-text-inverse">
                           {listing.monthlyDiscount}
                         </span>
                       ) : null}
@@ -645,82 +641,41 @@ export function ListingCard({
           {/* Row 3: Call + WhatsApp + Dealer Avatar + Location */}
           <div className="flex items-center gap-[var(--spacing-space-6)]">
             <Button
-              asChild
+              type="button"
               variant="outline-brand"
               size="icon-text-sm"
               className="h-10 min-w-0 flex-1 gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border px-3 py-[var(--spacing-space-10)] 2xl:pe-[var(--spacing-space-24)] 2xl:ps-[var(--spacing-space-20)]"
+              onClick={() => setContactModal("call")}
             >
-              {listing.phoneHref ? (
-                <a href={listing.phoneHref} className="min-w-0">
-                  <Image
-                    unoptimized
-                    src="/icons/phone.svg"
-                    alt=""
-                    width={20}
-                    height={20}
-                    aria-hidden="true"
-                    className="size-5 shrink-0"
-                  />
-                  <span className="min-w-0 truncate">{listing.callLabel}</span>
-                </a>
-              ) : (
-                <Link href={listing.href} className="min-w-0">
-                  <Image
-                    unoptimized
-                    src="/icons/phone.svg"
-                    alt=""
-                    width={20}
-                    height={20}
-                    aria-hidden="true"
-                    className="size-5 shrink-0"
-                  />
-                  <span className="min-w-0 truncate">{listing.callLabel}</span>
-                </Link>
-              )}
+              <Image
+                unoptimized
+                src="/icons/phone.svg"
+                alt=""
+                width={20}
+                height={20}
+                aria-hidden="true"
+                className="size-5 shrink-0"
+              />
+              <span className="min-w-0 truncate">{listing.callLabel}</span>
             </Button>
 
             <Button
-              asChild
+              type="button"
               variant="whatsapp-outline"
               size="icon-text-sm"
               className="h-10 min-w-0 flex-1 gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border px-3 py-[var(--spacing-space-10)] 2xl:pe-[var(--spacing-space-24)] 2xl:ps-[var(--spacing-space-20)]"
+              onClick={() => setContactModal("whatsapp")}
             >
-              {listing.whatsappHref ? (
-                <a
-                  href={listing.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-w-0"
-                >
-                  <Image
-                    unoptimized
-                    src="/icons/whatsapp.svg"
-                    alt=""
-                    width={20}
-                    height={20}
-                    aria-hidden="true"
-                    className="size-5 shrink-0"
-                  />
-                  <span className="min-w-0 truncate">
-                    {listing.whatsappLabel}
-                  </span>
-                </a>
-              ) : (
-                <Link href={listing.href} className="min-w-0">
-                  <Image
-                    unoptimized
-                    src="/icons/whatsapp.svg"
-                    alt=""
-                    width={20}
-                    height={20}
-                    aria-hidden="true"
-                    className="size-5 shrink-0"
-                  />
-                  <span className="min-w-0 truncate">
-                    {listing.whatsappLabel}
-                  </span>
-                </Link>
-              )}
+              <Image
+                unoptimized
+                src="/icons/whatsapp.svg"
+                alt=""
+                width={20}
+                height={20}
+                aria-hidden="true"
+                className="size-5 shrink-0"
+              />
+              <span className="min-w-0 truncate">{listing.whatsappLabel}</span>
             </Button>
 
             {/* Dealer Avatar (40 x 40) + Location */}
@@ -779,6 +734,7 @@ export function ListingCard({
           </div>
         </div>
       </article>
+      {contactModalNode}
     </>
   );
 }

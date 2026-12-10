@@ -394,41 +394,6 @@ export function FilterSidebar({
         </AccordionCard>
       ) : null}
 
-      {/* 3. Rental Term */}
-      <AccordionCard
-        title={t("rentalTerm")}
-        defaultOpen={query.term === "monthly"}
-      >
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => pushQuery({ term: undefined })}
-            className={`h-8 cursor-pointer rounded-[var(--radius-999)] border text-xs font-medium transition-colors ${
-              !query.term
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-border-subtle bg-background-primary text-text-secondary hover:border-border-default hover:text-text-primary"
-            }`}
-          >
-            {t("daily")}
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              pushQuery({
-                term: query.term === "monthly" ? undefined : "monthly",
-              })
-            }
-            className={`h-8 cursor-pointer rounded-[var(--radius-999)] border text-xs font-medium transition-colors ${
-              query.term === "monthly"
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-border-subtle bg-background-primary text-text-secondary hover:border-border-default hover:text-text-primary"
-            }`}
-          >
-            {t("monthly")}
-          </button>
-        </div>
-      </AccordionCard>
-
       {/* 4. Car Rental Options */}
       <AccordionCard
         title={t("carRentalOptions")}

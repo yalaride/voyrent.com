@@ -184,13 +184,6 @@ export function SearchToolbar({
       onRemove: () => pushQuery({ deposit: undefined }),
     });
   }
-  if (query.term === "monthly") {
-    chips.push({
-      key: "term",
-      label: t("monthly"),
-      onRemove: () => pushQuery({ term: undefined }),
-    });
-  }
   if (query.pickup === "airport") {
     chips.push({
       key: "pickup",
