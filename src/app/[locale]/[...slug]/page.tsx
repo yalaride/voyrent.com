@@ -64,6 +64,7 @@ export async function generateMetadata({
           city: view.market.city,
           makeToken: view.makeToken,
           modelToken: view.modelToken,
+          year: view.year,
           id: typeof raw.id === "string" ? raw.id : undefined,
         })
       : undefined;
@@ -133,6 +134,7 @@ async function RentRouteContent({
       city: view.market.city,
       makeToken: view.makeToken,
       modelToken: view.modelToken,
+      year: view.year,
       id: typeof raw.id === "string" ? raw.id : undefined,
     });
     if (!listing || !makeFromToken(view.makeToken)) notFound();
@@ -142,6 +144,12 @@ async function RentRouteContent({
       model: listing.model,
       id: listing.id,
     });
+    if (
+      path.split("?")[0] !== `/${slug.join("/")}` ||
+      raw.id !== listing.id
+    ) {
+      redirect({ href: path, locale });
+    }
     const pageUrl = absoluteUrl(
       locale === DEFAULT_LOCALE ? path : `/${locale}${path}`,
     );

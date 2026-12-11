@@ -6,6 +6,7 @@ import { LOCALES } from "@/domain/geo/locales";
 import { localize, type Market } from "@/domain/geo/markets";
 import { makeBySlug } from "@/domain/catalog/directory";
 import type { VehicleListing } from "@/domain/catalog/types";
+import { formatMoney } from "@/domain/currency/format";
 import {
   catalogPath,
   type LandingId,
@@ -109,6 +110,10 @@ export async function buildRentMetadata(input: {
     locale: input.locale,
     namespace: "BodyTypes",
   });
+  const listings = await getTranslations({
+    locale: input.locale,
+    namespace: "Listings",
+  });
   let title = meta("marketTitle", { city });
   let description = meta("marketDescription", { city });
 
@@ -135,20 +140,65 @@ export async function buildRentMetadata(input: {
     description = meta("filteredDescription", { filter, city });
   }
   if (input.listing) {
-    const name = `${input.listing.make} ${input.listing.model}`;
+    const name = [
+      input.listing.make,
+      input.listing.model,
+      input.listing.year,
+    ]
+      .filter(Boolean)
+      .join(" ");
     title =
       input.listing.seo?.title?.[input.locale] ??
-      meta("listingTitle", { name, city });
+      meta("listingTitle", {
+        name,
+        city,
+        price: formatMoney(
+          input.listing.dailyPriceMinor,
+          input.listing.currency,
+          input.locale,
+        ),
+        supplier: input.listing.supplier.trim(),
+      });
     description =
       input.listing.seo?.description?.[input.locale] ??
-      meta("marketDescription", { city });
+      meta("listingDescription", {
+        vehicle: [
+          input.listing.year,
+          input.listing.make,
+          input.listing.model,
+        ]
+          .filter(Boolean)
+          .join(" "),
+        city,
+        country: localize(market.countryNames, input.locale),
+        supplier: input.listing.supplier.trim(),
+        seats: listings("seats", { count: input.listing.seats }),
+        gearbox: listings(input.listing.transmission),
+        daily: formatMoney(
+          input.listing.dailyPriceMinor,
+          input.listing.currency,
+          input.locale,
+        ),
+        weekly: formatMoney(
+          input.listing.dailyPriceMinor * 7,
+          input.listing.currency,
+          input.locale,
+        ),
+        monthly: formatMoney(
+          input.listing.monthlyPriceMinor ??
+            input.listing.dailyPriceMinor * 22,
+          input.listing.currency,
+          input.locale,
+        ),
+      });
   }
 
   const canonical = absoluteUrl(localePath(input.locale, input.path));
   const ogImage = serverEnv.NEXT_PUBLIC_OG_IMAGE;
+  const pageTitle = input.listing ? title : titled(title);
 
   return {
-    title: { absolute: titled(title) },
+    title: { absolute: pageTitle },
     description,
     alternates: {
       canonical,
@@ -158,7 +208,7 @@ export async function buildRentMetadata(input: {
     openGraph: {
       type: input.listing ? "article" : "website",
       url: canonical,
-      title: titled(title),
+      title: pageTitle,
       description,
       siteName: "VoyRent",
       locale:
@@ -171,7 +221,7 @@ export async function buildRentMetadata(input: {
     },
     twitter: {
       card: "summary_large_image",
-      title: titled(title),
+      title: pageTitle,
       description,
       images: ogImage ? [ogImage] : undefined,
     },

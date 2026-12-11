@@ -41,17 +41,43 @@ export async function getListingForPath(input: {
   country: string;
   city: string;
   makeToken: string;
-  modelToken: string;
+  modelToken?: string;
+  year?: number;
   id?: string;
 }): Promise<VehicleListing | undefined> {
-  if (input.id) {
-    const byId = await getListingById(input.id);
-    if (byId && byId.city === input.city) return byId;
-  }
-
   const make = makeFromToken(input.makeToken);
   if (!make) return undefined;
-  return getListing(input.country, input.city, `${make.slug}-${input.modelToken.toLowerCase()}`);
+
+  if (input.id) {
+    const byId = await getListingById(input.id);
+    if (
+      byId &&
+      byId.country === input.country &&
+      byId.city === input.city &&
+      byId.makeSlug === make.slug &&
+      (!input.modelToken ||
+        byId.modelSlug === input.modelToken.toLowerCase()) &&
+      (input.year === undefined ||
+        byId.year === undefined ||
+        byId.year === input.year)
+    ) {
+      return byId;
+    }
+  }
+
+  if (!input.modelToken) return undefined;
+
+  const listing = await getListing(
+    input.country,
+    input.city,
+    `${make.slug}-${input.modelToken.toLowerCase()}`,
+  );
+  return listing &&
+    (input.year === undefined ||
+      listing.year === undefined ||
+      listing.year === input.year)
+    ? listing
+    : undefined;
 }
 
 export async function listMakes(country: string, city: string) {
